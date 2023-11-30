@@ -6,6 +6,5 @@ package triunityhr.model;
  */
 public class Persona {
 
-
     
 }
