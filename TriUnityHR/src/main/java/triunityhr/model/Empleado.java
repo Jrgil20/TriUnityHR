@@ -2,10 +2,6 @@ package triunityhr.model;
 
 
 import triunityhr.model.Persona;
-import triunityhr.model.Persona;
-
-
-
 
 public class Empleado extends Persona {
     //Atributos
@@ -21,8 +17,9 @@ public class Empleado extends Persona {
     private ArrayList<String> reconocimientos;
     private String puesto;
 
-    //Constructor
+    // Constructor
     public Empleado(String iDdeEmpleado, ArrayList<String> experienciaLaboral, String fechaDeContratacion, ArrayList<String> contratos, ArrayList<String> habilidades, String departamento, ArrayList<String> beneficios, ArrayList<String> reconocimientos, String puesto) {
+        super(); // Explicitly invoke the constructor of the superclass Persona
         this.iDdeEmpleado = iDdeEmpleado;
         this.experienciaLaboral = experienciaLaboral;
         this.fechaDeContratacion = fechaDeContratacion;
@@ -34,10 +31,11 @@ public class Empleado extends Persona {
         this.puesto = puesto;
     }
 
-    //Getters y Setters de los atributos
+    // Getters y Setters de los atributos
     public String getIDdeEmpleado() {
         return iDdeEmpleado;
     }
+
 
     public void setIDdeEmpleado(String iDdeEmpleado) {
         this.iDdeEmpleado = iDdeEmpleado;
