@@ -76,6 +76,16 @@ public class Salario {
         }
         return totalBonos;
     }
+
+    public double totalImpuestos() {
+        double totalDeducciones = 0;
+        for (Deduccion deduccion : deducciones) {
+            if (deduccion.getTipo().equals("impuesto"))
+                totalDeducciones += deduccion.getMonto();
+        }
+        return totalDeducciones;
+    }
+    
     public double totalDeducciones() {
         double totalDeducciones = 0;
         for (Deduccion deduccion : deducciones) {
