@@ -1,6 +1,6 @@
 package triunityhr.model;
 
-import java.util.List;
+import java.util.set;
 
 public class Departamento {
     // Atributos
@@ -8,7 +8,7 @@ public class Departamento {
     private Departamento dependeDe;
     private String idDepartamento;
     private String[] contacto;
-    private List<Empleado> listaEmpleados;
+    private set<Empleado> listaEmpleados;
     private Gerente jefeDepartamento;
     
     // Constructor
