@@ -5,8 +5,8 @@ public class Salario {
     private String periodoDePago = "quincenal";
     private double salarioBase;
     private double salarioNeto;
-    private Bono[] bonos;
-    private Deduccion[] deducciones;
+    private Set<Bono> bonos;
+    private Set<Deduccion> deducciones;
 
     // Constructor
     public Salario(double salarioBase, Bono[] bonos, Deduccion[] deducciones) {
@@ -40,21 +40,70 @@ public class Salario {
         this.salarioNeto = salarioNeto;
     }
 
-    public Bono[] getBonos() {
-        return bonos;
+    public List<Bono> getBonos() {
+        return new ArrayList<>(bonos);
     }
 
-    public void setBonos(Bono[] bonos) {
-        this.bonos = bonos;
+    public void setBonos(List<Bono> bonos) {
+        this.bonos = new HashSet<>(bonos);
     }
 
-    public Deduccion[] getDeducciones() {
-        return deducciones;
+    public List<Deduccion> getDeducciones() {
+        return new ArrayList<>(deducciones);
     }
 
-    public void setDeducciones(Deduccion[] deducciones) {
-        this.deducciones = deducciones;
+    public void setDeducciones(List<Deduccion> deducciones) {
+        this.deducciones = new HashSet<>(deducciones);
     }
 
+    // Metodos
+    public void agregarBono(Bono bono) {
+        bonos.add(bono);
+    }
+    public void eliminarBono(Bono bono) {
+        bonos.remove(bono);
+    }
+    public void agregarDeduccion(Deduccion deduccion) {
+        deducciones.add(deduccion);
+    }
+    public void eliminarDeduccion(Deduccion deduccion) {
+        deducciones.remove(deduccion);
+    }
+    public double totalBonos() {
+        double totalBonos = 0;
+        for (Bono bono : bonos) {
+            totalBonos += bono.getMonto();
+        }
+        return totalBonos;
+    }
+
+    public double totalImpuestos() {
+        double totalDeducciones = 0;
+        for (Deduccion deduccion : deducciones) {
+            if (deduccion.getTipo().equals("impuesto"))
+                totalDeducciones += deduccion.getMonto();
+        }
+        return totalDeducciones;
+    }
     
+    public double totalDeducciones() {
+        double totalDeducciones = 0;
+        for (Deduccion deduccion : deducciones) {
+            totalDeducciones += deduccion.getMonto();
+        }
+        return totalDeducciones;
+    }
+
+    public double calcularSalariobruto() {
+        double totalBonos = totalBonos();
+        double salarioNeto = salarioBase + totalBonos;
+        return salarioBruto;
+    }
+
+    public double calcularSalarioNeto() {
+        double bruto = calcularSalariobruto();
+        double totalDeducciones = totalDeducciones();
+        double salarioNeto = bruto - totalDeducciones;
+        return salarioNeto;
+    }
 }

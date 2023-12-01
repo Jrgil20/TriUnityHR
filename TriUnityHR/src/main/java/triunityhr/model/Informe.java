@@ -55,7 +55,7 @@ public class Informe {
 
     //Métodos
     
-    // Método para exportar el informe en formato JSON, TXT, PDF o DOC
+    // Método para exportar el informe en formato JSON, TXT
     public void exportarInforme(String formato) {
         if (formato.equalsIgnoreCase("json")) {
             Gson gson = new Gson();
@@ -77,14 +77,9 @@ public class Informe {
             } catch (IOException e) {
                 e.printStackTrace();
             }
-        } else if (formato.equalsIgnoreCase("pdf")) {
-            // Código para exportar el informe en formato PDF
-            // ...
-        } else if (formato.equalsIgnoreCase("doc")) {
-            // Código para exportar el informe en formato DOC
-            // ...
         } else {
-            System.out.println("Formato no válido. Por favor, elija 'json', 'txt', 'pdf' o 'doc'.");
+            System.out.println("Formato no válido. Por favor, elija 'json', 'txt'.");
+
         }
     }
 }

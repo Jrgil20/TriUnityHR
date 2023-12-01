@@ -8,7 +8,8 @@ public class Departamento {
     private Departamento dependeDe;
     private String idDepartamento;
     private String[] contacto;
-    private List<Empleado> listaEmpleados;
+    private set<Empleado> listaEmpleados;
+
     private Gerente jefeDepartamento;
     
     // Constructor
@@ -78,8 +79,14 @@ public class Departamento {
     public void eliminarEmpleado(Empleado empleado) {
         listaEmpleados.remove(empleado);
     }
-
-    public void EstablecerJefe(Gerente gerente) {
-        jefeDepartamento = gerente;
+  
+    public Empleado buscarEmpleadoPorId(String idEmpleado) {
+        for (Empleado empleado : listaEmpleados) {
+            if (empleado.getIdEmpleado().equals(idEmpleado)) {
+                return empleado;
+            }
+        }
+        return null;
     }
+  
 }

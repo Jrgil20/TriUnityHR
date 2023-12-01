@@ -1,11 +1,16 @@
 package triunityhr.model;
 
+import java.util.Set;
+
 public class Empresa {
     // Atributos
     private int id;
     private String nombre;
     private String direccion;
-    
+
+    //se usa set en vez de list para que no se repitan los departamentos
+    private Set<Departamento> listaDepartamentos;
+
     // Constructor
     public Empresa(int id, String nombre, String direccion) {
         this.id = id;
@@ -37,6 +42,22 @@ public class Empresa {
     public void setDireccion(String direccion) {
         this.direccion = direccion;
     }
-}
     
+    // Getter y Setter para listaDepartamentos
+    public List<Departamento> getListaDepartamentos() {
+        return listaDepartamentos;
+    }
 
+    public void setListaDepartamentos(List<Departamento> listaDepartamentos) {
+        this.listaDepartamentos = listaDepartamentos;
+    }
+    
+    // Métodos
+    public void agregarDepartamento(Departamento departamento) {
+        this.listaDepartamentos.add(departamento);
+    }
+    public void eliminarDepartamento(Departamento departamento) {
+        this.listaDepartamentos.remove(departamento);
+    }
+
+}
