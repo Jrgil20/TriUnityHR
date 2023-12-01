@@ -1,6 +1,6 @@
 package triunityhr.model;
 
-import java.util.set;
+import java.util.List;
 
 public class Departamento {
     // Atributos
@@ -9,6 +9,7 @@ public class Departamento {
     private String idDepartamento;
     private String[] contacto;
     private set<Empleado> listaEmpleados;
+
     private Gerente jefeDepartamento;
     
     // Constructor
@@ -78,7 +79,7 @@ public class Departamento {
     public void eliminarEmpleado(Empleado empleado) {
         listaEmpleados.remove(empleado);
     }
-
+  
     public Empleado buscarEmpleadoPorId(String idEmpleado) {
         for (Empleado empleado : listaEmpleados) {
             if (empleado.getIdEmpleado().equals(idEmpleado)) {
@@ -87,4 +88,5 @@ public class Departamento {
         }
         return null;
     }
+  
 }

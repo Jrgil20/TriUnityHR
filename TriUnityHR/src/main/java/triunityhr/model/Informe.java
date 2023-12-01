@@ -79,6 +79,7 @@ public class Informe {
             }
         } else {
             System.out.println("Formato no válido. Por favor, elija 'json', 'txt'.");
+
         }
     }
 }

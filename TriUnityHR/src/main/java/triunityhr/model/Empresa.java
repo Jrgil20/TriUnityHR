@@ -7,9 +7,10 @@ public class Empresa {
     private int id;
     private String nombre;
     private String direccion;
+
     //se usa set en vez de list para que no se repitan los departamentos
     private Set<Departamento> listaDepartamentos;
-    
+
     // Constructor
     public Empresa(int id, String nombre, String direccion) {
         this.id = id;
@@ -60,5 +61,3 @@ public class Empresa {
     }
 
 }
-    
-
