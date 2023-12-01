@@ -109,10 +109,8 @@ public class Empleado extends Persona {
     public void registrarEntradaSalida(boolean esEntrada) {
         LocalDateTime horaActual = LocalDateTime.now();
         if (esEntrada) {
-            System.out.println("Registro de entrada: " + horaActual);
             // Lógica adicional para registrar la entrada del empleado
         } else {
-            System.out.println("Registro de salida: " + horaActual);
             // Lógica adicional para registrar la salida del empleado
         }
     }
