@@ -104,6 +104,7 @@ public class Empleado extends Persona {
         this.puesto = puesto;
     }
     
+    
     // Metodos
     public void registrarEntradaSalida(boolean esEntrada) {
         LocalDateTime horaActual = LocalDateTime.now();

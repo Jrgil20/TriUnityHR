@@ -12,17 +12,17 @@ public class Contrato {
     private Date fechaFinal;
     private Salario salario;
     private int tiempoLibre;
-    private Horario horarioLaboral;
+    private HorarioLaboral horario;
 
     // Constructor
-    public Contrato(String idContrato, String tipoContrato, Date fechaDeInicio, Date fechaFinal, Salario salario, int tiempoLibre, Horario horarioLaboral) {
+    public Contrato(String idContrato, String tipoContrato, Date fechaDeInicio, Date fechaFinal, Salario salario, int tiempoLibre, HorarioLaboral horario) {
         this.idContrato = idContrato;
         this.tipoContrato = tipoContrato;
         this.fechaDeInicio = fechaDeInicio;
         this.fechaFinal = fechaFinal;
         this.salario = salario;
         this.tiempoLibre = tiempoLibre;
-        this.horarioLaboral = horarioLaboral;
+        this.horario = horario;
     }
 
     // Getters y Setters
@@ -75,11 +75,11 @@ public class Contrato {
     }
 
     public Horario getHorarioLaboral() {
-        return horarioLaboral;
+        return horario;
     }
 
-    public void setHorarioLaboral(Horario horarioLaboral) {
-        this.horarioLaboral = horarioLaboral;
+    public void setHorario(Horario horario) {
+        this.horario = horario;
     }
     
     // Métodos
@@ -90,5 +90,6 @@ public class Contrato {
         Duration duracion = Duration.between(fechaInicioLocal, fechaActual);
         return duracion.toDays();
     }
+    
 }
 
