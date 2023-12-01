@@ -79,7 +79,12 @@ public class Departamento {
         listaEmpleados.remove(empleado);
     }
 
-    public void EstablecerJefe(Gerente gerente) {
-        jefeDepartamento = gerente;
+    public Empleado buscarEmpleadoPorId(String idEmpleado) {
+        for (Empleado empleado : listaEmpleados) {
+            if (empleado.getIdEmpleado().equals(idEmpleado)) {
+                return empleado;
+            }
+        }
+        return null;
     }
 }
