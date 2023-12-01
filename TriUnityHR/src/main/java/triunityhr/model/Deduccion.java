@@ -48,7 +48,10 @@ public class Deducion {
     }
     
     // Metodos
-    
+    public double calcularValorTotal(double deducible) {
+        double valorTotal = montoFijo + (deducible * porcentaje / 100);
+        return valorTotal;
+    }
 }
 
 
