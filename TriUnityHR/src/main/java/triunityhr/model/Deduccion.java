@@ -1,3 +1,5 @@
+package triunityhr.model;
+
 public class Deducion {
     // Atributos
     private String nombre;
