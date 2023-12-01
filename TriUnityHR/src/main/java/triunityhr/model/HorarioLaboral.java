@@ -1,0 +1,76 @@
+package triunityhr.model;
+
+import java.sql.Time;
+
+public class horarioLaboral {
+    // Atributos
+    private Time inicio;
+    private Time fin;
+    private Time entrada;
+    private Time salida;
+    private int horasExtra;
+    
+    // Constructor
+    public horarioLaboral(Time inicio, Time fin, Time entrada, Time salida, int horasExtra) {
+        this.inicio = inicio;
+        this.fin = fin;
+        this.entrada = entrada;
+        this.salida = salida;
+        this.horasExtra = horasExtra;
+    }
+
+    // Getters y Setters
+    public Time getInicio() {
+        return inicio;
+    }
+
+    public void setInicio(Time inicio) {
+        this.inicio = inicio;
+    }
+
+    public Time getFin() {
+        return fin;
+    }
+
+    public void setFin(Time fin) {
+        this.fin = fin;
+    }
+
+    public Time getEntrada() {
+        return entrada;
+    }
+
+    public void setEntrada(Time entrada) {
+        this.entrada = entrada;
+    }
+
+    public Time getSalida() {
+        return salida;
+    }
+
+    public void setSalida(Time salida) {
+        this.salida = salida;
+    }
+
+    public int getHorasExtra() {
+        return horasExtra;
+    }
+
+    public void setHorasExtra(int horasExtra) {
+        this.horasExtra = horasExtra;
+    }
+    
+    // Métodos
+    public int calcularCumplimiento() {
+        long diferenciaInicioFin = fin.getTime() - inicio.getTime();
+        long diferenciaEntradaSalida = salida.getTime() - entrada.getTime();
+        
+        int cumplimiento = (int) ((diferenciaEntradaSalida - diferenciaInicioFin) / 1000 / 60);
+        
+        return cumplimiento;
+    }
+
+    
+}
+    
+
