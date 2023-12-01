@@ -1,13 +1,14 @@
 package triunityhr.model;
 
-import java.util.List;
+import java.util.Set;
 
 public class Empresa {
     // Atributos
     private int id;
     private String nombre;
     private String direccion;
-    private List<Departamento> listaDepartamentos;
+    //se usa set en vez de list para que no se repitan los departamentos
+    private Set<Departamento> listaDepartamentos;
     
     // Constructor
     public Empresa(int id, String nombre, String direccion) {
