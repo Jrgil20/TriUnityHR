@@ -1,10 +1,13 @@
 package triunityhr.model;
 
+import java.util.List;
+
 public class Empresa {
     // Atributos
     private int id;
     private String nombre;
     private String direccion;
+    private List<Departamento> listaDepartamentos;
     
     // Constructor
     public Empresa(int id, String nombre, String direccion) {
@@ -37,6 +40,24 @@ public class Empresa {
     public void setDireccion(String direccion) {
         this.direccion = direccion;
     }
+    
+    // Getter y Setter para listaDepartamentos
+    public List<Departamento> getListaDepartamentos() {
+        return listaDepartamentos;
+    }
+
+    public void setListaDepartamentos(List<Departamento> listaDepartamentos) {
+        this.listaDepartamentos = listaDepartamentos;
+    }
+    
+    // Métodos
+    public void agregarDepartamento(Departamento departamento) {
+        this.listaDepartamentos.add(departamento);
+    }
+    public void eliminarDepartamento(Departamento departamento) {
+        this.listaDepartamentos.remove(departamento);
+    }
+
 }
     
 
