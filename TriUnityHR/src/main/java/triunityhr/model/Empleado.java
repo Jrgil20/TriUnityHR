@@ -2,6 +2,7 @@ package triunityhr.model;
 
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 
 
 public class Empleado extends Persona {
@@ -19,8 +20,13 @@ public class Empleado extends Persona {
     private String puesto;
 
     // Constructor
-    public Empleado(String iDdeEmpleado, ArrayList<String> experienciaLaboral, String fechaDeContratacion, ArrayList<String> contratos, ArrayList<String> habilidades, String departamento, ArrayList<String> beneficios, ArrayList<String> reconocimientos, String puesto) {
-        super(); // Explicitly invoke the constructor of the superclass Persona
+    public Empleado(String nombre,int edad, char sexo, String Nacionalidad, int Identificacion,
+            String direccion, String telefono, String correo, String estadoCivil, String escolaridad, 
+            String profesion, String iDdeEmpleado, ArrayList<String> experienciaLaboral, 
+            String fechaDeContratacion, ArrayList<String> contratos, ArrayList<String> habilidades, 
+            String departamento, ArrayList<String> beneficios, ArrayList<String> reconocimientos, String puesto) {
+        super( nombre,  edad, sexo, Nacionalidad, Identificacion, direccion, telefono, correo, estadoCivil, escolaridad, profesion); 
+            // Explicitly invoke the constructor of the superclass Persona
         this.iDdeEmpleado = iDdeEmpleado;
         this.experienciaLaboral = experienciaLaboral;
         this.fechaDeContratacion = fechaDeContratacion;
