@@ -2,7 +2,7 @@ package triunityhr.model;
 
 import java.util.Date;
 
-public class Solictud {
+public class Solicitud {
     // Atributos
     private int id;
     private String tipo;
@@ -11,7 +11,7 @@ public class Solictud {
     private String motivo;
     
     // Constructor
-    public Solictud(int id, String tipo, Date fecha, String estado, String motivo) {
+    public Solicitud(int id, String tipo, Date fecha, String estado, String motivo) {
         this.id = id;
         this.tipo = tipo;
         this.fecha = fecha;

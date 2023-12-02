@@ -130,9 +130,9 @@ public class SalarioTest {
         double salarioBase = 1000.0;
         Bono bono1 = new Bono("Bono de productividad", 200.0);
         Bono bono2 = new Bono("Bono de puntualidad", 100.0);
-        Deduccion deduccion1 = new Deduccion("Impuesto sobre la renta", 150.0);
-        Deduccion deduccion2 = new Deduccion("Seguro social", 100.0);
-        Salario salario = new Salario(salarioBase, new Bono[]{bono1, bono2}, new Deduccion[]{deduccion1, deduccion2});
+        Deducion deduccion1 = new Deducion("Impuesto sobre la renta", 150.0);
+        Deducion deduccion2 = new Deducionn("Seguro social", 100.0);
+        Salario salario = new Salario(salarioBase, new Bono[]{bono1, bono2}, new Deducion[]{deduccion1, deduccion2});
 
         // Act
         double salarioNeto = salario.calcularSalarioNeto();

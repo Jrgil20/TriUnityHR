@@ -22,6 +22,9 @@ public class Evento {
         this.lugar = lugar;
     }
 
+    public Evento() {
+    }
+
     // Getters y Setters
     public String getNombre() {
         return nombre;

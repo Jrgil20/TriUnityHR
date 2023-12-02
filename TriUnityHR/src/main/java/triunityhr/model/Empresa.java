@@ -44,11 +44,11 @@ public class Empresa {
     }
     
     // Getter y Setter para listaDepartamentos
-    public List<Departamento> getListaDepartamentos() {
+    public Set<Departamento> getListaDepartamentos() {
         return listaDepartamentos;
     }
 
-    public void setListaDepartamentos(List<Departamento> listaDepartamentos) {
+    public void setListaDepartamentos(Set<Departamento> listaDepartamentos) {
         this.listaDepartamentos = listaDepartamentos;
     }
     

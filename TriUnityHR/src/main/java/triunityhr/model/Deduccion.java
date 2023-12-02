@@ -1,6 +1,6 @@
 package triunityhr.model;
 
-public class Deducion {
+public class Deduccion {
     // Atributos
     private String nombre;
     private String tipo;
@@ -8,7 +8,7 @@ public class Deducion {
     private double montoFijo;
     
     // Constructor
-    public Deducion(String nombre, String tipo, int porcentaje, double montoFijo) {
+    public Deduccion(String nombre, String tipo, int porcentaje, double montoFijo) {
         this.nombre = nombre;
         this.tipo = tipo;
         this.porcentaje = porcentaje;
