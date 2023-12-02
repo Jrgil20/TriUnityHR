@@ -1,5 +1,12 @@
+package triunityhr.model;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.text.ParseException;
+import java.sql.Time;
+
 
 public class EventoTest {
 
@@ -7,11 +14,22 @@ public class EventoTest {
     public void testToString() {
         // Arrange
         Evento evento = new Evento();
-        evento.setNombre("Evento de prueba");
-        evento.setHoraInicio("10:00 AM");
-        evento.setHoraCierre("12:00 PM");
-        evento.setEncargado("John Doe");
-        evento.setFecha("2022-10-01");
+        evento.setNombre("Evento de prueba");       
+        evento.setHoraInicio(Time.valueOf("10:00:00"));
+        evento.setHoraCierre(Time.valueOf("12:00:00"));
+        Empleado encargado = new Empleado("John Doe", 0, 'f', null, 0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);    
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+        Date fecha;
+
+        try {
+            fecha = dateFormat.parse("2022-10-01");
+        } catch (ParseException e) {
+            // Handle parse exception
+            e.printStackTrace();
+            return;
+        }
+        evento.setFecha(fecha);
+
         evento.setLugar("Conference Room");
 
         // Act
