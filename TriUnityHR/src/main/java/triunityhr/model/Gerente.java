@@ -14,7 +14,7 @@ public class Gerente extends Empleado {
     String fechaDeContratacion, ArrayList<String> contratos, ArrayList<String> habilidades, 
     String departamento, ArrayList<String> beneficios, ArrayList<String> reconocimientos,
     String puesto,Set<Permiso> Permisos) {
-        super( nombre,  edad, sexo, Nacionalidad, Identificacion, direccion, telefono, correo, estadoCivil, escolaridad, profesion, iDdeEmpleado, experienciaLaboral, fechaDeContratacion, contratos, habilidades, departamento, beneficios, reconocimientos, puesto);
+        super( nombre, edad, sexo, Nacionalidad, Identificacion, direccion, telefono, correo, estadoCivil, escolaridad, profesion, iDdeEmpleado, experienciaLaboral, fechaDeContratacion, contratos, habilidades, departamento, beneficios, reconocimientos, puesto);
         this.Permisos = Permisos;
     }
 

@@ -2,17 +2,17 @@ package triunityhr.model;
 
 public class Persona {
     // Atributos
-    private String nombre;
-    private int edad;
-    private char sexo;
-    private String Nacionalidad;
-    private int Identificacion;
-    private String direccion;
-    private String telefono;
-    private String correo;
-    private String estadoCivil;
-    private String escolaridad;
-    private String profesion;
+    protected String nombre;
+    protected int edad;
+    protected char sexo;
+    protected String Nacionalidad;
+    protected int Identificacion;
+    protected String direccion;
+    protected String telefono;
+    protected String correo;
+    protected String estadoCivil;
+    protected String escolaridad;
+    protected String profesion;
     
     // Constructor
     public Persona(String nombre, int edad, char sexo, String Nacionalidad, int Identificacion, String direccion, String telefono, String correo, String estadoCivil, String escolaridad, String profesion) {
