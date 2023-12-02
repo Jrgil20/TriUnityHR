@@ -1,6 +1,6 @@
 package triunityhr.model;
 
-import java.util.List;
+import java.util.Set;
 
 public class Departamento {
     // Atributos
@@ -8,12 +8,12 @@ public class Departamento {
     private Departamento dependeDe;
     private String idDepartamento;
     private String[] contacto;
-    private set<Empleado> listaEmpleados;
+    private Set<Empleado> listaEmpleados;
 
     private Gerente jefeDepartamento;
     
     // Constructor
-    public Departamento(String nombreDepartamento, Departamento dependeDe, String idDepartamento, String[] contacto, String[] listaEmpleados, Gerente jefeDepartamento) {
+    public Departamento(String nombreDepartamento, Departamento dependeDe, String idDepartamento, String[] contacto, Set<Empleado> listaEmpleados, Gerente jefeDepartamento) {
         this.nombreDepartamento = nombreDepartamento;
         this.dependeDe = dependeDe;
         this.idDepartamento = idDepartamento;
@@ -55,11 +55,11 @@ public class Departamento {
         this.contacto = contacto;
     }
 
-    public List<Empleado> getListaEmpleados() {
+    public Set<Empleado> getListaEmpleados() {
         return listaEmpleados;
     }
 
-    public void setListaEmpleados(List<Empleado> listaEmpleados) {
+    public void setListaEmpleados(Set<Empleado> listaEmpleados) {
         this.listaEmpleados = listaEmpleados;
     }
 
@@ -82,7 +82,7 @@ public class Departamento {
   
     public Empleado buscarEmpleadoPorId(String idEmpleado) {
         for (Empleado empleado : listaEmpleados) {
-            if (empleado.getIdEmpleado().equals(idEmpleado)) {
+            if (empleado.getIDdeEmpleado().equals(idEmpleado)) {
                 return empleado;
             }
         }

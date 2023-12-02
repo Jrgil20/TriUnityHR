@@ -2,7 +2,7 @@ package triunityhr.model;
 
 import java.sql.Time;
 
-public class horarioLaboral {
+public class HorarioLaboral {
     // Atributos
     private Time inicio;
     private Time fin;
@@ -11,7 +11,7 @@ public class horarioLaboral {
     private int horasExtra;
     
     // Constructor
-    public horarioLaboral(Time inicio, Time fin, Time entrada, Time salida, int horasExtra) {
+    public HorarioLaboral(Time inicio, Time fin, Time entrada, Time salida, int horasExtra) {
         this.inicio = inicio;
         this.fin = fin;
         this.entrada = entrada;

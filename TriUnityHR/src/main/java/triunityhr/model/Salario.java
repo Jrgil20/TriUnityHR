@@ -1,5 +1,7 @@
 package triunityhr.model;
 
+import java.util.Set;
+
 public class Salario {
     // Atributos
     private String periodoDePago = "quincenal";
@@ -9,7 +11,7 @@ public class Salario {
     private Set<Deduccion> deducciones;
 
     // Constructor
-    public Salario(double salarioBase, Bono[] bonos, Deduccion[] deducciones) {
+    public Salario(double salarioBase, Set<Bono> bonos, Set<Deduccion> deducciones) {
         this.salarioBase = salarioBase;
         this.bonos = bonos;
         this.deducciones = deducciones;
@@ -40,20 +42,20 @@ public class Salario {
         this.salarioNeto = salarioNeto;
     }
 
-    public List<Bono> getBonos() {
-        return new ArrayList<>(bonos);
+    public Set<Bono> getBonos() {
+        return bonos;
     }
 
-    public void setBonos(List<Bono> bonos) {
-        this.bonos = new HashSet<>(bonos);
+    public void setBonos(Set<Bono> bonos) {
+        this.bonos = bonos;
     }
 
-    public List<Deduccion> getDeducciones() {
-        return new ArrayList<>(deducciones);
+    public Set<Deduccion> getDeducciones() {
+        return deducciones;
     }
 
-    public void setDeducciones(List<Deduccion> deducciones) {
-        this.deducciones = new HashSet<>(deducciones);
+    public void setDeducciones(Set<Deduccion> deducciones) {
+        this.deducciones = deducciones;
     }
 
     // Metodos
@@ -81,7 +83,7 @@ public class Salario {
         double totalDeducciones = 0;
         for (Deduccion deduccion : deducciones) {
             if (deduccion.getTipo().equals("impuesto"))
-                totalDeducciones += deduccion.getMonto();
+                totalDeducciones += deduccion.getMontoFijo();
         }
         return totalDeducciones;
     }
@@ -89,14 +91,14 @@ public class Salario {
     public double totalDeducciones() {
         double totalDeducciones = 0;
         for (Deduccion deduccion : deducciones) {
-            totalDeducciones += deduccion.getMonto();
+            totalDeducciones += deduccion.getMontoFijo();
         }
         return totalDeducciones;
     }
 
     public double calcularSalariobruto() {
         double totalBonos = totalBonos();
-        double salarioNeto = salarioBase + totalBonos;
+        double salarioBruto= salarioBase + totalBonos;
         return salarioBruto;
     }
 

@@ -22,6 +22,9 @@ public class Evento {
         this.lugar = lugar;
     }
 
+    public Evento() {
+    }
+
     // Getters y Setters
     public String getNombre() {
         return nombre;
@@ -82,9 +85,5 @@ public class Evento {
                 ", lugar='" + lugar + '\'' +
                 '}';
     }
-    
-    // Método para designar el encargado
-    public void designarEncargado(Empleado nuevoEncargado) {
-        this.encargado = nuevoEncargado;
-    }
+
 }
