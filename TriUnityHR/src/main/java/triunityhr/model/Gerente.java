@@ -43,15 +43,15 @@ public class Gerente extends Empleado {
         event.setNombre(nombre);                
         return event;
     }
-    
+    /*no se creo la clase encuesta 
     public void crearEncuesta(){
-        Evaluacion encuesta;
-        encuesta.setCriterios(/*falta el parametro String de los criterios*/);
-        encuesta.setFechaDeEvaluacion(/*falta el parametro de la fecha*/);
-        encuesta.setIdEvaluacion(/*falta el parametro int del id*/);
-        encuesta.setResultado(/*falta el parametro String del resultado*/);
+        Evaluacion encuesta ;
+        encuesta.setCriterios( );
+        encuesta.setFechaDeEvaluacion( );
+        encuesta.setIdEvaluacion( );
+        encuesta.setResultado(/ );
         
         //Falta la logica de como se almacenara la encuesta        
     }
-    
+   */ 
 }
