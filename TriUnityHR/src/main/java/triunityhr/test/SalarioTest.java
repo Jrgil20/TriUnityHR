@@ -1,7 +1,12 @@
-package triunityhr.model;
+package triunityhr.test;
 
 
 import org.junit.jupiter.api.Test;
+
+import triunityhr.model.Bono;
+import triunityhr.model.Deduccion;
+import triunityhr.model.Salario;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.HashSet;

@@ -1,6 +1,10 @@
-package triunityhr.model;
+package triunityhr.test;
 
 import org.junit.jupiter.api.Test;
+
+import triunityhr.model.Empleado;
+import triunityhr.model.Evento;
+
 import static org.junit.jupiter.api.Assertions.*;
 import java.text.SimpleDateFormat;
 import java.util.Date;

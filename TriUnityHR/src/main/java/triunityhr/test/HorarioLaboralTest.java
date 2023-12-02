@@ -1,6 +1,9 @@
-package triunityhr.model;
+package triunityhr.test;
 
 import org.junit.jupiter.api.Test;
+
+import triunityhr.model.HorarioLaboral;
+
 import static org.junit.jupiter.api.Assertions.*;
 import java.sql.Time;
 
