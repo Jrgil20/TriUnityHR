@@ -4,14 +4,19 @@ package triunityhr.model;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class SalarioTest {
 
     @Test
     public void testAgregarBono() {
         // Arrange
         double salarioBase = 1000.0;
-        Bono bono = new Bono("Bono de productividad", 200.0);
-        Salario salario = new Salario(salarioBase, new Bono[]{}, new Deduccion[]{});
+        Bono bono = new Bono("Bono de productividad", 200.0, null, false);
+        Set<Bono> bonos = new HashSet<Bono>();
+        Set<Deduccion> deducciones = new HashSet<Deduccion>();
+        Salario salario = new Salario(salarioBase, bonos, deducciones);
 
         // Act
         salario.agregarBono(bono);
@@ -25,8 +30,10 @@ public class SalarioTest {
     public void testEliminarBono() {
         // Arrange
         double salarioBase = 1000.0;
-        Bono bono = new Bono("Bono de productividad", 200.0);
-        Salario salario = new Salario(salarioBase, new Bono[]{bono}, new Deduccion[]{});
+        Bono bono = new Bono("Bono de productividad", 200.0, null, false);
+        Set<Bono> bonos = new HashSet<Bono>();
+        Set<Deduccion> deducciones = new HashSet<Deduccion>();
+        Salario salario = new Salario(salarioBase, bonos, deducciones);
 
         // Act
         salario.eliminarBono(bono);
@@ -40,8 +47,10 @@ public class SalarioTest {
     public void testAgregarDeduccion() {
         // Arrange
         double salarioBase = 1000.0;
-        Deduccion deduccion = new Deduccion("Impuesto sobre la renta", 150.0);
-        Salario salario = new Salario(salarioBase, new Bono[]{}, new Deduccion[]{});
+        Deduccion deduccion = new Deduccion("Impuesto sobre la renta", null, 0, 150.0);
+        Set<Bono> bonos = new HashSet<Bono>();
+        Set<Deduccion> deducciones = new HashSet<Deduccion>();
+        Salario salario = new Salario(salarioBase, bonos, deducciones);
 
         // Act
         salario.agregarDeduccion(deduccion);
@@ -55,8 +64,10 @@ public class SalarioTest {
     public void testEliminarDeduccion() {
         // Arrange
         double salarioBase = 1000.0;
-        Deduccion deduccion = new Deduccion("Impuesto sobre la renta", 150.0);
-        Salario salario = new Salario(salarioBase, new Bono[]{}, new Deduccion[]{deduccion});
+        Deduccion deduccion = new Deduccion("Impuesto sobre la renta", "Impuesto", 0, 150.0);
+        Set<Bono> bonos = new HashSet<Bono>();
+        Set<Deduccion> deducciones = new HashSet<Deduccion>();
+        Salario salario = new Salario(salarioBase, bonos, deducciones);
 
         // Act
         salario.eliminarDeduccion(deduccion);
@@ -70,11 +81,15 @@ public class SalarioTest {
     public void testTotalBonos() {
         // Arrange
         double salarioBase = 1000.0;
-        Bono bono1 = new Bono("Bono de productividad", 200.0);
-        Bono bono2 = new Bono("Bono de puntualidad", 100.0);
-        Salario salario = new Salario(salarioBase, new Bono[]{bono1, bono2}, new Deduccion[]{});
+        Bono bono1 = new Bono("Bono de productividad", 200.0, null, false);
+        Bono bono2 = new Bono("Bono de puntualidad", 100.0, null, false);
+        Set<Bono> bonos = new HashSet<Bono>();
+        Set<Deduccion> deducciones = new HashSet<Deduccion>();
+        Salario salario = new Salario(salarioBase, bonos, deducciones);
 
         // Act
+        salario.agregarBono(bono1);
+        salario.agregarBono(bono2);
         double totalBonos = salario.totalBonos();
 
         // Assert
@@ -85,12 +100,17 @@ public class SalarioTest {
     public void testTotalImpuestos() {
         // Arrange
         double salarioBase = 1000.0;
-        Deduccion deduccion1 = new Deduccion("Impuesto sobre la renta", 150.0);
-        Deduccion deduccion2 = new Deduccion("Impuesto sobre ventas", 50.0);
-        Deduccion deduccion3 = new Deduccion("Seguro social", 100.0);
-        Salario salario = new Salario(salarioBase, new Bono[]{}, new Deduccion[]{deduccion1, deduccion2, deduccion3});
+        Deduccion deduccion1 = new Deduccion("Impuesto sobre la renta", "impuesto", 0, 150.0);
+        Deduccion deduccion2 = new Deduccion("Impuesto sobre ventas", "impuesto", 0, 50.0);
+        Deduccion deduccion3 = new Deduccion("Seguro social", "impuesto", 0, 100.0);
+        Set<Bono> bonos = new HashSet<Bono>();
+        Set<Deduccion> deducciones = new HashSet<Deduccion>();
+        Salario salario = new Salario(salarioBase, bonos, deducciones);
 
         // Act
+        salario.agregarDeduccion(deduccion1);
+        salario.agregarDeduccion(deduccion2);
+        salario.agregarDeduccion(deduccion3);
         double totalImpuestos = salario.totalImpuestos();
 
         // Assert
@@ -101,27 +121,36 @@ public class SalarioTest {
     public void testTotalDeducciones() {
         // Arrange
         double salarioBase = 1000.0;
-        Deduccion deduccion1 = new Deduccion("Impuesto sobre la renta", 150.0);
-        Deduccion deduccion2 = new Deduccion("Seguro social", 100.0);
-        Salario salario = new Salario(salarioBase, new Bono[]{}, new Deduccion[]{deduccion1, deduccion2});
+        Deduccion deduccion1 = new Deduccion("Impuesto sobre la renta", "Impuesto", 0, 150.0);
+        Deduccion deduccion2 = new Deduccion("Seguro social", "Seguro", 0, 100.0);
+        Set<Bono> bonos = new HashSet<Bono>();
+        Set<Deduccion> deducciones = new HashSet<Deduccion>();
+        Salario salario = new Salario(salarioBase, bonos, deducciones);
 
         // Act
+        salario.agregarDeduccion(deduccion1);
+        salario.agregarDeduccion(deduccion2);
         double totalDeducciones = salario.totalDeducciones();
 
         // Assert
         assertEquals(250.0, totalDeducciones);
     }
 
+
     @Test
     public void testCalcularSalarioBruto() {
         // Arrange
         double salarioBase = 1000.0;
-        Bono bono1 = new Bono("Bono de productividad", 200.0);
-        Bono bono2 = new Bono("Bono de puntualidad", 100.0);
-        Salario salario = new Salario(salarioBase, new Bono[]{bono1, bono2}, new Deduccion[]{});
+        Bono bono1 = new Bono("Bono de productividad", 200.0, null, false);
+        Bono bono2 = new Bono("Bono de puntualidad", 100.0, null, false);
+        Set<Bono> bonos = new HashSet<Bono>();
+        Set<Deduccion> deducciones = new HashSet<Deduccion>();
+        Salario salario = new Salario(salarioBase, bonos, deducciones);
 
         // Act
-        double salarioBruto = salario.calcularSalarioBruto();
+        salario.agregarBono(bono1);
+        salario.agregarBono(bono2);
+        double salarioBruto = salario.calcularSalariobruto();
 
         // Assert
         assertEquals(1300.0, salarioBruto);
@@ -131,13 +160,19 @@ public class SalarioTest {
     public void testCalcularSalarioNeto() {
         // Arrange
         double salarioBase = 1000.0;
-        Bono bono1 = new Bono("Bono de productividad", 200.0);
-        Bono bono2 = new Bono("Bono de puntualidad", 100.0);
-        Deducion deduccion1 = new Deducion("Impuesto sobre la renta", 150.0);
-        Deducion deduccion2 = new Deducionn("Seguro social", 100.0);
-        Salario salario = new Salario(salarioBase, new Bono[]{bono1, bono2}, new Deducion[]{deduccion1, deduccion2});
+        Bono bono1 = new Bono("Bono de productividad", 200.0, null, false);
+        Bono bono2 = new Bono("Bono de puntualidad", 100.0, null, false);
+        Deduccion deduccion1 = new Deduccion("Impuesto sobre la renta", "Impuesto", 0, 150.0);
+        Deduccion deduccion2 = new Deduccion("Seguro social", null, 0, 100.0);
+        Set<Bono> bonos = new HashSet<>();
+        Set<Deduccion> deducciones = new HashSet<>();
+        Salario salario = new Salario(salarioBase, bonos, deducciones);
 
         // Act
+        salario.agregarBono(bono1);
+        salario.agregarBono(bono2);
+        salario.agregarDeduccion(deduccion1);
+        salario.agregarDeduccion(deduccion2);
         double salarioNeto = salario.calcularSalarioNeto();
 
         // Assert
