@@ -82,9 +82,5 @@ public class Evento {
                 ", lugar='" + lugar + '\'' +
                 '}';
     }
-    
-    // Método para designar el encargado
-    public void designarEncargado(Empleado nuevoEncargado) {
-        this.encargado = nuevoEncargado;
-    }
+
 }
