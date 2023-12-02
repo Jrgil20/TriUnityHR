@@ -7,14 +7,14 @@ import java.util.Date;
 import java.text.ParseException;
 import java.sql.Time;
 
+
 public class EventoTest {
 
     @Test
     public void testToString() {
         // Arrange
         Evento evento = new Evento();
-        evento.setNombre("Evento de prueba");
-        
+        evento.setNombre("Evento de prueba");       
         evento.setHoraInicio(Time.valueOf("10:00:00"));
         evento.setHoraCierre(Time.valueOf("12:00:00"));
         Empleado encargado = new Empleado("John Doe", 0, 'f', null, 0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);    
@@ -29,6 +29,7 @@ public class EventoTest {
             return;
         }
         evento.setFecha(fecha);
+
         evento.setLugar("Conference Room");
 
         // Act
