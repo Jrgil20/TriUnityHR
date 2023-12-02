@@ -1,5 +1,6 @@
 package triunityhr.model;
 
+import java.sql.Time;
 import java.util.ArrayList;
 import java.util.Set;
 import java.util.Date;
@@ -32,14 +33,14 @@ public class Gerente extends Empleado {
         //acciones respecto a la asignación de la tarea del empleado        
     }
     
-    public Evento planificarEvento(){
-        Evento event;
+    public Evento planificarEvento(Date fecha,Time horaCierre,Time horaInicio,String lugar,String nombre){
+        Evento event = new Evento();
         //event.setEncargado(); <----- falta ver la integración del empleado        
-        event.setFecha(/*falta el parametro de la fecha*/);
-        event.setHoraInicio(/*falta el parametro de la hora de inicio*/);
-        event.setHoraCierre(/*falta el parametro de la hora de cierre*/);
-        event.setLugar(/*falta el parametro String del lugar*/);
-        event.setNombre(/*falta el parametro String del nombre del evento*/);                
+        event.setFecha(fecha);
+        event.setHoraInicio(horaInicio);
+        event.setHoraCierre(horaCierre);
+        event.setLugar(lugar);
+        event.setNombre(nombre);                
         return event;
     }
     
