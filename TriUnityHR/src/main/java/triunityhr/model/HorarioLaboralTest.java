@@ -2,16 +2,17 @@ package triunityhr.model;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import java.sql.Time;
 
 public class HorarioLaboralTest {
 
     @Test
     public void testCalcularCumplimiento() {
         // Arrange
-        Time inicio = new Time(9, 0, 0);
-        Time fin = new Time(17, 0, 0);
-        Time entrada = new Time(8, 45, 0);
-        Time salida = new Time(17, 15, 0);
+        Time inicio = Time.valueOf("09:00:00");;
+        Time fin = Time.valueOf("17:00:00");
+        Time entrada = Time.valueOf("08:45:00");;
+        Time salida = Time.valueOf("17:15:00");
         int horasExtra = 2;
         HorarioLaboral horario = new HorarioLaboral(inicio, fin, entrada, salida, horasExtra);
         
