@@ -118,36 +118,55 @@ public class Empleado extends Persona {
     }
         
     // Metodos
+    public void agregarExperienciaLaboral(String experienciaLaboral) {
+        this.experienciaLaboral.add(experienciaLaboral);
+    }
+    public void eliminarExperienciaLaboral(String experienciaLaboral) {
+        this.experienciaLaboral.remove(experienciaLaboral);
+    }
+
+    public void agregarHabilidad(String habilidad) {
+        this.habilidades.add(habilidad);
+    }
+    public void eliminarHabilidad(String habilidad) {
+        this.habilidades.remove(habilidad);
+    }
+
+    public void agregarBeneficio(String beneficio) {
+        this.beneficios.add(beneficio);
+    }
+    public void eliminarBeneficio(String beneficio) {
+        this.beneficios.remove(beneficio);
+    }
+
+    public void agregarReconocimiento(String reconocimiento) {
+        this.reconocimientos.add(reconocimiento);
+    }
+    public void eliminarReconocimiento(String reconocimiento) {
+        this.reconocimientos.remove(reconocimiento);
+    }
+
+    public void agregarContrato(Contrato contrato) {
+        this.contratos.add(contrato);
+    }
+    public void eliminarContrato(Contrato contrato) {
+        this.contratos.remove(contrato);
+    }
+
+
     public void registrarEntradaSalida(boolean esEntrada) {
-        //LocalDateTime horaActual = LocalDateTime.now();
+        LocalDateTime horaActual = LocalDateTime.now();
         if (esEntrada) {
-            // Lógica adicional para registrar la entrada del empleado
+            for (Contrato contrato : contratos) {
+                contrato.setHorarioLaboral(horaActual).SetHoraEntrada(horaActual);
+            }
         } else {
-            // Lógica adicional para registrar la salida del empleado
-        }
-    }
-    
-    public void cancelarContrato(Contrato contrato){
-        //Estado momentaneo para pruebas
-        contratos.remove(contrato);
-    }
-    
-    public void renovarContrato(int indexContrato){
-        //Estado momentaneo para pruebas
-        Contrato[] auxContrato = new Contrato[contratos.size()];
-        contratos.toArray(auxContrato);
-        for(int i = 0; i < auxContrato.length ; i++){
-            if(i == indexContrato){
-                auxContrato[i].setFechaFinal(/*
-                Logica para sumarle dias a 
-                la fecha final actual*/);
+            for (Contrato contrato : contratos) {
+                contrato.setHorarioLaboral(horaActual).SetHoraSalida(horaActual);
             }
         }
     }
     
-    public void solicitarTiempoLibre(int indexContrato){        
-        //contratos.get(indexContrato).setTiempoLibre(
-        ///*Ingreso de los datos del tiempo libre*/);
-    }    
+    
   
 }
