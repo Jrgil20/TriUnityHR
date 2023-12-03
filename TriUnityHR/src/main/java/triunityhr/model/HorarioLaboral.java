@@ -61,13 +61,33 @@ public class HorarioLaboral {
     }
     
     // Métodos
-    public int calcularCumplimiento() {
+    public void RegistrarHorasExtra() {
+        long diferenciaEntradaSalida = salida.getTime() - entrada.getTime();
+        
+        int minutosTrabajados = (int) (diferenciaEntradaSalida / 1000 / 60);
+        int minutosACumplir = (int) ((fin.getTime() - inicio.getTime()) / 1000 / 60);
+        
+        int horasTrabajadas = minutosTrabajados / 60;
+        int horasACumplir = minutosACumplir / 60;
+         int horasAdicionales;
+        if (horasTrabajadas > horasACumplir) {
+            horasAdicionales= horasTrabajadas - horasACumplir;
+        } else {
+            horasAdicionales=0;
+        }
+        horasExtra =+ horasAdicionales;
+    }
+
+    public Boolean calcularCumplimiento() {
         long diferenciaInicioFin = fin.getTime() - inicio.getTime();
         long diferenciaEntradaSalida = salida.getTime() - entrada.getTime();
         
         int cumplimiento = (int) ((diferenciaEntradaSalida - diferenciaInicioFin) / 1000 / 60);
-        
-        return cumplimiento;
+        if (cumplimiento > 0) {
+            return true;    
+        }else{
+            return false;
+        } 
     }
 
     
