@@ -13,7 +13,9 @@ public class Evaluacion {
     private String areaEvaluada;
     
     // Constructor
-    public Evaluacion(int idEvaluacion, Date fechaDeEvaluacion, String resultado, String comentarios, int calificacion, String[] criterios, String areaEvaluada) {
+    public Evaluacion(int idEvaluacion, Date fechaDeEvaluacion, 
+    String resultado, String comentarios, int calificacion, 
+    String[] criterios, String areaEvaluada) {
         this.idEvaluacion = idEvaluacion;
         this.fechaDeEvaluacion = fechaDeEvaluacion;
         this.resultado = resultado;
