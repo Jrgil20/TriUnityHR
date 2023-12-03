@@ -13,7 +13,9 @@ public class Departamento {
     private Gerente jefeDepartamento;
     
     // Constructor
-    public Departamento(String nombreDepartamento, Departamento dependeDe, String idDepartamento, String[] contacto, Set<Empleado> listaEmpleados, Gerente jefeDepartamento) {
+    public Departamento(String nombreDepartamento, Departamento dependeDe, 
+    String idDepartamento, String[] contacto, 
+    Set<Empleado> listaEmpleados, Gerente jefeDepartamento) {
         this.nombreDepartamento = nombreDepartamento;
         this.dependeDe = dependeDe;
         this.idDepartamento = idDepartamento;
@@ -71,15 +73,19 @@ public class Departamento {
         this.jefeDepartamento = jefeDepartamento;
     }
 
-    // Metodos de la clase
+    //Métodos de la clase
+    
+    //Método para agregar un empleado a la lista
     public void agregarEmpleado(Empleado empleado) {
         listaEmpleados.add(empleado);
     }
 
+    //Método para eliminar un empleado de la lista
     public void eliminarEmpleado(Empleado empleado) {
         listaEmpleados.remove(empleado);
     }
   
+    //Método para buscar un empleado en la lista según su ID
     public Empleado buscarEmpleadoPorId(String idEmpleado) {
         for (Empleado empleado : listaEmpleados) {
             if (empleado.getIDdeEmpleado().equals(idEmpleado)) {

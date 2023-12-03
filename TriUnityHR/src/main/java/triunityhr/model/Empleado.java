@@ -25,13 +25,22 @@ public class Empleado extends Persona {
     protected String puesto;
 
     // Constructor
-    public Empleado(String nombre,int edad, char sexo, String Nacionalidad, int Identificacion,
-            String direccion, String telefono, String correo, String estadoCivil, String escolaridad, 
-            String profesion, String iDdeEmpleado, ArrayList<String> experienciaLaboral, 
-            String fechaDeContratacion, Set<Contrato> contratos, ArrayList<String> habilidades, 
-            String departamento, ArrayList<String> beneficios, ArrayList<String> reconocimientos, String puesto) {
-        super( nombre, edad, sexo, Nacionalidad, Identificacion, direccion, telefono, correo, estadoCivil, escolaridad, profesion); 
-            // Explicitly invoke the constructor of the superclass Persona
+    public Empleado(String nombre,int edad, char sexo, String nacionalidad, 
+    int identificacion,
+    String direccion, String telefono, String correo, 
+    String estadoCivil, String escolaridad, 
+    String profesion, String iDdeEmpleado, 
+    ArrayList<String> experienciaLaboral, 
+    String fechaDeContratacion, Set<Contrato> contratos, 
+    ArrayList<String> habilidades, 
+    String departamento, ArrayList<String> beneficios, 
+    ArrayList<String> reconocimientos, String puesto) {
+        
+        //Llama al constructor de la clase padre Persona
+        super( nombre, edad, sexo, nacionalidad, identificacion, 
+                direccion, telefono, correo, 
+                estadoCivil, escolaridad, profesion); 
+                
         this.iDdeEmpleado = iDdeEmpleado;
         this.experienciaLaboral = experienciaLaboral;
         this.fechaDeContratacion = fechaDeContratacion;
@@ -153,7 +162,9 @@ public class Empleado extends Persona {
         this.contratos.remove(contrato);
     }
 
-
+    //Métodos
+    
+    //Método para registrar la entrada de un empleado
     public void registrarEntradaSalida(boolean esEntrada) {
         LocalDateTime horaActual = LocalDateTime.now();
         if (esEntrada) {

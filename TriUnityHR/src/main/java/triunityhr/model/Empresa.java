@@ -53,9 +53,13 @@ public class Empresa {
     }
     
     // Métodos
+    
+    //Método para agregar un departamento
     public void agregarDepartamento(Departamento departamento) {
         this.listaDepartamentos.add(departamento);
     }
+    
+    //Método para eliminar un departamento
     public void eliminarDepartamento(Departamento departamento) {
         this.listaDepartamentos.remove(departamento);
     }

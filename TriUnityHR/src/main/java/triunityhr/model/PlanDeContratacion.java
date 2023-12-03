@@ -3,6 +3,7 @@ package triunityhr.model;
 import java.util.Date;
 
 public class PlanDeContratacion {
+    
     // Atributos
     private Date periodo;
     private String[] vacantes;
@@ -10,7 +11,8 @@ public class PlanDeContratacion {
     private Gerente responsable;
     
     // Constructor
-    public PlanDeContratacion(Date periodo, String[] vacantes, String[] contratacionRequerida, Gerente responsable) {
+    public PlanDeContratacion(Date periodo, String[] vacantes, 
+            String[] contratacionRequerida, Gerente responsable) {
         this.periodo = periodo;
         this.vacantes = vacantes;
         this.contratacionRequerida = contratacionRequerida;
