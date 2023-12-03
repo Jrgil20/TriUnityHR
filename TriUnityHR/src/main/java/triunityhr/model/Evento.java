@@ -80,7 +80,7 @@ public class Evento {
                 "nombre='" + nombre + '\'' +
                 ", horaInicio=" + horaInicio +
                 ", horaCierre=" + horaCierre +
-                ", encargado=" + encargado +
+                ", encargado=" + encargado.nombre +
                 ", fecha=" + fecha +
                 ", lugar='" + lugar + '\'' +
                 '}';

@@ -1,7 +1,7 @@
 package triunityhr.model;
 
 
-import java.time.LocalDateTime;
+//import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 
@@ -114,7 +114,7 @@ public class Empleado extends Persona {
         
     // Metodos
     public void registrarEntradaSalida(boolean esEntrada) {
-        LocalDateTime horaActual = LocalDateTime.now();
+        //LocalDateTime horaActual = LocalDateTime.now();
         if (esEntrada) {
             // Lógica adicional para registrar la entrada del empleado
         } else {
