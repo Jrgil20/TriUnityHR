@@ -17,7 +17,7 @@ public class Encuesta extends Formulario{
         //Llamada a la clase padre Formulario
         super(id, nombre, fecha, descripccion, estado);
         this.preguntas = preguntas;
-        this.respuestas = respuestas;
+        //this.respuestas = respuestas;
         this.departamento = departamento;
     }
 

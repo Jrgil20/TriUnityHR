@@ -1,6 +1,7 @@
 package triunityhr.model;
 
 import java.sql.Time;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Set;
 import java.util.Date;
@@ -62,13 +63,13 @@ public class Gerente extends Empleado {
         event.setNombre(nombre);                
         return event;
     }
-    
-    public void crearEncuesta(){
+   /* 
+    public void crearEncuesta(int){
         Evaluacion encuesta ;
         encuesta.setCriterios( );
         encuesta.setFechaDeEvaluacion( );
         encuesta.setIdEvaluacion( );
         encuesta.setResultado( );
       
-    }
+    }*/
 }
