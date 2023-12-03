@@ -1,8 +1,13 @@
 package triunityhr.model;
 
 
-//import java.time.LocalDateTime;
+
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.Set;
 
 
 public class Empleado extends Persona {
@@ -10,7 +15,7 @@ public class Empleado extends Persona {
     protected String iDdeEmpleado;
     protected ArrayList<String> experienciaLaboral;
     protected String fechaDeContratacion;
-    protected ArrayList<String> contratos;
+    protected Set<Contrato> contratos;
     protected ArrayList<String> habilidades;
     protected String departamento;
     // aun no se define que es beneficios
@@ -23,7 +28,7 @@ public class Empleado extends Persona {
     public Empleado(String nombre,int edad, char sexo, String Nacionalidad, int Identificacion,
             String direccion, String telefono, String correo, String estadoCivil, String escolaridad, 
             String profesion, String iDdeEmpleado, ArrayList<String> experienciaLaboral, 
-            String fechaDeContratacion, ArrayList<String> contratos, ArrayList<String> habilidades, 
+            String fechaDeContratacion, Set<Contrato> contratos, ArrayList<String> habilidades, 
             String departamento, ArrayList<String> beneficios, ArrayList<String> reconocimientos, String puesto) {
         super( nombre, edad, sexo, Nacionalidad, Identificacion, direccion, telefono, correo, estadoCivil, escolaridad, profesion); 
             // Explicitly invoke the constructor of the superclass Persona
@@ -64,11 +69,11 @@ public class Empleado extends Persona {
         this.fechaDeContratacion = fechaDeContratacion;
     }
 
-    public ArrayList<String> getContratos() {
+    public Set<Contrato> getContratos() {
         return contratos;
     }
 
-    public void setContratos(ArrayList<String> contratos) {
+    public void setContratos(Set<Contrato> contratos) {
         this.contratos = contratos;
     }
 
@@ -121,5 +126,28 @@ public class Empleado extends Persona {
             // Lógica adicional para registrar la salida del empleado
         }
     }
+    
+    public void cancelarContrato(Contrato contrato){
+        //Estado momentaneo para pruebas
+        contratos.remove(contrato);
+    }
+    
+    public void renovarContrato(int indexContrato){
+        //Estado momentaneo para pruebas
+        Contrato[] auxContrato = new Contrato[contratos.size()];
+        contratos.toArray(auxContrato);
+        for(int i = 0; i < auxContrato.length ; i++){
+            if(i == indexContrato){
+                auxContrato[i].setFechaFinal(/*
+                Logica para sumarle dias a 
+                la fecha final actual*/);
+            }
+        }
+    }
+    
+    public void solicitarTiempoLibre(int indexContrato){        
+        //contratos.get(indexContrato).setTiempoLibre(
+        ///*Ingreso de los datos del tiempo libre*/);
+    }    
   
 }
