@@ -2,6 +2,7 @@ package triunityhr.model;
 
 import java.util.Date;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.Duration;
 
 public class Contrato {
@@ -76,11 +77,11 @@ public class Contrato {
         this.tiempoLibre = tiempoLibre;
     }
 
-    public Horario getHorarioLaboral() {
+    public HorarioLaboral getHorarioLaboral() {
         return horario;
     }
 
-    public void setHorario(Horario horario) {
+    public void setHorario(HorarioLaboral horario) {
         this.horario = horario;
 
     }

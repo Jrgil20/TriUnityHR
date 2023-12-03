@@ -1,26 +1,32 @@
 package triunityhr.model;
 
 
-import java.time.LocalDateTime;
+//import java.time.LocalDateTime;
+import java.util.ArrayList;
 
 
 public class Empleado extends Persona {
     //Atributos
-    private String iDdeEmpleado;
-    private ArrayList<String> experienciaLaboral;
-    private String fechaDeContratacion;
-    private ArrayList<String> contratos;
-    private ArrayList<String> habilidades;
-    private String departamento;
+    protected String iDdeEmpleado;
+    protected ArrayList<String> experienciaLaboral;
+    protected String fechaDeContratacion;
+    protected ArrayList<String> contratos;
+    protected ArrayList<String> habilidades;
+    protected String departamento;
     // aun no se define que es beneficios
-    private ArrayList<String> beneficios;
+    protected ArrayList<String> beneficios;
     // aun no se define que es reconocimiento
-    private ArrayList<String> reconocimientos;
-    private String puesto;
+    protected ArrayList<String> reconocimientos;
+    protected String puesto;
 
     // Constructor
-    public Empleado(String iDdeEmpleado, ArrayList<String> experienciaLaboral, String fechaDeContratacion, ArrayList<String> contratos, ArrayList<String> habilidades, String departamento, ArrayList<String> beneficios, ArrayList<String> reconocimientos, String puesto) {
-        super(); // Explicitly invoke the constructor of the superclass Persona
+    public Empleado(String nombre,int edad, char sexo, String Nacionalidad, int Identificacion,
+            String direccion, String telefono, String correo, String estadoCivil, String escolaridad, 
+            String profesion, String iDdeEmpleado, ArrayList<String> experienciaLaboral, 
+            String fechaDeContratacion, ArrayList<String> contratos, ArrayList<String> habilidades, 
+            String departamento, ArrayList<String> beneficios, ArrayList<String> reconocimientos, String puesto) {
+        super( nombre, edad, sexo, Nacionalidad, Identificacion, direccion, telefono, correo, estadoCivil, escolaridad, profesion); 
+            // Explicitly invoke the constructor of the superclass Persona
         this.iDdeEmpleado = iDdeEmpleado;
         this.experienciaLaboral = experienciaLaboral;
         this.fechaDeContratacion = fechaDeContratacion;
@@ -108,7 +114,7 @@ public class Empleado extends Persona {
         
     // Metodos
     public void registrarEntradaSalida(boolean esEntrada) {
-        LocalDateTime horaActual = LocalDateTime.now();
+        //LocalDateTime horaActual = LocalDateTime.now();
         if (esEntrada) {
             // Lógica adicional para registrar la entrada del empleado
         } else {

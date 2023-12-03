@@ -1,24 +1,57 @@
 package triunityhr.model;
 
+import java.sql.Time;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Set;
+import java.util.Date;
 
 public class Gerente extends Empleado {
     // Atributos
-    private List<Permiso> Permisos;
+    private Set<Permiso> Permisos;
 
     // Constructor
-    public Gerente() {
-        super();
-        Permisos = new ArrayList<>();
+    public Gerente(String nombre,int edad, char sexo, String Nacionalidad, int Identificacion,
+    String direccion, String telefono, String correo, String estadoCivil, String escolaridad, 
+    String profesion, String iDdeEmpleado, ArrayList<String> experienciaLaboral, 
+    String fechaDeContratacion, ArrayList<String> contratos, ArrayList<String> habilidades, 
+    String departamento, ArrayList<String> beneficios, ArrayList<String> reconocimientos,
+    String puesto,Set<Permiso> Permisos) {
+        super( nombre, edad, sexo, Nacionalidad, Identificacion, direccion, telefono, correo, estadoCivil, escolaridad, profesion, iDdeEmpleado, experienciaLaboral, fechaDeContratacion, contratos, habilidades, departamento, beneficios, reconocimientos, puesto);
+        this.Permisos = Permisos;
     }
 
     // Getters y Setters
-    public List<Permiso> getPermisos() {
+    public Set<Permiso> getPermisos() {
         return Permisos;
     }
 
-    public void setPermisos(List<Permiso> permisos) {
+    public void setPermisos(Set<Permiso> permisos) {
         Permisos = permisos;
     }
+    
+    public void asignarTarea(){
+        //acciones respecto a la asignación de la tarea del empleado        
+    }
+    
+    public Evento planificarEvento(Date fecha,Time horaCierre,Time horaInicio,String lugar,String nombre){
+        Evento event = new Evento();
+        //event.setEncargado(); <----- falta ver la integración del empleado        
+        event.setFecha(fecha);
+        event.setHoraInicio(horaInicio);
+        event.setHoraCierre(horaCierre);
+        event.setLugar(lugar);
+        event.setNombre(nombre);                
+        return event;
+    }
+    /*no se creo la clase encuesta 
+    public void crearEncuesta(){
+        Evaluacion encuesta ;
+        encuesta.setCriterios( );
+        encuesta.setFechaDeEvaluacion( );
+        encuesta.setIdEvaluacion( );
+        encuesta.setResultado(/ );
+        
+        //Falta la logica de como se almacenara la encuesta        
+    }
+   */ 
 }
