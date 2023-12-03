@@ -127,27 +127,6 @@ public class Empleado extends Persona {
         }
     }
     
-    public void cancelarContrato(Contrato contrato){
-        //Estado momentaneo para pruebas
-        contratos.remove(contrato);
-    }
     
-    public void renovarContrato(int indexContrato){
-        //Estado momentaneo para pruebas
-        Contrato[] auxContrato = new Contrato[contratos.size()];
-        contratos.toArray(auxContrato);
-        for(int i = 0; i < auxContrato.length ; i++){
-            if(i == indexContrato){
-                auxContrato[i].setFechaFinal(/*
-                Logica para sumarle dias a 
-                la fecha final actual*/);
-            }
-        }
-    }
-    
-    public void solicitarTiempoLibre(int indexContrato){        
-        //contratos.get(indexContrato).setTiempoLibre(
-        ///*Ingreso de los datos del tiempo libre*/);
-    }    
   
 }
