@@ -166,16 +166,15 @@ public class Empleado extends Persona {
     //Métodos
     
     //Método para registrar la entrada de un empleado
-    public void registrarEntradaSalida(boolean esEntrada,Time horaActual) {
+    public void registrarEntradaSalida(boolean esEntrada) {
+        Time horaActual = null; //<-- modificar para entrega final
         if (esEntrada) {
             for (Contrato contrato : contratos) {
-                contrato.getHorarioLaboral().setEntrada(
-                        horaActual);
+                contrato.getHorarioLaboral().setEntrada(horaActual);
             }
         } else {
             for (Contrato contrato : contratos) {
-                contrato.getHorarioLaboral().setSalida(
-                        horaActual);
+                contrato.getHorarioLaboral().setSalida(horaActual);
             }
         }
     }
