@@ -2,6 +2,7 @@ package triunityhr.model;
 
 
 
+import java.sql.Time;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -165,15 +166,16 @@ public class Empleado extends Persona {
     //Métodos
     
     //Método para registrar la entrada de un empleado
-    public void registrarEntradaSalida(boolean esEntrada) {
-        LocalDateTime horaActual = LocalDateTime.now();
+    public void registrarEntradaSalida(boolean esEntrada,Time horaActual) {
         if (esEntrada) {
             for (Contrato contrato : contratos) {
-                contrato.setHorarioLaboral(horaActual).SetHoraEntrada(horaActual);
+                contrato.getHorarioLaboral().setEntrada(
+                        horaActual);
             }
         } else {
             for (Contrato contrato : contratos) {
-                contrato.setHorarioLaboral(horaActual).SetHoraSalida(horaActual);
+                contrato.getHorarioLaboral().setSalida(
+                        horaActual);
             }
         }
     }

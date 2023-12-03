@@ -83,7 +83,7 @@ public class Contrato {
         return horario;
     }
 
-    public void setHorario(HorarioLaboral horario) {
+    public void setHorarioLaboral(HorarioLaboral horario) {
         this.horario = horario;
 
     }
