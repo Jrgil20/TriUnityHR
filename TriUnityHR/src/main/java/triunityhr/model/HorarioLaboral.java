@@ -11,7 +11,8 @@ public class HorarioLaboral {
     private int horasExtra;
     
     // Constructor
-    public HorarioLaboral(Time inicio, Time fin, Time entrada, Time salida, int horasExtra) {
+    public HorarioLaboral(Time inicio, Time fin, Time entrada, 
+            Time salida, int horasExtra) {
         this.inicio = inicio;
         this.fin = fin;
         this.entrada = entrada;
@@ -61,6 +62,8 @@ public class HorarioLaboral {
     }
     
     // Métodos
+    
+    //Método para registrar horas extra en el horario laboral
     public void RegistrarHorasExtra() {
         long diferenciaEntradaSalida = salida.getTime() - entrada.getTime();
         
@@ -78,6 +81,7 @@ public class HorarioLaboral {
         horasExtra =+ horasAdicionales;
     }
 
+    //Método para calcular el cumplimiento del horario laboral
     public Boolean calcularCumplimiento() {
         long diferenciaInicioFin = fin.getTime() - inicio.getTime();
         long diferenciaEntradaSalida = salida.getTime() - entrada.getTime();

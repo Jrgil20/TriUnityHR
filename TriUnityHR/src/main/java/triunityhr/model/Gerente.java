@@ -10,13 +10,22 @@ public class Gerente extends Empleado {
     private Set<Permiso> Permisos;
 
     // Constructor
-    public Gerente(String nombre,int edad, char sexo, String Nacionalidad, int Identificacion,
-    String direccion, String telefono, String correo, String estadoCivil, String escolaridad, 
-    String profesion, String iDdeEmpleado, ArrayList<String> experienciaLaboral, 
-    String fechaDeContratacion, ArrayList<String> contratos, ArrayList<String> habilidades, 
-    String departamento, ArrayList<String> beneficios, ArrayList<String> reconocimientos,
+    public Gerente(String nombre,int edad, char sexo, 
+    String nacionalidad, int identificacion,
+    String direccion, String telefono, String correo, String estadoCivil, 
+    String escolaridad, String profesion, String iDdeEmpleado, 
+    ArrayList<String> experienciaLaboral, String fechaDeContratacion, 
+    Set<Contrato> contratos, ArrayList<String> habilidades, 
+    String departamento, ArrayList<String> beneficios, 
+    ArrayList<String> reconocimientos,
     String puesto,Set<Permiso> Permisos) {
-        super( nombre, edad, sexo, Nacionalidad, Identificacion, direccion, telefono, correo, estadoCivil, escolaridad, profesion, iDdeEmpleado, experienciaLaboral, fechaDeContratacion, contratos, habilidades, departamento, beneficios, reconocimientos, puesto);
+        
+        //Llama al constructor de la clase padre Empleado
+        super( nombre, edad, sexo, nacionalidad, identificacion, 
+                direccion, telefono, correo, estadoCivil, escolaridad, 
+                profesion, iDdeEmpleado, experienciaLaboral, 
+                fechaDeContratacion, contratos, habilidades, departamento, 
+                beneficios, reconocimientos, puesto);
         this.Permisos = Permisos;
     }
 
@@ -31,16 +40,19 @@ public class Gerente extends Empleado {
     
     // Métodos
     
+    //Método para agregar un Permiso
     public void agregarPermiso(Permiso permiso) {
         Permisos.add(permiso);
     }
 
+    //Método para eliminar un Permiso
     public void eliminarPermiso(Permiso permiso) {
         Permisos.remove(permiso);
     }
 
-    
-    public Evento planificarEvento(Empleado encargado,Date fecha,Time horaCierre,Time horaInicio,String lugar,String nombre){
+    //Método para planificar un Evento    
+    public Evento planificarEvento(Empleado encargado, Date fecha, 
+            Time horaCierre,Time horaInicio,String lugar,String nombre){
         Evento event = new Evento();
         event.setEncargado(encargado);     
         event.setFecha(fecha);
@@ -50,6 +62,7 @@ public class Gerente extends Empleado {
         event.setNombre(nombre);                
         return event;
     }
+    
     /*no se creo la clase encuesta 
     public void crearEncuesta(){
         Evaluacion encuesta ;
