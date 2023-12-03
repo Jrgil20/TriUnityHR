@@ -29,13 +29,20 @@ public class Gerente extends Empleado {
         Permisos = permisos;
     }
     
-    public void asignarTarea(){
-        //acciones respecto a la asignación de la tarea del empleado        
-    }
+    // Métodos
     
-    public Evento planificarEvento(Date fecha,Time horaCierre,Time horaInicio,String lugar,String nombre){
+    public void agregarPermiso(Permiso permiso) {
+        Permisos.add(permiso);
+    }
+
+    public void eliminarPermiso(Permiso permiso) {
+        Permisos.remove(permiso);
+    }
+
+    
+    public Evento planificarEvento(Empleado encargado,Date fecha,Time horaCierre,Time horaInicio,String lugar,String nombre){
         Evento event = new Evento();
-        //event.setEncargado(); <----- falta ver la integración del empleado        
+        event.setEncargado(encargado);     
         event.setFecha(fecha);
         event.setHoraInicio(horaInicio);
         event.setHoraCierre(horaCierre);
