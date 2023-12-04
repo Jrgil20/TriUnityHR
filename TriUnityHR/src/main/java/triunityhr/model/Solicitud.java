@@ -62,14 +62,15 @@ public class Solicitud {
     
     // Métodos
     
-public void marcarEstado(String estado, String motivo) {
-    if (estado.equals("aprobado")) {
-        this.estado = estado;
-        this.motivo = null;
-    } else if (estado.equals("negado")) {
-        this.estado = estado;
-        this.motivo = motivo;
+    //Método para marcar el estado de la solicitud
+    public void marcarEstado(String estado, String motivo) {
+        if (estado.equals("aprobado")) {
+            this.estado = estado;
+            this.motivo = null;
+        } else if (estado.equals("negado")) {
+            this.estado = estado;
+            this.motivo = motivo;
+        }
     }
-}
 
 }

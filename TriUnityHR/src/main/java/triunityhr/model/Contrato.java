@@ -17,7 +17,9 @@ public class Contrato {
     private HorarioLaboral horario;
 
     // Constructor
-    public Contrato(String idContrato, String tipoContrato, Date fechaDeInicio, Date fechaFinal, Salario salario, int tiempoLibre, HorarioLaboral horario) {
+    public Contrato(String idContrato, 
+            String tipoContrato, Date fechaDeInicio, Date fechaFinal, 
+            Salario salario, int tiempoLibre, HorarioLaboral horario) {
 
         this.idContrato = idContrato;
         this.tipoContrato = tipoContrato;
@@ -81,13 +83,14 @@ public class Contrato {
         return horario;
     }
 
-    public void setHorario(HorarioLaboral horario) {
+    public void setHorarioLaboral(HorarioLaboral horario) {
         this.horario = horario;
 
     }
     
     // Métodos
 
+    //Método para calcular el tiempo de antiguedad según el contrato
     public long calcularTiempoAntiguedad(Date fechaInicio) {
         LocalDateTime fechaActual = LocalDateTime.now();
         LocalDateTime fechaInicioLocal = fechaInicio.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();

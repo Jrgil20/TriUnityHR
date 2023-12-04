@@ -1,0 +1,191 @@
+package triunityhr.controller;
+
+import java.sql.Date;
+import java.sql.Time;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
+
+import triunityhr.model.Empresa;
+import triunityhr.model.Contrato;
+import triunityhr.model.Deduccion;
+import triunityhr.model.Departamento;
+import triunityhr.model.Empleado;
+import triunityhr.model.Evento;
+
+public class GestionRH implements Employee {
+
+    private Departamento elegirDepartamento(Empresa empresa,String idDepartamento) {
+        // Recorrer todos los departamentos
+        for (Departamento departamento : empresa.getListaDepartamentos()) {
+            // Verificar si el id del departamento coincide
+            if (departamento.getIdDepartamento().equals(idDepartamento)) {
+                return departamento; // Retornar el departamento encontrado
+            }
+        }
+        return null; // Retornar null si no se encuentra el departamento
+    }
+    
+    //Agregar un empleado a un departamento
+
+    public void AgregarEmpleado(Empresa empresa, String idDepartamento) {
+        // Elegir un departamento de la empresa
+        Departamento departamento = elegirDepartamento(empresa, idDepartamento);
+        //este metodo puede que reciba los valores en la vista y sean pasados como parametros
+        // Crear un nuevo empleado
+        Empleado empleado = null;
+        try {
+            // Asignar los valores correspondientes
+            String nombreAux = null;
+            int edadAux = 0;
+            char sexoAux = 'N';
+            String nacionalidadAux = null;
+            int identificacionAux = 0;
+            String direccionAux = null;
+            String telefonoAux = null;
+            String correoAux = null;
+            String estadoCivilAux = null;
+            String escolaridadAux = null;
+            String profesionAux = null;
+            String idEmpleadoAux = null;
+            ArrayList<String> experienciaLaboralAux = new ArrayList<>();
+            String fechaContratacionAux = null;
+            Set<Contrato> contratosAux = new HashSet<>();
+            ArrayList<String> habilidadesAux = new ArrayList<>();
+            ArrayList<String> beneficiosAux = new ArrayList<>();
+            ArrayList<String> reconocimientosAux = new ArrayList<>();
+            String puestoAux = null;
+
+            // Crear un nuevo empleado
+            empleado = new Empleado(nombreAux, edadAux, sexoAux, nacionalidadAux, identificacionAux, direccionAux,
+                    telefonoAux, correoAux, estadoCivilAux, escolaridadAux, profesionAux, idEmpleadoAux,
+                    experienciaLaboralAux, fechaContratacionAux, contratosAux, habilidadesAux, puestoAux,
+                    beneficiosAux, reconocimientosAux, puestoAux);
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("Error al crear el empleado"); // Lanzar una excepción en caso de error
+        }
+
+        // Agregar el empleado al departamento
+        departamento.agregarEmpleado(empleado);
+
+        // Crear un nuevo evento
+        String nombreEvent = "Incorporación de " + empleado.getNombre();
+        Time horaInicioEvent = null;
+        Time horaCierre = null;
+        Empleado encargado = null;
+        Date fecha = null;
+        String lugar = null;
+        Evento eventIncorporacionDeEmpleado = null;
+        try {
+            horaInicioEvent = Time.valueOf("09:00:00"); // Inicio a las 9 am
+            horaCierre = Time.valueOf("17:00:00"); // Cierre a las 5 pm
+            encargado = null; // Asignar el valor correspondiente
+            fecha = null; // Asignar el valor correspondiente
+            lugar = null; // Asignar el valor correspondiente
+            eventIncorporacionDeEmpleado = new Evento(nombreEvent, horaInicioEvent, horaCierre, encargado, fecha, lugar);
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("Error al crear el evento"); // Lanzar una excepción en caso de error
+        }
+    }
+
+    public void DespedirEmpleado(Empresa empresa, String idDepartamento) {
+        // Elegir un departamento de la empresa
+        Departamento departamento = elegirDepartamento(empresa,idDepartamento);
+
+        // Elegir un empleado del departamento
+        String idEmpleado = null; // Asignar el valor correspondiente
+        Empleado empleado = buscarEmpleado(departamento, idEmpleado);
+
+        // Crear un nuevo evento
+        String nombreEvent = ("Despido de " + empleado.getNombre());
+        Time horaInicioEvent = null;
+        Time horaCierre = null;
+        Empleado encargado = null;
+        Date fecha = null;
+        String lugar = null;
+        Evento eventDespidoDeEmpleado = null;
+        try {
+            horaInicioEvent = Time.valueOf("09:00:00"); // Inicio a las 9 am
+            horaCierre = Time.valueOf("09:15:00"); // Cierre a las 5 pm
+            encargado = null; // Asignar el valor correspondiente
+            fecha = null; // Asignar el valor correspondiente
+            lugar = null; // Asignar el valor correspondiente
+            eventDespidoDeEmpleado = new Evento(nombreEvent, horaInicioEvent, horaCierre, encargado, fecha, lugar);
+        } catch (Exception e) {
+            // Manejar la excepción
+        }
+    }
+
+    //modificar datos del empleado 
+
+    public void CambiarEmpleadoDeDepartamento(Empresa empresa, String idDepartamento) {
+        // Elegir un departamento de la empresa
+        Departamento departamento = elegirDepartamento(empresa, idDepartamento);
+
+        // Elegir un empleado del departamento
+        String idEmpleado = null; // Asignar el valor correspondiente
+        Empleado empleado = buscarEmpleado(departamento, idEmpleado);
+
+        // Elegir un nuevo departamento de la empresa
+        Departamento nuevoDepartamento = elegirDepartamento(empresa, idDepartamento);
+
+        // Cambiar el empleado de departamento
+        departamento.eliminarEmpleado(empleado);
+        nuevoDepartamento.agregarEmpleado(empleado);
+
+    }
+
+    public void CambiarEmpleadoDePuesto(Empresa empresa, String idDepartamento) {
+        // Elegir un departamento de la empresa
+        Departamento departamento = elegirDepartamento(empresa, idDepartamento);
+
+        // Elegir un empleado del departamento
+        String idEmpleado = null; // Asignar el valor correspondiente
+        Empleado empleado = buscarEmpleado(departamento, idEmpleado);
+
+        // Elegir un nuevo puesto para el empleado
+        String nuevoPuesto = null; // Asignar el valor correspondiente
+        empleado.setPuesto(nuevoPuesto);
+
+        
+    }
+
+    public void CambiarEmpleadoDeHorario(Empresa empresa, String idDepartamento) {
+        // Elegir un departamento de la empresa
+        Departamento departamento = elegirDepartamento(empresa, idDepartamento);
+
+        // Elegir un empleado del departamento
+        String idEmpleado = null; // Asignar el valor correspondiente
+        Empleado empleado = buscarEmpleado(departamento, idEmpleado);
+
+        // Elegir un nuevo horario para el empleado
+        String nuevoHorario = null; // Asignar el valor correspondiente
+    }
+
+    public void CambiarEmpleadoDeSalario(Empresa empresa, String idDepartamento) {
+        // Elegir un departamento de la empresa
+        Departamento departamento = elegirDepartamento(empresa, idDepartamento);
+
+        // Elegir un empleado del departamento
+        String idEmpleado = null; // Asignar el valor correspondiente
+        Empleado empleado = buscarEmpleado(departamento, idEmpleado);
+
+        // Elegir un nuevo salario para el empleado
+        double nuevoSalario = 0; // Asignar el valor correspondiente
+    }
+    
+    // Beneficios y Deducciones
+
+    public void AgregarBeneficio(Empleado empleado, String beneficio) {
+        // Elegir un beneficio para el empleado
+        empleado.agregarBeneficio(beneficio);
+    }
+
+    public void EliminarBeneficio(Empleado empleado, String beneficio) {
+        // Elegir un beneficio para el empleado
+        empleado.eliminarBeneficio(beneficio);
+    }
+
+}

@@ -75,6 +75,8 @@ public class Evento {
     }
 
     // Métodos
+    
+    //Método para pasar los datos del Evento a una cadena de caracteres
     public String toString() {
         return "Evento{" +
                 "nombre='" + nombre + '\'' +

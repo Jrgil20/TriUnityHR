@@ -1,11 +1,10 @@
 package triunityhr.model;
 
-import java.util.Date;
+import java.time.LocalDateTime;
+//import java.util.Date;
 
-public class Evaluacion {
+public class Evaluacion extends Formulario{
     // Atributos
-    private int idEvaluacion;
-    private Date fechaDeEvaluacion;
     private String resultado;
     private String comentarios;
     private int calificacion;
@@ -13,9 +12,13 @@ public class Evaluacion {
     private String areaEvaluada;
     
     // Constructor
-    public Evaluacion(int idEvaluacion, Date fechaDeEvaluacion, String resultado, String comentarios, int calificacion, String[] criterios, String areaEvaluada) {
-        this.idEvaluacion = idEvaluacion;
-        this.fechaDeEvaluacion = fechaDeEvaluacion;
+   public Evaluacion(String resultado, String comentarios, int calificacion, 
+    String[] criterios, String areaEvaluada, int id, String nombre, 
+    LocalDateTime fecha, String descripccion, boolean estado) {
+       
+        //Llamada a la clase padre Formulario 
+        super(id, nombre, fecha, descripccion, estado);
+        
         this.resultado = resultado;
         this.comentarios = comentarios;
         this.calificacion = calificacion;
@@ -23,22 +26,7 @@ public class Evaluacion {
         this.areaEvaluada = areaEvaluada;
     }
 
-    // Getters y Setters
-    public int getIdEvaluacion() {
-        return idEvaluacion;
-    }
-
-    public void setIdEvaluacion(int idEvaluacion) {
-        this.idEvaluacion = idEvaluacion;
-    }
-
-    public Date getFechaDeEvaluacion() {
-        return fechaDeEvaluacion;
-    }
-
-    public void setFechaDeEvaluacion(Date fechaDeEvaluacion) {
-        this.fechaDeEvaluacion = fechaDeEvaluacion;
-    }
+    //Getters y Setters
 
     public String getResultado() {
         return resultado;
@@ -79,7 +67,7 @@ public class Evaluacion {
     public void setAreaEvaluada(String areaEvaluada) {
         this.areaEvaluada = areaEvaluada;
     }
-
-    // Métodos
+    
+    //Métodos
     
 }

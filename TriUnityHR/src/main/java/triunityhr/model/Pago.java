@@ -13,7 +13,10 @@ public class Pago {
     private Date fechaDeProcesamiento;
 
     // Constructor
-    public Pago(int idDepago, Date fechaDePago, double montoDePago, String tipoDePago, String detallesDelPago, String estatusDelPago, Date fechaDeProcesamiento) {
+    public Pago(int idDepago, Date fechaDePago, double montoDePago, 
+    String tipoDePago, String detallesDelPago, String estatusDelPago, 
+    Date fechaDeProcesamiento) {
+        
         this.idDepago = idDepago;
         this.fechaDePago = fechaDePago;
         this.montoDePago = montoDePago;

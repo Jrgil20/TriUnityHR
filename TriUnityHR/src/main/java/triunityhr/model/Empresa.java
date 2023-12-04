@@ -1,5 +1,6 @@
 package triunityhr.model;
 
+import java.util.Date;
 import java.util.Set;
 
 public class Empresa {
@@ -53,11 +54,20 @@ public class Empresa {
     }
     
     // Métodos
+    
+    //Método para agregar un departamento
     public void agregarDepartamento(Departamento departamento) {
         this.listaDepartamentos.add(departamento);
     }
+    
+    //Método para eliminar un departamento
     public void eliminarDepartamento(Departamento departamento) {
         this.listaDepartamentos.remove(departamento);
+    }
+    
+    public Informe generarInforme(int id, Date fecha, 
+    String datos, String analisis){        
+        return new Informe(id,fecha,datos,analisis);
     }
 
 }
