@@ -8,6 +8,7 @@ import java.util.Set;
 
 import triunityhr.model.Empresa;
 import triunityhr.model.Contrato;
+import triunityhr.model.Deduccion;
 import triunityhr.model.Departamento;
 import triunityhr.model.Empleado;
 import triunityhr.model.Evento;
@@ -24,7 +25,9 @@ public class GestionRH implements Employee {
         }
         return null; // Retornar null si no se encuentra el departamento
     }
- 
+    
+    //Agregar un empleado a un departamento
+
     public void AgregarEmpleado(Empresa empresa, String idDepartamento) {
         // Elegir un departamento de la empresa
         Departamento departamento = elegirDepartamento(empresa, idDepartamento);
@@ -115,6 +118,8 @@ public class GestionRH implements Employee {
         }
     }
 
+    //modificar datos del empleado 
+
     public void CambiarEmpleadoDeDepartamento(Empresa empresa, String idDepartamento) {
         // Elegir un departamento de la empresa
         Departamento departamento = elegirDepartamento(empresa, idDepartamento);
@@ -169,6 +174,18 @@ public class GestionRH implements Employee {
 
         // Elegir un nuevo salario para el empleado
         double nuevoSalario = 0; // Asignar el valor correspondiente
+    }
+    
+    // Beneficios y Deducciones
+
+    public void AgregarBeneficio(Empleado empleado, String beneficio) {
+        // Elegir un beneficio para el empleado
+        empleado.agregarBeneficio(beneficio);
+    }
+
+    public void EliminarBeneficio(Empleado empleado, String beneficio) {
+        // Elegir un beneficio para el empleado
+        empleado.eliminarBeneficio(beneficio);
     }
 
 }
