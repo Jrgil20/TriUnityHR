@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
+import triunityhr.model.Empresa;
 import triunityhr.model.Contrato;
 import triunityhr.model.Departamento;
 import triunityhr.model.Empleado;
@@ -14,12 +15,16 @@ import triunityhr.model.Evento;
 public class GestionRH implements Employee {
     
 
-    private Departamento elegirDepartamento() {
-        // Lógica para elegir un departamento de la empresa
-        // ...
-
-        // Ejemplo: Devolver un departamento aleatorio
-        return new Departamento(null, null, null, null, null, null);
+    private Departamento elegirDepartamento(String idDepartamento) {
+        // Create an instance of the Empresa class
+        // Recorrer todos los departamentos
+        for (Departamento departamento : empresa.getListaDepartamentos()) {
+            // Verificar si el id del departamento coincide
+            if (departamento.getIdDepartamento().equals(idDepartamento)) {
+                return departamento; // Retornar el departamento encontrado
+            }
+        }
+        return null; // Retornar null si no se encuentra el departamento
     }
 
     public void AgregarEmpleado() {
