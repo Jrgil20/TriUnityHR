@@ -11,7 +11,7 @@ import triunityhr.model.Departamento;
 import triunityhr.model.Empleado;
 import triunityhr.model.Evento;
 
-public class GestionRH {
+public class GestionRH implements Employee {
     
 
     private Departamento elegirDepartamento() {
@@ -79,21 +79,89 @@ public class GestionRH {
         }
     }
 
-     
-    
-public Empleado buscarEmpleadoPorCedula(int cedula) {
-    // Recorrer todos los departamentos
-    //for (Departamento departamento : departamentos) {
-        // Obtener la lista de empleados del departamento
-        //ArrayList<Empleado> empleados = departamento.getListaEmpleados();
-        // Recorrer la lista de empleados
-        //for (Empleado empleado : empleados) {
-            // Verificar si la cédula del empleado coincide
-            //if (empleado.getIdentificacion() == cedula) {
-                //return empleado; // Retornar el empleado encontrado
-            //}
-        //}
-    //}
-    return null; // Retornar null si no se encuentra el empleado
+    public void DespedirEmpleado() {
+        // Elegir un departamento de la empresa
+        Departamento departamento = elegirDepartamento();
+
+        // Elegir un empleado del departamento
+        String idEmpleado = null; // Asignar el valor correspondiente
+        Empleado empleado = buscarEmpleado(departamento, idEmpleado);
+
+        // Crear un nuevo evento
+        String nombreEvent = ("Despido de " + empleado.getNombre());
+        Time horaInicioEvent = null;
+        Time horaCierre = null;
+        Empleado encargado = null;
+        Date fecha = null;
+        String lugar = null;
+        Evento eventDespidoDeEmpleado = null;
+        try {
+            horaInicioEvent = Time.valueOf("09:00:00"); // Inicio a las 9 am
+            horaCierre = Time.valueOf("17:00:00"); // Cierre a las 5 pm
+            encargado = null; // Asignar el valor correspondiente
+            fecha = null; // Asignar el valor correspondiente
+            lugar = null; // Asignar el valor correspondiente
+            eventDespidoDeEmpleado = new Evento(nombreEvent, horaInicioEvent, horaCierre, encargado, fecha, lugar);
+        } catch (Exception e) {
+            // Manejar la excepción
+        }
     }
+
+    public void CambiarEmpleadoDeDepartamento() {
+        // Elegir un departamento de la empresa
+        Departamento departamento = elegirDepartamento();
+
+        // Elegir un empleado del departamento
+        String idEmpleado = null; // Asignar el valor correspondiente
+        Empleado empleado = buscarEmpleado(departamento, idEmpleado);
+
+        // Elegir un nuevo departamento de la empresa
+        Departamento nuevoDepartamento = elegirDepartamento();
+
+        // Cambiar el empleado de departamento
+        departamento.eliminarEmpleado(empleado);
+        nuevoDepartamento.agregarEmpleado(empleado);
+
+    }
+
+    public void CambiarEmpleadoDePuesto() {
+        // Elegir un departamento de la empresa
+        Departamento departamento = elegirDepartamento();
+
+        // Elegir un empleado del departamento
+        String idEmpleado = null; // Asignar el valor correspondiente
+        Empleado empleado = buscarEmpleado(departamento, idEmpleado);
+
+        // Elegir un nuevo puesto para el empleado
+        String nuevoPuesto = null; // Asignar el valor correspondiente
+        empleado.setPuesto(nuevoPuesto);
+
+        
+    }
+
+    public void CambiarEmpleadoDeHorario() {
+        // Elegir un departamento de la empresa
+        Departamento departamento = elegirDepartamento();
+
+        // Elegir un empleado del departamento
+        String idEmpleado = null; // Asignar el valor correspondiente
+        Empleado empleado = buscarEmpleado(departamento, idEmpleado);
+
+        // Elegir un nuevo horario para el empleado
+        String nuevoHorario = null; // Asignar el valor correspondiente
+    }
+
+    public void CambiarEmpleadoDeSalario() {
+        // Elegir un departamento de la empresa
+        Departamento departamento = elegirDepartamento();
+
+        // Elegir un empleado del departamento
+        String idEmpleado = null; // Asignar el valor correspondiente
+        Empleado empleado = buscarEmpleado(departamento, idEmpleado);
+
+        // Elegir un nuevo salario para el empleado
+        double nuevoSalario = 0; // Asignar el valor correspondiente
+    }
+
+
 }
