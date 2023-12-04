@@ -13,9 +13,8 @@ import triunityhr.model.Empleado;
 import triunityhr.model.Evento;
 
 public class GestionRH implements Employee {
-    
 
-    private Departamento elegirDepartamento(String idDepartamento) {
+    private Departamento elegirDepartamento(Empresa empresa,String idDepartamento) {
         // Create an instance of the Empresa class
         // Recorrer todos los departamentos
         for (Departamento departamento : empresa.getListaDepartamentos()) {
@@ -26,7 +25,7 @@ public class GestionRH implements Employee {
         }
         return null; // Retornar null si no se encuentra el departamento
     }
-
+/* 
     public void AgregarEmpleado() {
         // Elegir un departamento de la empresa
         Departamento departamento = elegirDepartamento();
@@ -167,6 +166,5 @@ public class GestionRH implements Employee {
         // Elegir un nuevo salario para el empleado
         double nuevoSalario = 0; // Asignar el valor correspondiente
     }
-
-
+*/
 }
