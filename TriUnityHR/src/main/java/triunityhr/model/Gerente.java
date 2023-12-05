@@ -52,24 +52,9 @@ public class Gerente extends Empleado {
     }
 
     //Método para planificar un Evento    
-    public Evento planificarEvento(Empleado encargado, Date fecha, 
-            Time horaCierre,Time horaInicio,String lugar,String nombre){
-        Evento event = new Evento();
-        event.setEncargado(encargado);     
-        event.setFecha(fecha);
-        event.setHoraInicio(horaInicio);
-        event.setHoraCierre(horaCierre);
-        event.setLugar(lugar);
-        event.setNombre(nombre);                
-        return event;
-    }
-   /* 
-    public void crearEncuesta(int){
-        Evaluacion encuesta ;
-        encuesta.setCriterios( );
-        encuesta.setFechaDeEvaluacion( );
-        encuesta.setIdEvaluacion( );
-        encuesta.setResultado( );
-      
-    }*/
+    Evento evento = planificarEvento(encargado, fecha, horaCierre, horaInicio, lugar, nombre);
+
+    
+    // Llama al constructor para crear la encuesta
+    Encuesta encuesta = new Encuesta(titulo, preguntas, opciones);
 }
