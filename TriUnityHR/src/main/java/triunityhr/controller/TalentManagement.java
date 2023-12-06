@@ -2,6 +2,7 @@ package triunityhr.controller;
 
 import java.sql.Date;
 import java.sql.Time;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
@@ -11,6 +12,7 @@ import triunityhr.model.Contrato;
 import triunityhr.model.Deduccion;
 import triunityhr.model.Departamento;
 import triunityhr.model.Empleado;
+import triunityhr.model.Evaluacion;
 import triunityhr.model.Evento;
 
 public class TalentManagement implements Employee {
@@ -67,7 +69,73 @@ public class TalentManagement implements Employee {
         return recompensaOReconocimiento;
     }
     
-    public void gestionarRecompensas(Empresa empresa, String idDepartamento
+    private boolean tieneEvaluaciones(Empleado empleado){
+        //Metodo para obtener una lista de evaluaciones que se le 
+        //han hecho a un empleado
+        ArrayList<Evaluacion> evaluaciones = null; //Asignar un valor conveniente
+        ArrayList<Evaluacion> aux = null;
+        if(evaluaciones.isEmpty())
+            return false;
+        else
+            return true;
+    }  
+    
+    public void consultarEvaluacion(Empleado empleado){
+        //Metodo consultar una evaluacion según un empleado
+        ArrayList<Evaluacion> evaluaciones = null; //Asginar valor
+        for(Evaluacion evaluacion: evaluaciones){
+            //Se muestran las evaluaciones            
+        }
+        String res = null; //Asginar valor de seleccion
+        evaluaciones.get(Integer.parseInt(res));
+    }
+    
+    public void agregarEvaluacion(Empleado empleado){
+        //Metodo agregar una evaluacion a un empleado
+        
+        //Asignar valores a conveniencia
+        String resultado = null, comentarios = null, areaEvaluada = null, 
+                nombre = null, descripccion = null; 
+        int calificacion = 0, id = 0; 
+        String[] criterios = null; 
+        boolean estado = true;
+        LocalDateTime fecha = null;
+        
+        Evaluacion evaluacion = new Evaluacion(resultado, comentarios, calificacion, 
+            criterios, areaEvaluada, id, nombre, 
+            fecha, descripccion, estado);
+        //Evaluacion.agregarEvaluacion //<-- falta este metodo en Evaluacion
+    }
+    
+    public void modificarEvaluacion(Empleado empleado){
+        //Metodo para modificar los datos de una evaluacion
+        ArrayList<Evaluacion> evaluaciones = null; //Asginar valor
+        for(Evaluacion evaluacion: evaluaciones){
+            //Se muestran las evaluaciones            
+        }
+        String res = null; //Asginar valor de seleccion
+        switch(res){
+            case "resultado":
+                evaluaciones.get(Integer.parseInt(res)).setResultado("");
+                break;
+            case "comentarios":
+                evaluaciones.get(Integer.parseInt(res)).setComentarios("");
+                break;
+            case "calificacion":
+                evaluaciones.get(Integer.parseInt(res)).setCalificacion(0);
+                break;
+            case "criterios":
+                evaluaciones.get(Integer.parseInt(res)).setCriterios(null);
+                break;
+            case "areaEvaluada":
+                evaluaciones.get(Integer.parseInt(res)).setAreaEvaluada("");
+                break;
+        }            
+        
+    }
+    
+///////////////////////////CASOS DE USO////////////////////////////////////////    
+    public void gestionarRecompensa(Empresa empresa, String idDepartamento
             , String idEmpleado){
         Departamento departamento = elegirDepartamento(empresa, idDepartamento);   
         Empleado empleado = buscarEmpleado(departamento, idEmpleado);
@@ -119,6 +187,34 @@ public class TalentManagement implements Employee {
         else{
             //Si se elige salir
         }
+    }
+    
+    public void evaluarRendimiento(Empresa empresa, String idDepartamento
+            , String idEmpleado){
+        Departamento departamento = elegirDepartamento(empresa, idDepartamento);   
+        Empleado empleado = buscarEmpleado(departamento, idEmpleado);
+        boolean tiene = tieneEvaluaciones(empleado);
+        String res = null; //Asignar valor de respuesta
+        if(tiene == false){            
+            if(res.equals("Agregar")){
+                //Se agrega una evaluacion a un empleado
+                this.agregarEvaluacion(empleado);
+            }
+            else if(res.equals("Salir")){
+                //Salir de evaluarRendimiento
+            }
+        }
+        else if(tiene == true){
+            //Se consulta una evaluacion de un empleado
+            if(res.equals("Consultar")){
+                this.consultarEvaluacion(empleado);
+            }
+            else if(res.equals("Modificar")){
+                //Se modifica los datos de una evaluacion de un empleado
+                this.modificarEvaluacion(empleado);
+            }
+        }
+        
     }
     
     
