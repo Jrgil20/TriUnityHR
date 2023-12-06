@@ -191,6 +191,7 @@ public class TalentManagement implements Employee {
     
     public void evaluarRendimiento(Empresa empresa, String idDepartamento
             , String idEmpleado){
+        //Metodo que permite evaluar el rendimiento de un empleado
         Departamento departamento = elegirDepartamento(empresa, idDepartamento);   
         Empleado empleado = buscarEmpleado(departamento, idEmpleado);
         boolean tiene = tieneEvaluaciones(empleado);
