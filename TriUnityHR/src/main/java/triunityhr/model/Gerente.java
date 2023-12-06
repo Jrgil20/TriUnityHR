@@ -52,9 +52,9 @@ public class Gerente extends Empleado {
     }
 
     //Método para planificar un Evento    
-    Evento evento = planificarEvento(encargado, fecha, horaCierre, horaInicio, lugar, nombre);
+    //Evento evento = planificarEvento(encargado, fecha, horaCierre, horaInicio, lugar, nombre);
 
     
     // Llama al constructor para crear la encuesta
-    Encuesta encuesta = new Encuesta(titulo, preguntas, opciones);
+    //Encuesta encuesta = new Encuesta(titulo, preguntas, opciones);
 }
