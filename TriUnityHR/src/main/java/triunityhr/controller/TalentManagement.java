@@ -39,7 +39,7 @@ public class TalentManagement implements Employee {
         return null; // Si no se encuentra ningún empleado con el id proporcionado
     }
     
-    private void mostrarRecompensasYReconocimientos(Empleado empleado){
+    private void verRecompensas(Empleado empleado){
         //Método que consulta cada una de las recompensas y reconocimientos
         //de un empleado
         
@@ -51,41 +51,73 @@ public class TalentManagement implements Employee {
             //Recorre todos los reconocimientos registrados para un empleado
             empleado.getReconocimientos().get(i);
         }        
-    }     
+    }
     
-    public void reconocimientoYRecompensas(Empresa empresa, String idDepartamento
+    private String indicarDatosRecompensa(Empleado empleado){
+        String recompensaOReconocimiento = null; //Asignar el valor correspondiente
+        for(int i = 0; i < empleado.getBeneficios().size(); i++){
+            if(empleado.getBeneficios().get(i).equals(recompensaOReconocimiento))
+                return null;
+        }    
+        for(int i = 0; i < empleado.getBeneficios().size(); i++){
+            if(empleado.getBeneficios().get(i).equals(recompensaOReconocimiento))
+                return null;
+        }
+    
+        return recompensaOReconocimiento;
+    }
+    
+    public void gestionarRecompensas(Empresa empresa, String idDepartamento
             , String idEmpleado){
         Departamento departamento = elegirDepartamento(empresa, idDepartamento);   
         Empleado empleado = buscarEmpleado(departamento, idEmpleado);
-        this.mostrarRecompensasYReconocimientos(empleado);
-        String recompensaOReconocimiento = null; //Asignar el valor correspondiente
-        
+        this.verRecompensas(empleado);
         //Nota: Todas las condiciones son momentaneas, se cambian luego según
         //conveniencia para la vista
-        if(1 == 1){
-            //Si se elige agregar una recompensa/reconocimiento          
-            
+        if(1 == 1){            
+            //Si se elige operar con una recompensa    
+            String recompensa = this.indicarDatosRecompensa(empleado);
             if(1 == 1){
                 //Si se elige agregar una recompensa
-                empleado.getBeneficios().add(recompensaOReconocimiento);
+                while(!recompensa.equals(null)){
+                    //Mientras el elemento indicado exista
+                    recompensa = this.indicarDatosRecompensa(empleado);
+                }
+                empleado.getBeneficios().add(recompensa);
             }
-            else if(1 == 1){
-                //Si se elige agregar un reconocimiento
-                empleado.getReconocimientos().add(recompensaOReconocimiento);
+            if(2 == 2){
+                //Si se elige eliminar una recompensa
+                while(recompensa.equals(null)){
+                    //Mientras el elemento indicado no exista
+                    recompensa = this.indicarDatosRecompensa(empleado);
+                }
+                empleado.getBeneficios().remove(recompensa);
             }
+            this.verRecompensas(empleado);
         }
         else if(2 == 2){
-            //Si se elige eliminar una recompensa/reconocimiento
-            
-            this.mostrarRecompensasYReconocimientos(empleado);
+            //Si se elige operar con un reconocimiento
+            String reconocimiento = this.indicarDatosRecompensa(empleado);
             if(1 == 1){
-                //Si se elige eliminar una recompensa
-                empleado.getBeneficios().remove(recompensaOReconocimiento);
+                //Si se elige agregar un reconocimiento
+                while(!reconocimiento.equals(null)){
+                    //Mientras el elemento indicado exista
+                    reconocimiento = this.indicarDatosRecompensa(empleado);
+                }
+                empleado.getReconocimientos().add(reconocimiento);
             }
             else if(1 == 1){
                 //Si se elige eliminar un reconocimiento
-                empleado.getReconocimientos().remove(recompensaOReconocimiento);
-            }
+                while(reconocimiento.equals(null)){
+                    //Mientras el elemento indicado no exista
+                    reconocimiento = this.indicarDatosRecompensa(empleado);
+                }
+                empleado.getReconocimientos().remove(reconocimiento);
+            }  
+            this.verRecompensas(empleado);
+        }
+        else{
+            //Si se elige salir
         }
     }
     
