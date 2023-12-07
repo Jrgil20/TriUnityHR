@@ -1,5 +1,18 @@
 package triunityhr.controller;
+import java.sql.Date;
+import java.sql.Time;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 
+import triunityhr.model.Empresa;
+import triunityhr.model.Contrato;
+import triunityhr.model.Deduccion;
+import triunityhr.model.Departamento;
+import triunityhr.model.Empleado;
+import triunityhr.model.Evaluacion;
+import triunityhr.model.Evento;
 
 public class AnalisisRH implements Employee{
     
@@ -25,4 +38,12 @@ public class AnalisisRH implements Employee{
         }
         return null; // Si no se encuentra ningún empleado con el id proporcionado
     }
+
+    public void planificarContratacion(Empresa empresa, String idDepartamento){
+        //Metodo para planificar una contratacion para un departamento
+        Departamento departamento = elegirDepartamento(,idDepartamento);
+        String solicitud = null; //Asignar el valor conveniente
+        
+    }
+    
 }
