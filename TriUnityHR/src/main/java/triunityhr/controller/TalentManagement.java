@@ -217,7 +217,22 @@ public class TalentManagement implements Employee {
         }
         
     }
-    
+        
+    public Empleado planificarSucesion(Departamento departamento, String idEmpleado) {
+        // Método para planificar la sucesión
+        Empleado empleado = buscarEmpleado(departamento, idEmpleado);
+        String plan = null; //Agregar valor a conveniencia
+        departamento.agregarPlanSucesion(plan); //Habria que validar el plan de sucesion en Departamento
+        
+        empleado.mostrarDatos(); //Se muestran los datos del empleado
+        
+        if (empleado != null) {
+            return empleado;
+        } else {
+            return null; //No hay empleado para sucesión
+        }
+    }
+
     
     
 }
