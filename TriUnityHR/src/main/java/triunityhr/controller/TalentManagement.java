@@ -233,6 +233,11 @@ public class TalentManagement implements Employee {
         }
     }
 
-    
-    
+    public void asignarTarea(Departamento departamento, String idEmpleado, String tipo){
+        //Método para asignar una tarea para planificar la formación y desarrollo de un empleado
+        
+        if(tipo.equals("evaluación de formación") || tipo.equals("evaluacion de formacion")){
+            Evaluacion evaluacion = new Evaluacion();
+        }
+    }
 }
