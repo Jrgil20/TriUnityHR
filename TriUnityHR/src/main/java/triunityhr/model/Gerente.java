@@ -1,10 +1,10 @@
 package triunityhr.model;
 
-import java.sql.Time;
+//import java.sql.Time;
 //import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Set;
-import java.util.Date;
+//import java.util.Date;
 
 public class Gerente extends Empleado {
     // Atributos
