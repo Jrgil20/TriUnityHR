@@ -85,6 +85,7 @@ public class Departamento {
         listaEmpleados.remove(empleado);
     }
   
+
     //Método para buscar un empleado en la lista según su ID, se necesita el ID del empleado
     public Empleado buscarEmpleadoPorId(String idEmpleado) {
         for (Empleado empleado : listaEmpleados) {

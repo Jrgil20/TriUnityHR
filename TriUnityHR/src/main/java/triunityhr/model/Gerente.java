@@ -1,6 +1,6 @@
 package triunityhr.model;
 
-//import java.sql.Time;
+import java.sql.Time;
 //import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Set;
@@ -58,3 +58,4 @@ public class Gerente extends Empleado {
     // Llama al constructor para crear la encuesta
     //Encuesta encuesta = new Encuesta(titulo, preguntas, opciones);
 }
+

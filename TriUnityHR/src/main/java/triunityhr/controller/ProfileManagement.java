@@ -51,4 +51,5 @@ public class ProfileManagement implements Employee{
             solicitud.marcarEstado(res, motivo);                            
         }
     }
+
 }

@@ -8,7 +8,7 @@ import java.util.Set;
 
 import triunityhr.model.Empresa;
 import triunityhr.model.Contrato;
-//import triunityhr.model.Deduccion;
+import triunityhr.model.Deduccion;
 import triunityhr.model.Departamento;
 import triunityhr.model.Empleado;
 import triunityhr.model.Evento;
