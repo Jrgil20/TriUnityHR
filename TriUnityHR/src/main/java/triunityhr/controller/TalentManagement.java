@@ -68,8 +68,7 @@ public class TalentManagement implements Employee {
     
         return recompensaOReconocimiento;
     }
-
-    
+    /* 
     private boolean tieneEvaluaciones(Empleado empleado){
         //Metodo para obtener una lista de evaluaciones que se le 
         //han hecho a un empleado
@@ -219,7 +218,7 @@ public class TalentManagement implements Employee {
         
     }
     
-    
+    */
     private boolean tieneEvaluaciones(Empleado empleado){
         //Metodo para obtener una lista de evaluaciones que se le 
         //han hecho a un empleado
@@ -391,4 +390,5 @@ public class TalentManagement implements Employee {
             //Evaluacion evaluacion = new Evaluacion();
         }
     }
+    
 }
