@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&display=swap');
+
+.btn{
+    -fx-font-family: 'Montserrat', sans-serif;
+    -fx-font-size: 12px;
+    -fx-background-color: #FFFFFF;
+}
+
+.btn:hover{
+    -fx-background-color: #F3F9FF;
+}
+
+.selectedButton{
+    -fx-font-weight: bold;
+    -fx-background-color: #F3F9FF;
+}
