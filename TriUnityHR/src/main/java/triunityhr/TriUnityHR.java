@@ -3,6 +3,7 @@ package triunityhr;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -20,6 +21,8 @@ public class TriUnityHR extends Application {
         stage.setResizable(false);
         stage.setTitle("TriUnityHR");
         stage.setScene(scene);
+        Image icon = new Image(getClass().getResourceAsStream("resources/isotipo.png"));
+        stage.getIcons().add(icon);
         stage.show();
     }
 }
