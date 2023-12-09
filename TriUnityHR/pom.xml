@@ -15,6 +15,7 @@
         <javafx.version>17.0.1</javafx.version>
         <junit.version>5.10.0</junit.version>
         <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
     <dependencies>
