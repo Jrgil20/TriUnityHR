@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" stylesheets="@main.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="triunityhr.controller.DashboardController">
     <children>
         <Pane prefHeight="500.0" prefWidth="150.0" style="-fx-background-color: FFFFFF; -fx-border-color: C6C6C6; -fx-border-width: 0 0.5 0 0;">
             <children>
@@ -16,7 +16,7 @@
                         <Image url="@../resources/logo.png" />
                     </image>
                 </ImageView>
-                <Button alignment="BASELINE_LEFT" layoutX="16.0" layoutY="76.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="116.0" style="-fx-background-color: F3F9FF; -fx-padding: 0 0 0 8;" text="Resumen" textFill="#0867cc">
+                <Button alignment="BASELINE_LEFT" graphicTextGap="8.0" layoutX="16.0" layoutY="76.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="116.0" styleClass="btn" stylesheets="@main.css" text="Resumen" textFill="#686868">
                     <font>
                         <Font name="Montserrat Bold" size="12.0" />
                     </font>
@@ -26,15 +26,64 @@
                                 <Image url="@../resources/houseIcon.png" />
                             </image>
                         </ImageView>
-                    </graphic></Button>
-            <Button alignment="BASELINE_LEFT" layoutX="16.0" layoutY="122.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="116.0" style="-fx-background-color: FFFFFF; -fx-padding: 0 0 0 8;" text="Empleados" textFill="#686868">
+                    </graphic>
+                  </Button>
+            <Button alignment="BASELINE_LEFT" graphicTextGap="8.0" layoutX="16.0" layoutY="113.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="116.0" styleClass="btn" stylesheets="@main.css" text="Empleados" textFill="#686868">
                <font>
                   <Font name="Montserrat Bold" size="12.0" />
                </font>
                <graphic>
                   <ImageView fitHeight="17.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../resources/houseIcon.png" />
+                        <Image url="@../resources/personIcon.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button alignment="BASELINE_LEFT" graphicTextGap="8.0" layoutX="16.0" layoutY="150.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="116.0" styleClass="btn" stylesheets="@main.css" text="Reclutar" textFill="#686868">
+               <font>
+                  <Font name="Montserrat Bold" size="12.0" />
+               </font>
+               <graphic>
+                  <ImageView fitHeight="17.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../resources/searchIcon.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button alignment="BASELINE_LEFT" graphicTextGap="8.0" layoutX="16.0" layoutY="187.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="116.0" styleClass="btn" stylesheets="@main.css" text="Talento" textFill="#686868">
+               <font>
+                  <Font name="Montserrat Bold" size="12.0" />
+               </font>
+               <graphic>
+                  <ImageView fitHeight="17.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../resources/starIcon.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button alignment="BASELINE_LEFT" graphicTextGap="8.0" layoutX="16.0" layoutY="224.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="116.0" styleClass="btn" stylesheets="@main.css" text="Experiencia" textFill="#686868">
+               <font>
+                  <Font name="Montserrat Bold" size="12.0" />
+               </font>
+               <graphic>
+                  <ImageView fitHeight="17.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../resources/experienceIcon.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button alignment="BASELINE_LEFT" graphicTextGap="8.0" layoutX="16.0" layoutY="261.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="116.0" styleClass="btn" stylesheets="@main.css" text="Analisis" textFill="#686868">
+               <font>
+                  <Font name="Montserrat Bold" size="12.0" />
+               </font>
+               <graphic>
+                  <ImageView fitHeight="17.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../resources/analisisIcon.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -43,7 +92,7 @@
         </Pane>
         <Pane layoutX="150.0" prefHeight="40.0" prefWidth="650.0" style="-fx-border-width: 0 0 0.5 0; -fx-border-color: C6C6C6; -fx-background-color: FFFFFF;">
             <children>
-                <ImageView fitHeight="21.0" fitWidth="29.0" layoutX="558.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fitHeight="21.0" fitWidth="29.0" layoutX="558.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" styleClass="profilePhoto">
                     <Image url="@../resources/profilePhoto.jpeg" />
                 </ImageView>
                 <Pane layoutX="544.0" layoutY="13.0" prefHeight="13.0" prefWidth="7.0" style="-fx-border-width: 0 0 0 0.5; -fx-border-color: C6C6C6;" />
