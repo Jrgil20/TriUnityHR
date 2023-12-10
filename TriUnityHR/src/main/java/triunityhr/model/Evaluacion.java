@@ -10,6 +10,7 @@ public class Evaluacion extends Formulario{
     private int calificacion;
     private String[] criterios;
     private String areaEvaluada;
+    private boolean estado;
     
     // Constructor
    public Evaluacion(String resultado, String comentarios, int calificacion, 
@@ -24,6 +25,7 @@ public class Evaluacion extends Formulario{
         this.calificacion = calificacion;
         this.criterios = criterios;
         this.areaEvaluada = areaEvaluada;
+        this.estado = estado;
     }
 
     //Getters y Setters
@@ -66,6 +68,14 @@ public class Evaluacion extends Formulario{
 
     public void setAreaEvaluada(String areaEvaluada) {
         this.areaEvaluada = areaEvaluada;
+    }
+    
+    public boolean isEstado() {
+        return estado;
+    }
+
+    public void setEstado(boolean estado) {
+        this.estado = estado;
     }
     
     //Métodos
