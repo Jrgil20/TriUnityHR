@@ -1,6 +1,13 @@
-/workspaces/TriUnityHR/TriUnityHR/src/main/java/triunityhr/model/Deduccion.java
+/workspaces/TriUnityHR/TriUnityHR/src/main/java/triunityhr/model/Permiso.java
 /workspaces/TriUnityHR/TriUnityHR/src/main/java/triunityhr/model/Salario.java
+/workspaces/TriUnityHR/TriUnityHR/src/main/java/triunityhr/model/Formulario.java
+/workspaces/TriUnityHR/TriUnityHR/src/main/java/triunityhr/model/Informe.java
+/workspaces/TriUnityHR/TriUnityHR/src/main/java/triunityhr/model/Pago.java
+/workspaces/TriUnityHR/TriUnityHR/src/main/java/triunityhr/model/Contrato.java
+/workspaces/TriUnityHR/TriUnityHR/src/main/java/triunityhr/model/Deduccion.java
 /workspaces/TriUnityHR/TriUnityHR/src/main/java/triunityhr/model/HorarioLaboral.java
 /workspaces/TriUnityHR/TriUnityHR/src/main/java/triunityhr/model/Persona.java
 /workspaces/TriUnityHR/TriUnityHR/src/main/java/triunityhr/model/Bono.java
 /workspaces/TriUnityHR/TriUnityHR/src/main/java/triunityhr/TriUnityHR.java
+/workspaces/TriUnityHR/TriUnityHR/src/main/java/triunityhr/model/Solicitud.java
+/workspaces/TriUnityHR/TriUnityHR/src/main/java/triunityhr/model/Evaluacion.java
