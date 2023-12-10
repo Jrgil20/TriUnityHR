@@ -11,6 +11,6 @@ module TriUnityHR {
 
   // opens triunityhr.controller to javafx.fxml;
 
-   // exports triunityhr.controller;
+    exports triunityhr.controller;
     exports triunityhr; // Exporta el nuevo paquete
 }
