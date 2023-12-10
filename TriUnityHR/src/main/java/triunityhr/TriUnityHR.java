@@ -21,13 +21,13 @@ public class TriUnityHR extends Application {
     public static void main(String[] args) {
         String uri = "mongodb+srv://papu1:K1Xh09m8LMftgu0p@firstcluster.dxjcmk2.mongodb.net/";
         MongoClientURI clienteURI = new MongoClientURI(uri);
-        MongoClient cliente = new MongoClient(clienteURI);
+        /*MongoClient cliente = new MongoClient(clienteURI);
 
         MongoDatabase mongoDB = cliente.getDatabase("MongoDB");
-        MongoCollection<Document> collection = mongoDB.getCollection("prueba");
+        MongoCollection<Document> collection = mongoDB.getCollection("prueba");*/
 
         Document doc = new Document("nombre","Papu1");
-        collection.insertOne(doc);
+        //collection.insertOne(doc);
         launch(args);
     }
     
