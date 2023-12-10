@@ -8,7 +8,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
-
+<?import javafx.scene.text.Font?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" stylesheets="@main.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <right>
@@ -22,17 +22,20 @@
                   <Insets left="90.0" top="24.0" />
                </VBox.margin>
             </ImageView>
-            <Label text="Inicia Sesion">
+            <Label styleClass="labelLogin" text="Inicia Sesion">
                <VBox.margin>
                   <Insets left="87.0" top="48.0" />
                </VBox.margin>
+               <font>
+                  <Font name="Montserrat Bold" size="24.0" />
+               </font>
             </Label>
-            <TextField maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="270.0" promptText="Usuario">
+            <TextField maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="270.0" promptText="Usuario" styleClass="textField">
                <VBox.margin>
                   <Insets left="30.0" top="24.0" />
                </VBox.margin>
             </TextField>
-            <TextField maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="270.0" promptText="Contraseña">
+            <TextField maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="270.0" promptText="Contraseña" styleClass="textField">
                <VBox.margin>
                   <Insets left="30.0" top="16.0" />
                </VBox.margin>

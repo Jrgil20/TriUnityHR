@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.lang.String?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
@@ -98,7 +99,7 @@
         <Pane layoutX="150.0" prefHeight="40.0" prefWidth="650.0" style="-fx-border-width: 0 0 0.5 0; -fx-border-color: C6C6C6; -fx-background-color: FFFFFF;">
             <children>
                 <ImageView fitHeight="21.0" fitWidth="29.0" layoutX="558.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" styleClass="profilePhoto">
-                    <Image url="@../resources/profilePhoto.jpeg" />
+                    <Image url="@../resources/profilePhoto.png" />
                 </ImageView>
                 <Pane layoutX="544.0" layoutY="13.0" prefHeight="13.0" prefWidth="7.0" style="-fx-border-width: 0 0 0 0.5; -fx-border-color: C6C6C6;" />
                 <Label layoutX="584.0" layoutY="10.0" text="Luis Martin">
@@ -113,6 +114,18 @@
                 </Label>
             </children>
         </Pane>
-      <Pane layoutX="150.0" layoutY="40.0" prefHeight="461.0" prefWidth="650.0" />
+      <Pane layoutX="150.0" layoutY="40.0" prefHeight="461.0" prefWidth="650.0" style="-fx-background-color: #FBFBFB;">
+         <children>
+            <Label styleClass="tituloPanelDashboard" text="Resumen" textFill="#001f70">
+               <padding>
+                  <Insets left="16.0" top="10.0" />
+               </padding>
+            </Label>
+         </children></Pane>
+      <Pane layoutX="150.0" layoutY="40.0" prefHeight="461.0" prefWidth="650.0" style="-fx-background-color: #FBFBFB;" visible="false" />
+      <Pane layoutX="150.0" layoutY="40.0" prefHeight="461.0" prefWidth="650.0" style="-fx-background-color: #FBFBFB;" visible="false" />
+      <Pane layoutX="150.0" layoutY="40.0" prefHeight="461.0" prefWidth="650.0" style="-fx-background-color: #FBFBFB;" visible="false" />
+      <Pane layoutX="150.0" layoutY="40.0" prefHeight="461.0" prefWidth="650.0" style="-fx-background-color: #FBFBFB;" visible="false" />
+      <Pane layoutX="150.0" layoutY="40.0" prefHeight="461.0" prefWidth="650.0" style="-fx-background-color: #FBFBFB;" visible="false" />
     </children>
 </Pane>

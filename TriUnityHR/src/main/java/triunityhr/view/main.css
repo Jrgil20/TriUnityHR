@@ -12,7 +12,7 @@
 }
 
 .selectedButton{
-    -fx-font-weight: bold;
+    -fx-font-weight: 700;
     -fx-background-color: #F3F9FF;
 }
 
@@ -21,7 +21,7 @@
     -fx-font-size: 16px;
     -fx-background-color: #0070F3;
     -fx-border-radius: 4px;
-    -fx-font-weight: bold;
+    -fx-font-weight: 700;
 }
 
 .btnLogin:hover{
@@ -37,7 +37,13 @@
 }
 
 .labelLogin{
-    -fx-font-family: 'Montserrat', sans-serif;
-    -fx-font-weight: bold;
     -fx-font-size: 24px;
+    -fx-font-family: 'Montserrat', sans-serif;
+    -fx-font-weight: 700;
+}
+
+.tituloPanelDashboard{
+    -fx-font-size: 24px;
+    -fx-font-family: 'Montserrat', sans-serif;
+    -fx-font-weight: 700;
 }

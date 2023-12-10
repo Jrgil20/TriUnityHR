@@ -8,7 +8,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
-
+<?import javafx.scene.text.Font?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" stylesheets="@main.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <right>
@@ -26,6 +26,9 @@
                <VBox.margin>
                   <Insets left="87.0" top="48.0" />
                </VBox.margin>
+               <font>
+                  <Font name="Montserrat Bold" size="24.0" />
+               </font>
             </Label>
             <TextField maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="270.0" promptText="Usuario" styleClass="textField">
                <VBox.margin>
