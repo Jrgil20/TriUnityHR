@@ -56,8 +56,9 @@
         <dependency>
             <groupId>org.mongodb</groupId>
             <artifactId>mongodb-driver</artifactId>
-            <version>3.12.10</version>
+            <version>3.12.10</version> <!-- use the latest version here -->
         </dependency>
+        
     </dependencies>
 
     <build>
