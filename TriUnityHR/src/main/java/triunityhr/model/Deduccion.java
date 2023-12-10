@@ -49,4 +49,12 @@ public class Deduccion {
         this.montoFijo = montoFijo;
     }
     
+     // Métodos
+    
+    //Método para calcular el valor total de la deducción
+    public double calcularValorTotal(double deducible) {
+        double valorTotal = montoFijo + (deducible * porcentaje / 100);
+        return valorTotal;
+    }
+
 }
