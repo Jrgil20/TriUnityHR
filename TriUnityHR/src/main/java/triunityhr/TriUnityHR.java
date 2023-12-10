@@ -7,6 +7,7 @@ import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Objects;
 
 public class TriUnityHR extends Application {
 
@@ -21,7 +22,7 @@ public class TriUnityHR extends Application {
         stage.setResizable(false);
         stage.setTitle("TriUnityHR");
         stage.setScene(scene);
-        Image icon = new Image(getClass().getResourceAsStream("resources/isotipo.png"));
+        Image icon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("resources/isotipo.png")));
         stage.getIcons().add(icon);
         stage.show();
     }
