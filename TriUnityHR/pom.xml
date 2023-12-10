@@ -12,5 +12,6 @@
         <exec.mainClass>triunityhr.TriUnityHR</exec.mainClass>
         <javafx.version>17.0.1</javafx.version>
         <junit.version>5.10.0</junit.version>
+         <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
     </properties>
 </project>
