@@ -117,7 +117,7 @@
                 </Label>
             </children>
         </Pane>
-      <AnchorPane layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0" visible="false">
+      <AnchorPane fx:id="panelResumen" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0" visible="false">
          <children>
             <Label styleClass="tituloPanelDashboard" text="Resumen" textFill="#001f70">
                <padding>
@@ -338,7 +338,7 @@
             </VBox>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0">
+      <AnchorPane fx:id="panelEmpleados" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0">
          <children>
             <Label styleClass="tituloPanelDashboard" text="Empleadoss" textFill="#001f70">
                <padding>
