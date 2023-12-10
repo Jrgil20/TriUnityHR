@@ -16,7 +16,7 @@
          <children>
             <ImageView fitHeight="35.0" fitWidth="149.89" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../resources/logo.png" />
+                  <Image url="@../images/logo.png" />
                </image>
                <VBox.margin>
                   <Insets left="90.0" top="24.0" />
@@ -30,12 +30,12 @@
                   <Font name="Montserrat Bold" size="24.0" />
                </font>
             </Label>
-            <TextField maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="270.0" promptText="Usuario" styleClass="textField">
+            <TextField fx:id="userTextField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="270.0" promptText="Usuario" styleClass="textField">
                <VBox.margin>
                   <Insets left="30.0" top="24.0" />
                </VBox.margin>
             </TextField>
-            <TextField maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="270.0" promptText="Contraseña" styleClass="textField">
+            <TextField fx:id="passTextField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="270.0" promptText="Contraseña" styleClass="textField">
                <VBox.margin>
                   <Insets left="30.0" top="16.0" />
                </VBox.margin>
@@ -54,7 +54,7 @@
    <left>
       <ImageView fitHeight="500.0" fitWidth="470.0" pickOnBounds="true" preserveRatio="true" BorderPane.alignment="CENTER">
          <image>
-            <Image url="@../resources/loginWallpaper.png" />
+            <Image url="@../images/loginWallpaper.png" />
          </image>
       </ImageView>
    </left>

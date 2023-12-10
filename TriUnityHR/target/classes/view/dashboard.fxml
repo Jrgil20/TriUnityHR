@@ -19,7 +19,7 @@
             <children>
                 <ImageView fitHeight="23.0" fitWidth="89.0" layoutX="16.0" layoutY="16.0" pickOnBounds="true" preserveRatio="true">
                     <image>
-                        <Image url="@../resources/logo.png" />
+                        <Image url="@../images/logo.png" />
                     </image>
                 </ImageView>
                 <Button fx:id="btnResumen" alignment="BASELINE_LEFT" graphicTextGap="8.0" layoutX="16.0" layoutY="76.0" mnemonicParsing="false" onAction="#handleButtonAction" prefHeight="33.0" prefWidth="116.0" stylesheets="@main.css" text="Resumen" textFill="#686868">
@@ -29,7 +29,7 @@
                     <graphic>
                         <ImageView fitHeight="17.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@../resources/houseIcon.png" />
+                                <Image url="@../images/houseIcon.png" />
                             </image>
                         </ImageView>
                     </graphic>
@@ -45,7 +45,7 @@
                <graphic>
                   <ImageView fitHeight="17.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../resources/personIcon.png" />
+                        <Image url="@../images/personIcon.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -57,7 +57,7 @@
                <graphic>
                   <ImageView fitHeight="17.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../resources/searchIcon.png" />
+                        <Image url="@../images/searchIcon.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -69,7 +69,7 @@
                <graphic>
                   <ImageView fitHeight="17.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../resources/starIcon.png" />
+                        <Image url="@../images/starIcon.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -81,7 +81,7 @@
                <graphic>
                   <ImageView fitHeight="17.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../resources/experienceIcon.png" />
+                        <Image url="@../images/experienceIcon.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -93,7 +93,7 @@
                <graphic>
                   <ImageView fitHeight="17.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../resources/analisisIcon.png" />
+                        <Image url="@../images/analisisIcon.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -103,7 +103,7 @@
         <Pane layoutX="150.0" prefHeight="40.0" prefWidth="650.0" style="-fx-border-width: 0 0 0.5 0; -fx-border-color: C6C6C6; -fx-background-color: FFFFFF;">
             <children>
                 <ImageView fitHeight="21.0" fitWidth="29.0" layoutX="558.0" layoutY="10.0" pickOnBounds="true" preserveRatio="true" styleClass="profilePhoto">
-                    <Image url="@../resources/profilePhoto.png" />
+                    <Image url="@../images/profilePhoto.png" />
                 </ImageView>
                 <Pane layoutX="544.0" layoutY="13.0" prefHeight="13.0" prefWidth="7.0" style="-fx-border-width: 0 0 0 0.5; -fx-border-color: C6C6C6;" />
                 <Label layoutX="584.0" layoutY="10.0" text="Luis Martin">
@@ -204,7 +204,7 @@
                               <Insets left="8.0" top="8.0" />
                            </HBox.margin>
                            <image>
-                              <Image url="@../resources/profilePhoto.png" />
+                              <Image url="@../images/profilePhoto.png" />
                            </image>
                         </ImageView>
                         <VBox prefHeight="46.0" prefWidth="141.0">
@@ -230,7 +230,7 @@
                            <children>
                               <ImageView fitHeight="14.0" fitWidth="8.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../resources/leftArrow.png" />
+                                    <Image url="@../images/leftArrow.png" />
                                  </image>
                                  <VBox.margin>
                                     <Insets left="6.0" top="2.0" />
@@ -250,7 +250,7 @@
                               <Insets left="8.0" top="8.0" />
                            </HBox.margin>
                            <image>
-                              <Image url="@../resources/profilePhoto.png" />
+                              <Image url="@../images/profilePhoto.png" />
                            </image>
                         </ImageView>
                         <VBox prefHeight="46.0" prefWidth="141.0">
@@ -276,7 +276,7 @@
                            <children>
                               <ImageView fitHeight="14.0" fitWidth="8.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../resources/leftArrow.png" />
+                                    <Image url="@../images/leftArrow.png" />
                                  </image>
                                  <VBox.margin>
                                     <Insets left="6.0" top="2.0" />
@@ -299,7 +299,7 @@
                               <Insets left="8.0" top="8.0" />
                            </HBox.margin>
                            <image>
-                              <Image url="@../resources/profilePhoto.png" />
+                              <Image url="@../images/profilePhoto.png" />
                            </image>
                         </ImageView>
                         <VBox prefHeight="46.0" prefWidth="141.0">
@@ -325,7 +325,7 @@
                            <children>
                               <ImageView fitHeight="14.0" fitWidth="8.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../resources/leftArrow.png" />
+                                    <Image url="@../images/leftArrow.png" />
                                  </image>
                                  <VBox.margin>
                                     <Insets left="6.0" top="2.0" />
