@@ -47,3 +47,54 @@
     -fx-font-family: 'Montserrat', sans-serif;
     -fx-font-weight: 700;
 }
+
+.staticsVbox{
+    -fx-background-color: #FFFFFF;
+    -fx-border-radius: 4px;
+    -fx-border-color: #C8C8C8;
+    -fx-border-width: 0.5px;
+}
+
+.staticsLabelTitle{
+    -fx-font-size: 12px;
+    -fx-font-family: 'Montserrat', sans-serif;
+    -fx-font-weight: 700;
+}
+
+.staticsLabelBigText{
+    -fx-font-size: 36px;
+    -fx-font-family: 'Open Sans', sans-serif;
+    -fx-font-weight: 700;
+}
+
+.staticsPercentageBoxPositive{
+    -fx-background-color: #DEF6DA;
+    -fx-border-radius: 4px;
+}
+
+.staticsPercentageBoxNegative{
+    -fx-background-color: #FDE8E8;
+    -fx-border-radius: 4px;
+}
+
+.staticsPercentageLabel{
+    -fx-font-family: 'Open Sans', sans-serif;
+    -fx-font-size: 10px;
+}
+
+.staticsInfoLabel{
+    -fx-font-family: 'Open Sans', sans-serif;
+    -fx-font-size: 10px;
+}
+
+.pendingTasksNameLabel{
+    -fx-font-family: 'Open Sans', sans-serif;
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+}
+
+.pendingTasksDescriptionLabel{
+    -fx-font-family: 'Open Sans', sans-serif;
+    -fx-font-weight: 400;
+    -fx-font-size: 10px;
+}
