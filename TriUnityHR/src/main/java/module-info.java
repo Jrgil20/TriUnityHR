@@ -8,6 +8,10 @@ module TriUnityHR {
     requires java.xml;
     requires java.xml.crypto;
     requires com.google.gson;
+    
+    //Revisar todo lo relacionado a mongodb
+    requires mongodb.driver;
+    requires org.mongodb.bson;    
 
     opens triunityhr.controller to javafx.fxml;
 
