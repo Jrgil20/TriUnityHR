@@ -1,6 +1,9 @@
 package test.java;
 
 import org.junit.jupiter.api.Test;
+
+import triunityhr.model.Persona;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class PersonaTest {
