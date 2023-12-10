@@ -20,7 +20,7 @@ public class PersonaTest {
         persona.setNombre("Jane Smith");
         assertEquals("Jane Smith", persona.getNombre());
     }
-    
+
     
     // Add more test methods for other getters and setters
     
