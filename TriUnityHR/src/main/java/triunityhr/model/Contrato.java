@@ -88,4 +88,14 @@ public class Contrato {
 
     }
     
+    // Métodos
+
+    //Método para calcular el tiempo de antiguedad según el contrato
+    public long calcularTiempoAntiguedad(Date fechaInicio) {
+        LocalDateTime fechaActual = LocalDateTime.now();
+        LocalDateTime fechaInicioLocal = fechaInicio.toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
+        Duration duracion = Duration.between(fechaInicioLocal, fechaActual);
+        return duracion.toDays();
+    }
+
 }
