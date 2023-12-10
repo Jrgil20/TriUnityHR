@@ -35,16 +35,22 @@ public class DashboardController implements Initializable {
         private void handleButtonAction( ActionEvent event) {
                 if (event.getSource() == btnResumen) {
                         estilosBotonSeleccionado(btnResumen);
+                        mostrarPanel(panelResumen);
                 } else if (event.getSource() == btnEmpleados) {
                         estilosBotonSeleccionado(btnEmpleados);
+                        mostrarPanel(panelEmpleados);
                 } else if (event.getSource() == btnReclutar) {
                         estilosBotonSeleccionado(btnReclutar);
+                        //mostrarPanel();
                 } else if (event.getSource() == btnTalento) {
                         estilosBotonSeleccionado(btnTalento);
+                        //mostrarPanel();
                 } else if (event.getSource() == btnExperiencia) {
                         estilosBotonSeleccionado(btnExperiencia);
+                        //mostrarPanel();
                 } else if (event.getSource() == btnAnalisis) {
                         estilosBotonSeleccionado(btnAnalisis);
+                        //mostrarPanel();
                 }
         }
 
@@ -61,7 +67,6 @@ public class DashboardController implements Initializable {
         private void mostrarPanel(Pane panel){
                 panelEmpleados.setVisible(false);
                 panelResumen.setVisible(false);
-                panel.toFront();
                 panel.setVisible(true);
         }
 

@@ -17,7 +17,7 @@ public class TriUnityHR extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(TriUnityHR.class.getResource("view/dashboard.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("view/dashboard.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 800, 500);
         stage.setResizable(false);
         stage.setTitle("TriUnityHR");
