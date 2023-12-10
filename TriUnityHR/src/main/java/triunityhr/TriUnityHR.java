@@ -1,6 +1,6 @@
 package triunityhr;
 
-import com.mongodb.MongoClient;
+import com.mongodb.MongoClient;  //Revisar todos lo relacionado a mongodb
 import com.mongodb.MongoClientURI;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
@@ -20,14 +20,14 @@ public class TriUnityHR extends Application {
 
     public static void main(String[] args) {
         String uri = "mongodb+srv://papu1:K1Xh09m8LMftgu0p@firstcluster.dxjcmk2.mongodb.net/";
+        Document doc = new Document("Hola","Mundo");
+        /*
         MongoClientURI clienteURI = new MongoClientURI(uri);
-        /*MongoClient cliente = new MongoClient(clienteURI);
-
+        MongoClient cliente = new MongoClient(clienteURI);
         MongoDatabase mongoDB = cliente.getDatabase("MongoDB");
-        MongoCollection<Document> collection = mongoDB.getCollection("prueba");*/
-
-        Document doc = new Document("nombre","Papu1");
-        //collection.insertOne(doc);
+        MongoCollection<Document> collection = mongoDB.getCollection("prueba");
+        collection.insertOne(doc);
+        */
         launch(args);
     }
     
