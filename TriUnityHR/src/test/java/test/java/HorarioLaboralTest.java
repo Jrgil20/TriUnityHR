@@ -48,7 +48,7 @@ public class HorarioLaboralTest {
         Time fin = Time.valueOf("17:00:00");
         Time entrada = Time.valueOf("08:00:00");
         Time salida = Time.valueOf("17:15:00");
-        int horasExtra = 0;
+        int horasExtra = 1;
         HorarioLaboral horario = new HorarioLaboral(inicio, fin, entrada, salida, horasExtra);
         
         // Act

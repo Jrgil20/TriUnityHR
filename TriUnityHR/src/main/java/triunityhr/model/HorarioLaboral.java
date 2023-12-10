@@ -78,7 +78,7 @@ public class HorarioLaboral {
         } else {
             horasAdicionales=0;
         }
-        horasExtra =+ horasAdicionales;
+        horasExtra = horasExtra + horasAdicionales;
     }
 
     //Método para calcular el cumplimiento del horario laboral
