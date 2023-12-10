@@ -139,7 +139,6 @@ public class SalarioTest {
         assertEquals(250.0, totalDeducciones);
     }
 
-
     @Test
     public void testCalcularSalarioBruto() {
         // Arrange

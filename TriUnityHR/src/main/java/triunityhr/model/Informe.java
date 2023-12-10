@@ -6,13 +6,13 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 public class Informe {
-    //Atributos
+    // Atributos
     private int id;
     private Date fecha;
     private String datos;
     private String analisis;
 
-    //Constructor
+    // Constructor
     public Informe(int id, Date fecha, String datos, String analisis) {
         this.id = id;
         this.fecha = fecha;
@@ -20,7 +20,7 @@ public class Informe {
         this.analisis = analisis;
     }
 
-    //Getters y Setters
+    // Getters y Setters
     public int getId() {
         return id;
     }
@@ -53,8 +53,8 @@ public class Informe {
         this.analisis = analisis;
     }
 
-    //Métodos
-    
+    // Métodos
+
     // Método para exportar el informe en formato JSON, TXT
     public void exportarInforme(String formato) {
         if (formato.equalsIgnoreCase("json")) {
@@ -68,9 +68,9 @@ public class Informe {
             }
         } else if (formato.equalsIgnoreCase("txt")) {
             String informeTxt = "ID: " + id + "\n" +
-                                "Fecha: " + fecha.toString() + "\n" +
-                                "Datos: " + datos + "\n" +
-                                "Análisis: " + analisis;
+                    "Fecha: " + fecha.toString() + "\n" +
+                    "Datos: " + datos + "\n" +
+                    "Análisis: " + analisis;
 
             try (FileWriter fileWriter = new FileWriter("informe.txt")) {
                 fileWriter.write(informeTxt);

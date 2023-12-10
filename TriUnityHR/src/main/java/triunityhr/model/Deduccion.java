@@ -6,7 +6,7 @@ public class Deduccion {
     private String tipo;
     private int porcentaje;
     private double montoFijo;
-    
+
     // Constructor
     public Deduccion(String nombre, String tipo, int porcentaje, double montoFijo) {
         this.nombre = nombre;
@@ -48,13 +48,12 @@ public class Deduccion {
     public void setMontoFijo(double montoFijo) {
         this.montoFijo = montoFijo;
     }
-    
-     // Métodos
-    
-    //Método para calcular el valor total de la deducción
+
+    // Métodos
+
+    // Método para calcular el valor total de la deducción
     public double calcularValorTotal(double deducible) {
         double valorTotal = montoFijo + (deducible * porcentaje / 100);
         return valorTotal;
     }
-
 }

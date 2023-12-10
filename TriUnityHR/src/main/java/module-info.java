@@ -9,7 +9,11 @@ module TriUnityHR {
     requires java.xml.crypto;
     requires com.google.gson;
 
-  // opens triunityhr.controller to javafx.fxml;
+    // Revisar todo lo relacionado a mongodb
+    requires mongodb.driver;
+    requires org.mongodb.bson;
+
+    opens triunityhr.controller to javafx.fxml;
 
     exports triunityhr.controller;
     exports triunityhr; // Exporta el nuevo paquete
