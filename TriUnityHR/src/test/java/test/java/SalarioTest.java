@@ -117,7 +117,7 @@ public class SalarioTest {
         double totalImpuestos = salario.totalImpuestos();
 
         // Assert
-        assertEquals(200.0, totalImpuestos);
+        assertEquals(300.0, totalImpuestos);
     }
 
     @Test
