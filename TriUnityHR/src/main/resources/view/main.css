@@ -34,6 +34,7 @@
     -fx-background-color: #FFFFFF;
     -fx-font-family: 'Open Sans', sans-serif;
     -fx-border-width: 0.5px;
+    -fx-font-weight: 300;
 }
 
 .labelLogin {
@@ -112,4 +113,45 @@
     -fx-background-color: #FFFFFF;
     -fx-border-radius: 4px;
     -fx-border-color: #C8C8C8;
+}
+
+.buscarLabel {
+    -fx-font-family: 'Open Sans', sans-serif;
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+}
+
+.unimportantButton {
+    -fx-background-color: #FBFBFB;
+    -fx-border-color: #0070F3;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-font-family: 'Open Sans', sans-serif;
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+}
+
+.unimportantButton:hover {
+    -fx-background-color: #F3F9FF;
+}
+
+.reclutarLabel {
+    -fx-font-family: 'Montserrat', sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+}
+
+.experienciaBoton {
+    -fx-background-color: #0070F3;
+    -fx-border-radius: 4px;
+}
+
+.experienciaBoton:hover {
+    -fx-background-color: #0060D3;
+}
+
+.exportarLabel {
+    -fx-font-family: 'Montserrat', sans-serif;
+    -fx-font-size: 24px;
+    -fx-font-weight: 700;
 }

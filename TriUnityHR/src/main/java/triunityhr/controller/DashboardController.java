@@ -4,6 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 
 import java.net.URL;
@@ -11,7 +12,7 @@ import java.util.ResourceBundle;
 
 public class DashboardController implements Initializable {
 
-        //BOTONES DEL SIDE MENU
+    //BOTONES DEL SIDE MENU
         @FXML
         private Button btnResumen;
         @FXML
@@ -30,6 +31,15 @@ public class DashboardController implements Initializable {
         private Pane panelResumen;
         @FXML
         private Pane panelEmpleados;
+        @FXML
+        private Pane panelReclutar;
+        @FXML
+        private Pane panelTalento;
+        @FXML
+        private Pane panelExperiencia;
+        @FXML
+        private Pane panelAnalisis;
+
 
         @FXML
         private void handleButtonAction( ActionEvent event) {
@@ -41,16 +51,16 @@ public class DashboardController implements Initializable {
                         mostrarPanel(panelEmpleados);
                 } else if (event.getSource() == btnReclutar) {
                         estilosBotonSeleccionado(btnReclutar);
-                        //mostrarPanel();
+                        mostrarPanel(panelReclutar);
                 } else if (event.getSource() == btnTalento) {
                         estilosBotonSeleccionado(btnTalento);
-                        //mostrarPanel();
+                        mostrarPanel(panelTalento);
                 } else if (event.getSource() == btnExperiencia) {
                         estilosBotonSeleccionado(btnExperiencia);
-                        //mostrarPanel();
+                        mostrarPanel(panelExperiencia);
                 } else if (event.getSource() == btnAnalisis) {
                         estilosBotonSeleccionado(btnAnalisis);
-                        //mostrarPanel();
+                        mostrarPanel(panelAnalisis);
                 }
         }
 
@@ -67,6 +77,10 @@ public class DashboardController implements Initializable {
         private void mostrarPanel(Pane panel){
                 panelEmpleados.setVisible(false);
                 panelResumen.setVisible(false);
+                panelReclutar.setVisible(false);
+                panelTalento.setVisible(false);
+                panelExperiencia.setVisible(false);
+                panelAnalisis.setVisible(false);
                 panel.setVisible(true);
         }
 
