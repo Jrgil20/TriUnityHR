@@ -155,3 +155,9 @@
     -fx-font-size: 24px;
     -fx-font-weight: 700;
 }
+
+.agregarEmpleadoTitulo {
+    -fx-font-family: 'Montserrat', sans-serif;
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+}

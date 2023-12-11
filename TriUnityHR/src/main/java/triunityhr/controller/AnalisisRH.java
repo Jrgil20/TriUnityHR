@@ -1,5 +1,6 @@
 package triunityhr.controller;
 
+import java.awt.event.ActionEvent;
 import java.net.URL;
 import java.sql.Date;
 import java.sql.Time;
@@ -11,7 +12,9 @@ import java.util.Set;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.chart.BarChart;
 import javafx.scene.chart.LineChart;
+import javafx.scene.chart.XYChart;
 import triunityhr.model.Empresa;
 import triunityhr.model.Contrato;
 import triunityhr.model.Deduccion;
@@ -25,7 +28,11 @@ import triunityhr.model.PlanDeContratacion;
 public class AnalisisRH implements Employee, Initializable {
 
     @FXML
-    LineChart<?, ?> lineChart;
+    LineChart<?, ?> graficoAsistencias;
+    @FXML
+    BarChart<?, ?> graficoBonos;
+    @FXML
+    BarChart<?, ?> graficoDeducciones;
 
     private Departamento elegirDepartamento(Empresa empresa, String idDepartamento) {
         // Recorrer todos los departamentos
@@ -109,7 +116,26 @@ public class AnalisisRH implements Employee, Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-
     }
 
+    @FXML
+    public void cargarGraficos(javafx.event.ActionEvent actionEvent) {
+        XYChart.Series set1 = new XYChart.Series<>();
+        set1.getData().add(new XYChart.Data("Enero", 34534));
+        set1.getData().add(new XYChart.Data("Mayo", 34323));
+        set1.getData().add(new XYChart.Data("Febrero", 43534));
+        graficoBonos.getData().addAll(set1);
+
+        XYChart.Series set2 = new XYChart.Series<>();
+        set2.getData().add(new XYChart.Data("Enero", 12312));
+        set2.getData().add(new XYChart.Data("Mayo", 54435));
+        set2.getData().add(new XYChart.Data("Febrero", 45345));
+        graficoDeducciones.getData().addAll(set2);
+
+        XYChart.Series set3 = new XYChart.Series();
+        set3.getData().add(new XYChart.Data(32, 35));
+        set3.getData().add(new XYChart.Data(12, 23));
+        set3.getData().add(new XYChart.Data(43, 53));
+        graficoAsistencias.getData().addAll(set3);
+    }
 }

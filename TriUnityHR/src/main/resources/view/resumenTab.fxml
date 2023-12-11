@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Label?>
@@ -15,8 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
-<AnchorPane stylesheets="@main.css" fx:id="panelResumen" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0" style="-fx-background-color: FBFBFB;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane fx:id="panelResumen" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0" style="-fx-background-color: FBFBFB;" stylesheets="@main.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="triunityhr.controller.ResumenControl">
     <children>
         <Label styleClass="tituloPanelDashboard" text="Resumen" textFill="#001f70">
             <padding>
@@ -92,7 +85,7 @@
         <VBox layoutX="212.0" layoutY="58.0" prefHeight="252.0" prefWidth="406.0" styleClass="staticsVbox">
             <children>
                 <Label styleClass="staticsLabelTitle" text="Tareas Pendientes" />
-                <HBox prefHeight="48.0" prefWidth="374.0" styleClass="staticsVbox">
+                <HBox fx:id="tarea1" onMouseClicked="#handleTaskClick" prefHeight="48.0" prefWidth="374.0" styleClass="staticsVbox">
                     <VBox.margin>
                         <Insets right="20.0" top="12.0" />
                     </VBox.margin>
@@ -141,7 +134,7 @@
                         <Cursor fx:constant="HAND" />
                     </cursor>
                 </HBox>
-                <HBox prefHeight="48.0" prefWidth="374.0" styleClass="staticsVbox">
+                <HBox fx:id="tarea2" onMouseClicked="#handleTaskClick" prefHeight="48.0" prefWidth="374.0" styleClass="staticsVbox">
                     <children>
                         <ImageView fitHeight="32.0" fitWidth="37.0" pickOnBounds="true" preserveRatio="true">
                             <HBox.margin>
@@ -190,7 +183,7 @@
                         <Cursor fx:constant="HAND" />
                     </cursor>
                 </HBox>
-                <HBox prefHeight="48.0" prefWidth="374.0" styleClass="staticsVbox">
+                <HBox fx:id="tarea3" onMouseClicked="#handleTaskClick" prefHeight="48.0" prefWidth="374.0" styleClass="staticsVbox">
                     <children>
                         <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
                             <HBox.margin>
@@ -246,4 +239,3 @@
         </VBox>
     </children>
 </AnchorPane>
-

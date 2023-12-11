@@ -42,7 +42,7 @@ public class DashboardController implements Initializable {
 
 
         @FXML
-        private void handleButtonAction( ActionEvent event) {
+        private void handleButtonAction(ActionEvent event) {
                 if (event.getSource() == btnResumen) {
                         estilosBotonSeleccionado(btnResumen);
                         mostrarPanel(panelResumen);
