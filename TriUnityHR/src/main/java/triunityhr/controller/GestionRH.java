@@ -1,11 +1,21 @@
 package triunityhr.controller;
 
+import java.awt.event.ActionEvent;
+import java.io.IOException;
+import java.net.URL;
 import java.sql.Date;
 import java.sql.Time;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.ResourceBundle;
 import java.util.Set;
 
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 import triunityhr.model.Empresa;
 import triunityhr.model.Contrato;
 import triunityhr.model.Deduccion;
@@ -13,7 +23,9 @@ import triunityhr.model.Departamento;
 import triunityhr.model.Empleado;
 import triunityhr.model.Evento;
 
-public class GestionRH implements Employee {
+public class GestionRH implements Employee, Initializable {
+
+
 
     private Departamento elegirDepartamento(Empresa empresa,String idDepartamento) {
         // Recorrer todos los departamentos
@@ -188,4 +200,17 @@ public class GestionRH implements Employee {
         empleado.eliminarBeneficio(beneficio);
     }
 
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+    }
+
+    @FXML
+    public void handleAddButtonAction(javafx.event.ActionEvent actionEvent) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/panelAgregarEmpleado.fxml"));
+        Parent root = loader.load();
+        Scene scene = new Scene(root);
+        Stage stage = new Stage();
+        stage.setScene(scene);
+        stage.showAndWait();
+    }
 }

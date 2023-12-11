@@ -28,7 +28,6 @@ public class ResumenControl implements Initializable {
         alert.setTitle("Confirmación de aprbacion");
         alert.setHeaderText("Aprobar tarea");
         alert.setContentText("¿Estás seguro de que quieres aprobar el permiso de salida?");
-
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             hbox.setVisible(false);

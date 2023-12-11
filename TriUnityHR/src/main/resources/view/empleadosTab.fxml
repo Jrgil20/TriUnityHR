@@ -16,14 +16,14 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="panelEmpleados" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0" style="-fx-background-color: FBFBFB;" stylesheets="@main.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane fx:id="panelEmpleados" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0" style="-fx-background-color: FBFBFB;" stylesheets="@main.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="triunityhr.controller.GestionRH">
     <children>
         <Label styleClass="tituloPanelDashboard" text="Empleados" textFill="#001f70">
             <padding>
                 <Insets left="16.0" top="10.0" />
             </padding>
         </Label>
-        <Button layoutX="16.0" layoutY="53.0" mnemonicParsing="false" style="-fx-font-size: 10;" styleClass="btnLogin" text="Agregar" textFill="WHITE">
+        <Button layoutX="16.0" layoutY="53.0" mnemonicParsing="false" onAction="#handleAddButtonAction" style="-fx-font-size: 10;" styleClass="btnLogin" text="Agregar" textFill="WHITE">
             <graphic>
                 <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
                     <image>
