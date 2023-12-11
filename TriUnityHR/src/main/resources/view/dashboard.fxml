@@ -111,14 +111,14 @@
                         <Font name="Open Sans Bold" size="8.0" />
                     </font>
                 </Label>
-                <Label layoutX="584.0" layoutY="21.0" text="CTO">
+                <Label layoutX="584.0" layoutY="21.0" text="Frontend">
                     <font>
                         <Font name="Open Sans Light" size="8.0" />
                     </font>
                 </Label>
             </children>
         </Pane>
-      <AnchorPane fx:id="panelResumen" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0" visible="false">
+      <AnchorPane fx:id="panelResumen" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0">
          <children>
             <Label styleClass="tituloPanelDashboard" text="Resumen" textFill="#001f70">
                <padding>
@@ -245,17 +245,17 @@
                   </HBox>
                   <HBox prefHeight="48.0" prefWidth="374.0" styleClass="staticsVbox">
                      <children>
-                        <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="32.0" fitWidth="37.0" pickOnBounds="true" preserveRatio="true">
                            <HBox.margin>
                               <Insets left="8.0" top="8.0" />
                            </HBox.margin>
                            <image>
-                              <Image url="@../images/profilePhoto.png" />
+                              <Image url="@../images/profilePhoto2.png" />
                            </image>
                         </ImageView>
                         <VBox prefHeight="46.0" prefWidth="141.0">
                            <children>
-                              <Label styleClass="pendingTasksNameLabel" text="Luis Martin">
+                              <Label styleClass="pendingTasksNameLabel" text="Jesus Gil">
                                  <VBox.margin>
                                     <Insets top="8.0" />
                                  </VBox.margin>
@@ -299,12 +299,12 @@
                               <Insets left="8.0" top="8.0" />
                            </HBox.margin>
                            <image>
-                              <Image url="@../images/profilePhoto.png" />
+                              <Image url="@../images/profilePhoto3.png" />
                            </image>
                         </ImageView>
                         <VBox prefHeight="46.0" prefWidth="141.0">
                            <children>
-                              <Label styleClass="pendingTasksNameLabel" text="Luis Martin">
+                              <Label styleClass="pendingTasksNameLabel" text="Matias Silveira">
                                  <VBox.margin>
                                     <Insets top="8.0" />
                                  </VBox.margin>
@@ -348,7 +348,7 @@
             </VBox>
          </children>
       </AnchorPane>
-      <AnchorPane fx:id="panelEmpleados" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0">
+      <AnchorPane fx:id="panelEmpleados" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0" visible="false">
          <children>
             <Label styleClass="tituloPanelDashboard" text="Empleados" textFill="#001f70">
                <padding>
