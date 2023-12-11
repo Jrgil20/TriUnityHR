@@ -3,7 +3,7 @@ package triunityhr.model;
 import java.util.Set;
 
 public class Salario {
-    
+
     // Atributos
     private String periodoDePago = "quincenal";
     private double salarioBase;
@@ -60,28 +60,28 @@ public class Salario {
     }
 
     // Metodos
-    
-    //Método para agregar un bono
+
+    // Método para agregar un bono
     public void agregarBono(Bono bono) {
         bonos.add(bono);
     }
-    
-    //Método para eliminar un bono
+
+    // Método para eliminar un bono
     public void eliminarBono(Bono bono) {
         bonos.remove(bono);
     }
-    
-    //Método para agregar una deducción
+
+    // Método para agregar una deducción
     public void agregarDeduccion(Deduccion deduccion) {
         deducciones.add(deduccion);
     }
-    
-    //Método para eliminar una deducción
+
+    // Método para eliminar una deducción
     public void eliminarDeduccion(Deduccion deduccion) {
         deducciones.remove(deduccion);
     }
-    
-    //Método para calcular el total de bonos
+
+    // Método para calcular el total de bonos
     public double totalBonos() {
         double totalBonos = 0;
         for (Bono bono : bonos) {
@@ -90,7 +90,7 @@ public class Salario {
         return totalBonos;
     }
 
-    //Método para calcular el total de impuestos (deducciones de tipo impuesto)
+    // Método para calcular el total de impuestos (deducciones de tipo impuesto)
     public double totalImpuestos() {
         double totalDeducciones = 0;
         for (Deduccion deduccion : deducciones) {
@@ -99,8 +99,8 @@ public class Salario {
         }
         return totalDeducciones;
     }
-    
-    //Método para calcular el total de deducciones (de cualquier tipo)
+
+    // Método para calcular el total de deducciones (de cualquier tipo)
     public double totalDeducciones() {
         double totalDeducciones = 0;
         for (Deduccion deduccion : deducciones) {
@@ -108,16 +108,16 @@ public class Salario {
         }
         return totalDeducciones;
     }
-    
-    //Método para calcular el salario bruto
+
+    // Método para calcular el salario bruto
     public double calcularSalariobruto() {
         double totalBonos = totalBonos();
         double salarioBruto = salarioBase + totalBonos;
         return salarioBruto;
     }
 
-    //Método para calcular el salario neto (la diferencia del
-    //salario bruto y las deducciones totales)
+    // Método para calcular el salario neto (la diferencia del
+    // salario bruto y las deducciones totales)
     public double calcularSalarioNeto() {
         double bruto = calcularSalariobruto();
         double totalDeducciones = totalDeducciones();

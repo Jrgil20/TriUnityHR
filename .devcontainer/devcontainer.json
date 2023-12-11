@@ -1,0 +1,7 @@
+{
+    "image": "mcr.microsoft.com/vscode/devcontainers/java:0-17",
+    "settings": { 
+      "java.home": "/docker-java-home"
+    }
+  }
+  

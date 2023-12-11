@@ -1,7 +1,7 @@
 package triunityhr.model;
 
 public class Persona {
-    
+
     // Atributos
     protected String nombre;
     protected int edad;
@@ -14,13 +14,13 @@ public class Persona {
     protected String estadoCivil;
     protected String escolaridad;
     protected String profesion;
-    
+
     // Constructor
-    public Persona(String nombre, int edad, char sexo, 
-    String nacionalidad, int identificacion, 
-    String direccion, String telefono, 
-    String correo, String estadoCivil, 
-    String escolaridad, String profesion) {
+    public Persona(String nombre, int edad, char sexo,
+            String nacionalidad, int identificacion,
+            String direccion, String telefono,
+            String correo, String estadoCivil,
+            String escolaridad, String profesion) {
         this.nombre = nombre;
         this.edad = edad;
         this.sexo = sexo;
@@ -123,5 +123,6 @@ public class Persona {
         this.profesion = profesion;
     }
 }
-    
-// FILEPATH: /workspaces/TriUnityHR/TriUnityHR/src/main/java/triunityhr/model/Persona.java
+
+// FILEPATH:
+// /workspaces/triunityhr.TriUnityHR/triunityhr.TriUnityHR/src/main/java/triunityhr/model/Persona.java

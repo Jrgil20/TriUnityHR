@@ -1,11 +1,9 @@
-
-
+package test.java;
 
 import org.junit.jupiter.api.Test;
 
 import triunityhr.model.Informe;
 
-//import static org.junit.jupiter.api.Assertions.*;
 import java.util.Date;
 
 public class InformeTest {

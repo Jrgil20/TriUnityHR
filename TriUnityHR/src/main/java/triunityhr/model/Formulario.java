@@ -3,17 +3,17 @@ package triunityhr.model;
 import java.time.LocalDateTime;
 
 public class Formulario {
-    //Atributos
+    // Atributos
     private int id;
     private String nombre;
     private LocalDateTime fecha;
     private String descripccion;
     private boolean estado;
 
-    //Constructor
-    public Formulario(int id, String nombre, 
-    LocalDateTime fecha, String descripccion, 
-    boolean estado) {
+    // Constructor
+    public Formulario(int id, String nombre,
+            LocalDateTime fecha, String descripccion,
+            boolean estado) {
         this.id = id;
         this.nombre = nombre;
         this.fecha = fecha;
@@ -21,7 +21,7 @@ public class Formulario {
         this.estado = estado;
     }
 
-    //Getters y Setters
+    // Getters y Setters
     public int getId() {
         return id;
     }
@@ -61,7 +61,5 @@ public class Formulario {
     public void setEstado(boolean estado) {
         this.estado = estado;
     }
-    
-    
-    
+
 }

@@ -6,7 +6,7 @@ public class Bono {
     private double monto;
     private String fechaDeEntrega;
     private boolean recurrente;
-    
+
     // Constructor
     public Bono(String nombre, double monto, String fechaDeEntrega, boolean recurrente) {
         this.nombre = nombre;
@@ -48,5 +48,3 @@ public class Bono {
         this.recurrente = recurrente;
     }
 }
-    
-

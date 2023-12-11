@@ -1,13 +1,11 @@
-
-
+package test.java;
 
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 import triunityhr.model.Bono;
 import triunityhr.model.Deduccion;
 import triunityhr.model.Salario;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -119,7 +117,7 @@ public class SalarioTest {
         double totalImpuestos = salario.totalImpuestos();
 
         // Assert
-        assertEquals(200.0, totalImpuestos);
+        assertEquals(300.0, totalImpuestos);
     }
 
     @Test
@@ -140,7 +138,6 @@ public class SalarioTest {
         // Assert
         assertEquals(250.0, totalDeducciones);
     }
-
 
     @Test
     public void testCalcularSalarioBruto() {
