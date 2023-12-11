@@ -34,6 +34,10 @@ public class Persona {
         this.profesion = profesion;
     }
 
+    public Persona() {
+
+    }
+
     // Getters y Setters
     public String getNombre() {
         return nombre;

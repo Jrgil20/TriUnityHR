@@ -1,6 +1,5 @@
 package triunityhr.controller;
 
-import java.awt.event.ActionEvent;
 import java.io.IOException;
 import java.net.URL;
 import java.sql.Date;
@@ -10,11 +9,16 @@ import java.util.HashSet;
 import java.util.ResourceBundle;
 import java.util.Set;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 import triunityhr.model.Empresa;
 import triunityhr.model.Contrato;
@@ -25,7 +29,13 @@ import triunityhr.model.Evento;
 
 public class GestionRH implements Employee, Initializable {
 
+    @FXML
+    private TableView<Empleado> tabla;
 
+    @FXML
+    private Button botonAgregarVentanaEmergente;
+
+    private ObservableList<Empleado> datos;
 
     private Departamento elegirDepartamento(Empresa empresa,String idDepartamento) {
         // Recorrer todos los departamentos
@@ -212,5 +222,18 @@ public class GestionRH implements Employee, Initializable {
         Stage stage = new Stage();
         stage.setScene(scene);
         stage.showAndWait();
+
+        // 3. Enlaza la TableView a la lista
+        datos = FXCollections.observableArrayList();
+        tabla.setItems(datos);
+
+        Empleado pepito = new Empleado();
+        pepito.setNombre("Pepito Perez");
+        pepito.setIdentificacion(123456789);
+        pepito.setPuesto("Gerente");
+
+        // 4. Agrega un elemento a la tabla
+        datos.add(pepito);
     }
+    
 }

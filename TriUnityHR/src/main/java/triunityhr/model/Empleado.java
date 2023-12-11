@@ -50,6 +50,10 @@ public class Empleado extends Persona {
         this.puesto = puesto;
     }
 
+    public Empleado() {
+        super();
+    }
+
     // Getters y Setters de los atributos
     public String getIDdeEmpleado() {
         return iDdeEmpleado;

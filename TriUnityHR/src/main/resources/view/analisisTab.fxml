@@ -1,17 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.String?>
-<?import javafx.collections.FXCollections?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.chart.BarChart?>
-<?import javafx.scene.chart.CategoryAxis?>
-<?import javafx.scene.chart.LineChart?>
-<?import javafx.scene.chart.NumberAxis?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import java.lang.*?>
+<?import javafx.collections.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<AnchorPane fx:id="panelAnalisis" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0" style="-fx-background-color: FBFBFB;" stylesheets="@main.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="triunityhr.controller.AnalisisRH">
+<AnchorPane fx:id="panelAnalisis" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0" style="-fx-background-color: FBFBFB;" stylesheets="@main.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="triunityhr.controller.AnalisisRH">
     <children>
         <Label styleClass="tituloPanelDashboard" text="Analisis" textFill="#001f70">
             <padding>
@@ -54,5 +50,6 @@
         </BarChart>
         <Label layoutX="16.0" layoutY="264.0" style="-fx-font-size: 14;" styleClass="buscarLabel" text="Bonos" />
         <Label layoutX="329.0" layoutY="264.0" style="-fx-font-size: 14;" styleClass="buscarLabel" text="Deducciones" />
+      <Button disable="true" layoutX="240.0" layoutY="42.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="213.0" styleClass="btnLogin" text="Planificar Contratacion" textFill="WHITE" />
     </children>
 </AnchorPane>
