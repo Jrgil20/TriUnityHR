@@ -34,9 +34,9 @@
         </Button>
         <TableView fx:id="tabla" layoutX="16.0" layoutY="87.0" prefHeight="350.0" prefWidth="363.0">
             <columns>
-                <TableColumn prefWidth="100.0" text="Cedula" />
-                <TableColumn prefWidth="134.39996337890625" text="Nombre" />
-                <TableColumn prefWidth="129.6000244140625" text="Cargo" />
+                <TableColumn fx:id="columnaCedula" prefWidth="100.0" text="Cedula" />
+                <TableColumn fx:id="columnaNombre" prefWidth="134.39996337890625" text="Nombre" />
+                <TableColumn fx:id="columnaCargo" prefWidth="129.6000244140625" text="Cargo" />
             </columns>
         </TableView>
         <Label layoutX="393.0" layoutY="8.0" prefHeight="430.0" prefWidth="0.0" style="-fx-border-width: 0 0 0 0.5; -fx-border-color: c6c6c6;" />
@@ -99,7 +99,16 @@
                 <Font size="1.0" />
             </font>
         </Label>
-      <Button layoutX="100.0" layoutY="54.0" mnemonicParsing="false" style="-fx-font-size: 10; -fx-background-color: #F21400;" styleClass="btnLogin" text="Eliminar" textFill="WHITE">
+      <Button layoutX="100.0" layoutY="52.0" mnemonicParsing="false" style="-fx-font-size: 10; -fx-background-color: #FFFFFF; -fx-border-color: #0070F3;" styleClass="btnLogin" text="Modificar" textFill="#0070f3">
+         <graphic>
+            <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/editIcon.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Button layoutX="195.0" layoutY="53.0" mnemonicParsing="false" style="-fx-font-size: 10; -fx-background-color: #F21400;" styleClass="btnLogin" text="Eliminar" textFill="WHITE">
          <graphic>
             <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
                <image>

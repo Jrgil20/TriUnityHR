@@ -1,20 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import javafx.collections.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane prefHeight="500.0" prefWidth="800.0" stylesheets="@main.css" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="triunityhr.controller.GestionRH">
+<AnchorPane prefHeight="500.0" prefWidth="800.0" stylesheets="@main.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="triunityhr.controller.controlPanelAgregarEmpleado">
    <children>
       <Label layoutX="271.0" layoutY="14.0" styleClass="agregarEmpleadoTitulo" text="Agregar o modificar Empleado" />
       <Label layoutX="32.0" layoutY="54.0" text="Identificacion:" />
-      <TextField layoutX="32.0" layoutY="76.0" prefHeight="27.0" prefWidth="119.0" styleClass="textField" />
+      <TextField fx:id="fieldIdentificacion" layoutX="32.0" layoutY="76.0" prefHeight="27.0" prefWidth="119.0" styleClass="textField" />
       <Label layoutX="177.0" layoutY="54.0" text="Nombre" />
-      <TextField layoutX="175.0" layoutY="76.0" prefHeight="27.0" prefWidth="179.0" styleClass="textField" />
+      <TextField fx:id="fieldNombre" layoutX="175.0" layoutY="76.0" prefHeight="27.0" prefWidth="179.0" styleClass="textField" />
       <Label layoutX="32.0" layoutY="127.0" text="Edad" />
-      <Spinner editable="true" initialValue="18" layoutX="32.0" layoutY="151.0" max="60" min="18" prefHeight="26.0" prefWidth="66.0" />
-      <ComboBox layoutX="124.0" layoutY="150.0" prefHeight="27.0" prefWidth="119.0" styleClass="searchDepartaentComboBox">
+      <Spinner fx:id="fieldEdad" editable="true" initialValue="18" layoutX="32.0" layoutY="151.0" max="60" min="18" prefHeight="26.0" prefWidth="66.0" />
+      <ComboBox fx:id="fieldSexo" layoutX="124.0" layoutY="150.0" prefHeight="27.0" prefWidth="119.0" styleClass="searchDepartaentComboBox">
             <items>
                 <FXCollections fx:factory="observableArrayList">
                     <String fx:value="Masculino" />
@@ -24,10 +29,10 @@
       </ComboBox>
       <Label layoutX="124.0" layoutY="127.0" text="Genero" />
       <Label layoutX="32.0" layoutY="200.0" text="Direccion" />
-      <TextArea layoutX="32.0" layoutY="223.0" prefHeight="62.0" prefWidth="246.0" />
+      <TextArea fx:id="fieldDireccion" layoutX="32.0" layoutY="223.0" prefHeight="62.0" prefWidth="328.0" />
       <Label layoutX="32.0" layoutY="306.0" text="Correo" />
-      <TextField layoutX="32.0" layoutY="328.0" prefHeight="27.0" prefWidth="179.0" styleClass="textField" />
-      <ComboBox layoutX="263.0" layoutY="147.0" prefHeight="27.0" prefWidth="50.0" styleClass="searchDepartaentComboBox">
+      <TextField fx:id="fieldCorreo" layoutX="32.0" layoutY="328.0" prefHeight="27.0" prefWidth="179.0" styleClass="textField" />
+      <ComboBox fx:id="fieldEdoCivil" layoutX="263.0" layoutY="147.0" prefHeight="27.0" prefWidth="50.0" styleClass="searchDepartaentComboBox">
          <items>
             <FXCollections fx:factory="observableArrayList">
                <String fx:value="S" />
@@ -39,10 +44,38 @@
       </ComboBox>
       <Label layoutX="263.0" layoutY="124.0" text="Edo Civil" />
       <Label layoutX="227.0" layoutY="304.0" text="Nacionalidad" />
-      <TextField layoutX="227.0" layoutY="326.0" prefHeight="27.0" prefWidth="126.0" styleClass="textField" />
-      <Label layoutX="377.0" layoutY="54.0" prefHeight="302.0" prefWidth="2.0" style="-fx-border-color: C6c6c6; -fx-border-width: 0 0 0 0.5;" />
-      <Label layoutX="400.0" layoutY="54.0" text="Puesto" />
-      <TextField layoutX="400.0" layoutY="76.0" prefHeight="27.0" prefWidth="119.0" styleClass="textField" />
-      <Button fx:id="botonAgregarVentanaEmergente" layoutX="295.0" layoutY="410.0" mnemonicParsing="false" onAction="#listo" styleClass="btnLogin" text="Agregar/Modificar" textFill="WHITE" />
+      <TextField fx:id="fieldNacionalidad" layoutX="227.0" layoutY="326.0" prefHeight="27.0" prefWidth="132.0" styleClass="textField" />
+      <Label layoutX="378.0" layoutY="54.0" prefHeight="370.0" prefWidth="1.0" style="-fx-border-color: C6c6c6; -fx-border-width: 0 0 0 0.5;" />
+      <Label layoutX="400.0" layoutY="54.0" text="Profesion" />
+      <TextField fx:id="fieldProfesion" layoutX="400.0" layoutY="76.0" prefHeight="27.0" prefWidth="202.0" styleClass="textField" />
+      <Button fx:id="botonAgregarVentanaEmergente" layoutX="295.0" layoutY="447.0" mnemonicParsing="false" onAction="#handleAddButtonAction" styleClass="btnLogin" text="Agregar/Modificar" textFill="WHITE" />
+      <Label layoutX="32.0" layoutY="365.0" text="Telefono" />
+      <TextField fx:id="fieldTelefono" layoutX="32.0" layoutY="387.0" prefHeight="27.0" prefWidth="179.0" styleClass="textField" />
+      <Label layoutX="227.0" layoutY="365.0" text="Escolaridad" />
+      <ComboBox fx:id="fieldEscolaridad" layoutX="227.0" layoutY="388.0" prefHeight="27.0" prefWidth="132.0" styleClass="searchDepartaentComboBox">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                <String fx:value="Primaria" />
+                <String fx:value="Secundaria" />
+                <String fx:value="Preparatoria" />
+                <String fx:value="Universidad" />
+                <String fx:value="PostGrado" />
+                <String fx:value="Doctorado" />
+                </FXCollections>
+            </items>
+        </ComboBox>
+      <Label layoutX="624.0" layoutY="53.0" text="Puesto" />
+      <TextField fx:id="fieldPuesto" layoutX="624.0" layoutY="75.0" prefHeight="27.0" prefWidth="119.0" styleClass="textField" />
+      <Label layoutX="400.0" layoutY="120.0" text="Id Empleado" />
+      <TextField fx:id="fieldIdEmpleado" layoutX="400.0" layoutY="142.0" prefHeight="27.0" prefWidth="119.0" styleClass="textField" />
+      <ComboBox fx:id="fieldDepartamento" layoutX="542.0" layoutY="140.0" prefHeight="27.0" prefWidth="202.0" styleClass="searchDepartaentComboBox">
+         <items>
+            <FXCollections fx:factory="observableArrayList">
+               <String fx:value="Masculino" />
+               <String fx:value="Femenino" />
+            </FXCollections>
+         </items>
+      </ComboBox>
+      <Label layoutX="542.0" layoutY="117.0" text="Departamento" />
    </children>
 </AnchorPane>
