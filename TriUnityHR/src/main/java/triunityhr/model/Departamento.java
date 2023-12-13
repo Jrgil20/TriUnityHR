@@ -12,7 +12,7 @@ public class Departamento {
     private Set<Empleado> listaEmpleados;
 
     private Gerente jefeDepartamento;
-    
+     
     // Constructor
     public Departamento(String nombreDepartamento, Departamento dependeDe, 
     String idDepartamento, String[] contacto, Gerente jefeDepartamento) {
