@@ -1,5 +1,6 @@
 package triunityhr.model;
 
+import java.util.HashSet;
 import java.util.Set;
 
 public class Salario {
@@ -12,10 +13,10 @@ public class Salario {
     private Set<Deduccion> deducciones;
 
     // Constructor
-    public Salario(double salarioBase, Set<Bono> bonos, Set<Deduccion> deducciones) {
+    public Salario(double salarioBase) {
         this.salarioBase = salarioBase;
-        this.bonos = bonos;
-        this.deducciones = deducciones;
+        this.bonos = new HashSet<>();
+        this.deducciones = new HashSet<>();
     }
 
     // Getters y setters

@@ -26,7 +26,7 @@ public class EncuestaTest {
         boolean estado = true;
         ArrayList<String> preguntas = new ArrayList<>();
         ArrayList<String> respuestas = new ArrayList<>();
-        departamento = new Departamento("Departamento de Pruebas", null, "D001", new String[]{"contacto1@example.com", "contacto2@example.com"}, new HashSet<>(), null);
+        departamento = new Departamento("Departamento de Pruebas", null, "D001", new String[]{"contacto1@example.com", "contacto2@example.com"}, null);
         encuesta = new Encuesta(id, nombre, fecha, descripcion, estado, preguntas, respuestas, departamento);
     }
 

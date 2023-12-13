@@ -5,6 +5,7 @@ import java.sql.Time;
 //import java.time.LocalDateTime;
 //import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashSet;
 //import java.util.Date;
 import java.util.Set;
 
@@ -29,7 +30,7 @@ public class Empleado extends Persona {
             String estadoCivil, String escolaridad,
             String profesion, String iDdeEmpleado,
             ArrayList<String> experienciaLaboral,
-            String fechaDeContratacion, Set<Contrato> contratos,
+            String fechaDeContratacion,
             ArrayList<String> habilidades,
             String departamento, ArrayList<String> beneficios,
             ArrayList<String> reconocimientos, String puesto) {
@@ -42,7 +43,7 @@ public class Empleado extends Persona {
         this.iDdeEmpleado = iDdeEmpleado;
         this.experienciaLaboral = experienciaLaboral;
         this.fechaDeContratacion = fechaDeContratacion;
-        this.contratos = contratos;
+        this.contratos = new HashSet<>();
         this.habilidades = habilidades;
         this.departamento = departamento;
         this.beneficios = beneficios;

@@ -40,7 +40,7 @@ public class EmpleadoTest {
 
         empleado = new Empleado(nombre, edad, sexo, nacionalidad, identificacion, direccion, telefono, correo,
                 estadoCivil, escolaridad, profesion, iDdeEmpleado, experienciaLaboral, fechaDeContratacion,
-                contratos, habilidades, departamento, beneficios, reconocimientos, puesto);
+                habilidades, departamento, beneficios, reconocimientos, puesto);
     }
 
     @Test

@@ -3,6 +3,7 @@ package triunityhr.model;
 //import java.sql.Time;
 //import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Set;
 //import java.util.Date;
 
@@ -16,18 +17,18 @@ public class Gerente extends Empleado {
             String direccion, String telefono, String correo, String estadoCivil,
             String escolaridad, String profesion, String iDdeEmpleado,
             ArrayList<String> experienciaLaboral, String fechaDeContratacion,
-            Set<Contrato> contratos, ArrayList<String> habilidades,
+            ArrayList<String> habilidades,
             String departamento, ArrayList<String> beneficios,
             ArrayList<String> reconocimientos,
-            String puesto, Set<Permiso> Permisos) {
+            String puesto ) {
 
         // Llama al constructor de la clase padre Empleado
         super(nombre, edad, sexo, nacionalidad, identificacion,
                 direccion, telefono, correo, estadoCivil, escolaridad,
                 profesion, iDdeEmpleado, experienciaLaboral,
-                fechaDeContratacion, contratos, habilidades, departamento,
+                fechaDeContratacion, habilidades, departamento,
                 beneficios, reconocimientos, puesto);
-        this.Permisos = Permisos;
+        this.Permisos = new HashSet<>();
     }
 
     // Getters y Setters

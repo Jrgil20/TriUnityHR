@@ -79,7 +79,7 @@ public class GestionRH implements Employee, Initializable {
             // Crear un nuevo empleado
             empleado = new Empleado(nombreAux, edadAux, sexoAux, nacionalidadAux, identificacionAux, direccionAux,
                     telefonoAux, correoAux, estadoCivilAux, escolaridadAux, profesionAux, idEmpleadoAux,
-                    experienciaLaboralAux, fechaContratacionAux, contratosAux, habilidadesAux, puestoAux,
+                    experienciaLaboralAux, fechaContratacionAux, habilidadesAux, puestoAux,
                     beneficiosAux, reconocimientosAux, puestoAux);
         } catch (Exception e) {
             e.printStackTrace();
@@ -245,7 +245,7 @@ public class GestionRH implements Employee, Initializable {
 
         Empleado empleado = new Empleado(nombre, edad, sexo, nacionalidad, identificacion, direccion, telefono, correo,
                 estadoCivil, escolaridad, profesion, iDdeEmpleado, experienciaLaboral, fechaDeContratacion,
-                contratos, habilidades, departamento, beneficios, reconocimientos, puesto);
+                habilidades, departamento, beneficios, reconocimientos, puesto);
 
         // Agrega el empleado a la lista
         datos.add(empleado);

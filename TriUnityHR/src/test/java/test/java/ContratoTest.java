@@ -71,7 +71,7 @@ public class ContratoTest {
     public void testSetAndGetSalario() {
         // Arrange
         Contrato contrato = new Contrato(null, null, null, null, null, 0, null);
-        Salario salario = new Salario(0, null, null);
+        Salario salario = new Salario(0);
 
         // Act
         contrato.setSalario(salario);

@@ -23,7 +23,7 @@ public class EventoTest {
         evento.setHoraInicio(Time.valueOf("10:00:00"));
         evento.setHoraCierre(Time.valueOf("12:00:00"));
         Empleado encargado = new Empleado("John Doe", 0, 'f', null, 0, null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null);
+                null, null, null, null, null, null);
         evento.setEncargado(encargado);
         SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
         Date fecha;

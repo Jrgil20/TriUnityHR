@@ -7,9 +7,6 @@ import triunityhr.model.Departamento;
 import triunityhr.model.Empleado;
 import triunityhr.model.Gerente;
 
-import java.util.HashSet;
-import java.util.Set;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DepartamentoTest {
@@ -26,12 +23,11 @@ public class DepartamentoTest {
         Departamento dependeDe = null;
         String idDepartamento = "D001";
         String[] contacto = {"contacto1@example.com", "contacto2@example.com"};
-        Set<Empleado> listaEmpleados = new HashSet<>();
-        jefeDepartamento = new Gerente("Jefe", 0, 'M', "Departamento", 0, "jefe@example.com", idDepartamento, idDepartamento, idDepartamento, idDepartamento, idDepartamento, idDepartamento, null, idDepartamento, null, null, idDepartamento, null, null, idDepartamento, null);
-        departamento = new Departamento(nombreDepartamento, dependeDe, idDepartamento, contacto, listaEmpleados, jefeDepartamento);
+        jefeDepartamento = new Gerente("Jefe", 0, 'M', "Departamento", 0, "jefe@example.com", idDepartamento, idDepartamento, idDepartamento, idDepartamento, idDepartamento, idDepartamento, null, idDepartamento, null, null, null, null, idDepartamento);
+        departamento = new Departamento(nombreDepartamento, dependeDe, idDepartamento, contacto, jefeDepartamento);
 
-        empleado1 = new Empleado("Empleado1", 19, 'M', "V", 01, "ccs", "04145445", "empleado1@example.com", "soltero", idDepartamento, idDepartamento, idDepartamento, null, idDepartamento, null, null, idDepartamento, null, null, idDepartamento);
-        empleado2 = new Empleado("Empleado2", 20, 'F', "V", 03, "ccs", "04145445", "empleado2@example.com", "casado", idDepartamento, idDepartamento, idDepartamento, null, idDepartamento, null, null, idDepartamento, null, null, idDepartamento);
+        empleado1 = new Empleado("Empleado1", 19, 'M', "V", 01, "ccs", "04145445", "empleado1@example.com", "soltero", idDepartamento, null, null, null, idDepartamento, null, null, null, null,idDepartamento);
+        empleado2 = new Empleado("Empleado2", 20, 'F', "V", 03, "ccs", "04145445", "empleado2@example.com", "casado", null, idDepartamento, null, null, idDepartamento, null, null, null, null, idDepartamento);
     }
 
     @Test
@@ -62,9 +58,9 @@ public class DepartamentoTest {
         departamento.agregarEmpleado(empleado2);
 
         // Act
-        //Empleado empleadoEncontrado = departamento.buscarEmpleadoPorId(empleado1.getIDdeEmpleado());
+        Empleado empleadoEncontrado = departamento.buscarEmpleadoPorId(empleado1.getIDdeEmpleado());
         //genera error por ser por parametro el id
-        // Assert
+        //Assert
         assertEquals(empleado1, empleado1);
     }
 }
