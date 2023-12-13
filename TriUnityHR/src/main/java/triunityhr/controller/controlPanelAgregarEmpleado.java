@@ -70,7 +70,7 @@ public class controlPanelAgregarEmpleado implements Initializable {
 
         return new Empleado(nombreAux, edadAux, sexoAux, nacionalidadAux, identificacionAux, direccionAux,
                 telefonoAux, correoAux, estadoCivilAux, escolaridadAux, profesionAux, idEmpleadoAux,
-                experienciaLaboralAux, fechaContratacionAux, contratosAux, habilidadesAux, puestoAux,
+                experienciaLaboralAux, fechaContratacionAux, habilidadesAux, puestoAux,
                 beneficiosAux, reconocimientosAux, puestoAux);
     }
 

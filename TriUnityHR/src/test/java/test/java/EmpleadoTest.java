@@ -2,12 +2,9 @@ package test.java;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import triunityhr.model.Contrato;
 import triunityhr.model.Empleado;
 
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -31,7 +28,6 @@ public class EmpleadoTest {
         String iDdeEmpleado = "E001";
         ArrayList<String> experienciaLaboral = new ArrayList<>();
         String fechaDeContratacion = "2022-01-01";
-        Set<Contrato> contratos = new HashSet<>();
         ArrayList<String> habilidades = new ArrayList<>();
         String departamento = "Ventas";
         ArrayList<String> beneficios = new ArrayList<>();

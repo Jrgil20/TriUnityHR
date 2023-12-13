@@ -61,6 +61,6 @@ public class DepartamentoTest {
         Empleado empleadoEncontrado = departamento.buscarEmpleadoPorId(empleado1.getIDdeEmpleado());
         //genera error por ser por parametro el id
         //Assert
-        assertEquals(empleado1, empleado1);
+        assertEquals(empleadoEncontrado, empleado1);
     }
 }
