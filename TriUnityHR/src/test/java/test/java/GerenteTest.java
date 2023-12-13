@@ -4,7 +4,8 @@ import org.junit.jupiter.api.Test;
 import triunityhr.model.Gerente;
 import triunityhr.model.Permiso;
 
-//import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -12,61 +13,39 @@ import static org.junit.jupiter.api.Assertions.*;
 public class GerenteTest {
 
     @Test
-    public void testAgregarPermiso() {
+    public void testGetPermisos() {
         // Arrange
-        Gerente gerente = new Gerente(null, 0, 'N', null, 0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null/* provide constructor arguments */);
-        Permiso permiso = new Permiso(null, null);
+        Set<Permiso> permisos = new HashSet<>();
+        permisos.add(new Permiso("Permiso 1", null));
+        permisos.add(new Permiso("Permiso 2", null));
+        Gerente gerente = new Gerente("John Doe", 30, 'M', "USA", 123456, "123 Main St", "123-456-7890",
+                "john.doe@example.com", "Single", "Bachelor's", "Software Engineer", "EMP001", new ArrayList<>(),
+                "2022-01-01", new ArrayList<>(), "IT Department", new ArrayList<>(), new ArrayList<>(),
+                "Gerente");
 
         // Act
-        gerente.agregarPermiso(permiso);
+        Set<Permiso> result = gerente.getPermisos();
 
         // Assert
-        Set<Permiso> permisos = gerente.getPermisos();
-        assertTrue(permisos.contains(permiso));
+        assertEquals(permisos, result);
     }
 
     @Test
-    public void testEliminarPermiso() {
+    public void testSetPermisos() {
         // Arrange
-        Gerente gerente = new Gerente(null, 0, '0', null, 0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null/* provide constructor arguments */);
-        Permiso permiso = new Permiso(null, null);
-        gerente.agregarPermiso(permiso);
+        Set<Permiso> permisos = new HashSet<>();
+        permisos.add(new Permiso("Permiso 1", null));
+        permisos.add(new Permiso("Permiso 2", null));
+        Gerente gerente = new Gerente("John Doe", 30, 'M', "USA", 123456, "123 Main St", "123-456-7890",
+                "john.doe@example.com", "Single", "Bachelor's", "Software Engineer", "EMP001", new ArrayList<String>(),
+                "2022-01-01", new ArrayList<>(), "IT Department", new ArrayList<String>(), new ArrayList<String>(),
+                "Gerente");
 
         // Act
-        gerente.eliminarPermiso(permiso);
+        gerente.setPermisos(permisos);
 
         // Assert
-        Set<Permiso> permisos = gerente.getPermisos();
-        assertFalse(permisos.contains(permiso));
-    }
-     /* 
-    @Test
-    public void testPlanificarEvento() {
-        // Arrange
-        Gerente gerente = new Gerente(null, 0, '0', null, 0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
-        // provide necessary variables for planificarEvento method
-
-        // Act
-        Evento evento = gerente.planificarEvento();
-
-        // Assert
-        assertNotNull(evento);
-        // Add more assertions to validate the properties of the created evento
+        assertEquals(permisos, gerente.getPermisos());
     }
 
-   
-    @Test
-    public void testCrearEncuesta() {
-        // Arrange
-        Gerente gerente = new Gerente(null, 0, '0', null, 0, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
-        // provide necessary variables for Encuesta constructor
-
-        // Act
-        Encuesta encuesta = gerente.Encuesta( provide necessary arguments );
-
-        // Assert
-        assertNotNull(encuesta);
-        // Add more assertions to validate the properties of the created encuesta
-    }
-    */
 }

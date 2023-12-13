@@ -11,6 +11,7 @@ module TriUnityHR {
     requires com.google.gson;
 
     opens triunityhr.controller to javafx.fxml;
+    opens triunityhr.model to javafx.base;
 
     exports triunityhr.controller;
     exports triunityhr; // Exporta el nuevo paquete

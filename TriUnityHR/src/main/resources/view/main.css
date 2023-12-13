@@ -1,22 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,700;1,400&display=swap');
 
-.btn{
+.btn {
     -fx-font-family: 'Montserrat', sans-serif;
     -fx-font-size: 12px;
     -fx-background-color: #FFFFFF;
 }
 
-.btn:hover{
+.btn:hover {
     -fx-background-color: #F3F9FF;
 }
 
-.selectedButton{
+.selectedButton {
     -fx-font-weight: 700;
     -fx-background-color: #F3F9FF;
 }
 
-.btnLogin{
+.btnLogin {
     -fx-font-family: 'Open Sans', sans-serif;
     -fx-font-size: 16px;
     -fx-background-color: #0070F3;
@@ -24,77 +24,140 @@
     -fx-font-weight: 700;
 }
 
-.btnLogin:hover{
+.btnLogin:hover {
     -fx-background-color: #0060D3;
 }
 
-.textField{
+.textField {
     -fx-border-radius: 4px;
     -fx-border-color: #C8C8C8;
     -fx-background-color: #FFFFFF;
     -fx-font-family: 'Open Sans', sans-serif;
     -fx-border-width: 0.5px;
+    -fx-font-weight: 300;
 }
 
-.labelLogin{
+.labelLogin {
     -fx-font-size: 24px;
     -fx-font-family: 'Montserrat', sans-serif;
     -fx-font-weight: 700;
 }
 
-.tituloPanelDashboard{
+.tituloPanelDashboard {
     -fx-font-size: 24px;
     -fx-font-family: 'Montserrat', sans-serif;
     -fx-font-weight: 700;
 }
 
-.staticsVbox{
+.staticsVbox {
     -fx-background-color: #FFFFFF;
     -fx-border-radius: 4px;
     -fx-border-color: #C8C8C8;
     -fx-border-width: 0.5px;
 }
 
-.staticsLabelTitle{
+.staticsLabelTitle {
     -fx-font-size: 12px;
     -fx-font-family: 'Montserrat', sans-serif;
     -fx-font-weight: 700;
 }
 
-.staticsLabelBigText{
+.staticsLabelBigText {
     -fx-font-size: 36px;
     -fx-font-family: 'Open Sans', sans-serif;
     -fx-font-weight: 700;
 }
 
-.staticsPercentageBoxPositive{
+.staticsPercentageBoxPositive {
     -fx-background-color: #DEF6DA;
     -fx-border-radius: 4px;
 }
 
-.staticsPercentageBoxNegative{
+.staticsPercentageBoxNegative {
     -fx-background-color: #FDE8E8;
     -fx-border-radius: 4px;
 }
 
-.staticsPercentageLabel{
+.staticsPercentageLabel {
     -fx-font-family: 'Open Sans', sans-serif;
     -fx-font-size: 10px;
 }
 
-.staticsInfoLabel{
+.staticsInfoLabel {
     -fx-font-family: 'Open Sans', sans-serif;
     -fx-font-size: 10px;
 }
 
-.pendingTasksNameLabel{
+.pendingTasksNameLabel {
     -fx-font-family: 'Open Sans', sans-serif;
     -fx-font-size: 10px;
     -fx-font-weight: 700;
 }
 
-.pendingTasksDescriptionLabel{
+.pendingTasksDescriptionLabel {
     -fx-font-family: 'Open Sans', sans-serif;
     -fx-font-weight: 400;
     -fx-font-size: 10px;
+}
+
+.searchLabel {
+    -fx-font-family: 'Montserrat', sans-serif;
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+}
+
+.searchDepartaentComboBox {
+    -fx-font-family: 'Open Sans', sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: 300;
+    -fx-background-color: #FFFFFF;
+    -fx-border-radius: 4px;
+    -fx-border-color: #C8C8C8;
+}
+
+.buscarLabel {
+    -fx-font-family: 'Open Sans', sans-serif;
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+}
+
+.unimportantButton {
+    -fx-background-color: #FBFBFB;
+    -fx-border-color: #0070F3;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-font-family: 'Open Sans', sans-serif;
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+}
+
+.unimportantButton:hover {
+    -fx-background-color: #F3F9FF;
+}
+
+.reclutarLabel {
+    -fx-font-family: 'Montserrat', sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+}
+
+.experienciaBoton {
+    -fx-background-color: #0070F3;
+    -fx-border-radius: 4px;
+}
+
+.experienciaBoton:hover {
+    -fx-background-color: #0060D3;
+}
+
+.exportarLabel {
+    -fx-font-family: 'Montserrat', sans-serif;
+    -fx-font-size: 24px;
+    -fx-font-weight: 700;
+}
+
+.agregarEmpleadoTitulo {
+    -fx-font-family: 'Montserrat', sans-serif;
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
 }

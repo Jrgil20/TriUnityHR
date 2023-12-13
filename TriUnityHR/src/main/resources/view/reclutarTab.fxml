@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+
+<AnchorPane stylesheets="@main.css" fx:id="panelReclutar" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0" style="-fx-background-color: FBFBFB;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <children>
+        <Label styleClass="tituloPanelDashboard" text="Reclutar" textFill="#001f70">
+            <padding>
+                <Insets left="16.0" top="10.0" />
+            </padding>
+        </Label>
+        <VBox layoutX="16.0" layoutY="48.0" prefHeight="400.0" prefWidth="140.0" styleClass="textField">
+            <children>
+                <Label maxHeight="-Infinity" minHeight="-Infinity" prefHeight="4.0" prefWidth="138.0" style="-fx-border-color: #8A7BEF; -fx-border-width: 4 0 0 0;" />
+                <Label styleClass="reclutarLabel" text="Aplicado">
+                    <VBox.margin>
+                        <Insets left="8.0" top="4.0" />
+                    </VBox.margin>
+                </Label>
+                <Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1.0" prefWidth="140.0" style="-fx-border-color: #C8C8C8; -fx-border-width: 0 0 1 0;">
+                    <VBox.margin>
+                        <Insets bottom="4.0" top="4.0" />
+                    </VBox.margin>
+                </Label>
+            </children>
+        </VBox>
+        <VBox layoutX="168.0" layoutY="48.0" prefHeight="400.0" prefWidth="140.0" styleClass="textField">
+            <children>
+                <Label maxHeight="-Infinity" minHeight="-Infinity" prefHeight="4.0" prefWidth="138.0" style="-fx-border-color: #8CDDF8; -fx-border-width: 4 0 0 0;" />
+                <Label styleClass="reclutarLabel" text="Entrevista">
+                    <VBox.margin>
+                        <Insets left="8.0" top="4.0" />
+                    </VBox.margin>
+                </Label>
+                <Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1.0" prefWidth="140.0" style="-fx-border-color: #C8C8C8; -fx-border-width: 0 0 1 0;">
+                    <VBox.margin>
+                        <Insets bottom="4.0" top="4.0" />
+                    </VBox.margin>
+                </Label>
+            </children>
+        </VBox>
+        <VBox layoutX="320.0" layoutY="48.0" prefHeight="400.0" prefWidth="140.0" styleClass="textField">
+            <children>
+                <Label maxHeight="-Infinity" minHeight="-Infinity" prefHeight="4.0" prefWidth="138.0" style="-fx-border-color: #F39011; -fx-border-width: 4 0 0 0;" />
+                <Label styleClass="reclutarLabel" text="Oferta">
+                    <VBox.margin>
+                        <Insets left="8.0" top="4.0" />
+                    </VBox.margin>
+                </Label>
+                <Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1.0" prefWidth="140.0" style="-fx-border-color: #C8C8C8; -fx-border-width: 0 0 1 0;">
+                    <VBox.margin>
+                        <Insets bottom="4.0" top="4.0" />
+                    </VBox.margin>
+                </Label>
+            </children>
+        </VBox>
+        <VBox layoutX="472.0" layoutY="48.0" prefHeight="400.0" prefWidth="140.0" styleClass="textField">
+            <children>
+                <Label maxHeight="-Infinity" minHeight="-Infinity" prefHeight="4.0" prefWidth="138.0" style="-fx-border-color: #0CAF31; -fx-border-width: 4 0 0 0;" />
+                <Label styleClass="reclutarLabel" text="Contratado">
+                    <VBox.margin>
+                        <Insets left="8.0" top="4.0" />
+                    </VBox.margin>
+                </Label>
+                <Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1.0" prefWidth="140.0" style="-fx-border-color: #C8C8C8; -fx-border-width: 0 0 1 0;">
+                    <VBox.margin>
+                        <Insets bottom="4.0" top="4.0" />
+                    </VBox.margin>
+                </Label>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
+

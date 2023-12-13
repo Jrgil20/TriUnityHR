@@ -1,18 +1,16 @@
 package triunityhr.model;
 
-
-
 import java.sql.Time;
 //import java.time.Instant;
 //import java.time.LocalDateTime;
 //import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashSet;
 //import java.util.Date;
 import java.util.Set;
 
-
 public class Empleado extends Persona {
-    //Atributos
+    // Atributos
     protected String iDdeEmpleado;
     protected ArrayList<String> experienciaLaboral;
     protected String fechaDeContratacion;
@@ -26,26 +24,26 @@ public class Empleado extends Persona {
     protected String puesto;
 
     // Constructor
-    public Empleado(String nombre,int edad, char sexo, String nacionalidad, 
-    int identificacion,
-    String direccion, String telefono, String correo, 
-    String estadoCivil, String escolaridad, 
-    String profesion, String iDdeEmpleado, 
-    ArrayList<String> experienciaLaboral, 
-    String fechaDeContratacion, Set<Contrato> contratos, 
-    ArrayList<String> habilidades, 
-    String departamento, ArrayList<String> beneficios, 
-    ArrayList<String> reconocimientos, String puesto) {
-        
-        //Llama al constructor de la clase padre Persona
-        super( nombre, edad, sexo, nacionalidad, identificacion, 
-                direccion, telefono, correo, 
-                estadoCivil, escolaridad, profesion); 
-                
+    public Empleado(String nombre, int edad, char sexo, String nacionalidad,
+            int identificacion,
+            String direccion, String telefono, String correo,
+            String estadoCivil, String escolaridad,
+            String profesion, String iDdeEmpleado,
+            ArrayList<String> experienciaLaboral,
+            String fechaDeContratacion,
+            ArrayList<String> habilidades,
+            String departamento, ArrayList<String> beneficios,
+            ArrayList<String> reconocimientos, String puesto) {
+
+        // Llama al constructor de la clase padre Persona
+        super(nombre, edad, sexo, nacionalidad, identificacion,
+                direccion, telefono, correo,
+                estadoCivil, escolaridad, profesion);
+
         this.iDdeEmpleado = iDdeEmpleado;
         this.experienciaLaboral = experienciaLaboral;
         this.fechaDeContratacion = fechaDeContratacion;
-        this.contratos = contratos;
+        this.contratos = new HashSet<>();
         this.habilidades = habilidades;
         this.departamento = departamento;
         this.beneficios = beneficios;
@@ -53,11 +51,14 @@ public class Empleado extends Persona {
         this.puesto = puesto;
     }
 
+    public Empleado() {
+        super();
+    }
+
     // Getters y Setters de los atributos
     public String getIDdeEmpleado() {
         return iDdeEmpleado;
     }
-
 
     public void setIDdeEmpleado(String iDdeEmpleado) {
         this.iDdeEmpleado = iDdeEmpleado;
@@ -126,11 +127,12 @@ public class Empleado extends Persona {
     public void setPuesto(String puesto) {
         this.puesto = puesto;
     }
-        
+
     // Metodos
     public void agregarExperienciaLaboral(String experienciaLaboral) {
         this.experienciaLaboral.add(experienciaLaboral);
     }
+
     public void eliminarExperienciaLaboral(String experienciaLaboral) {
         this.experienciaLaboral.remove(experienciaLaboral);
     }
@@ -138,6 +140,7 @@ public class Empleado extends Persona {
     public void agregarHabilidad(String habilidad) {
         this.habilidades.add(habilidad);
     }
+
     public void eliminarHabilidad(String habilidad) {
         this.habilidades.remove(habilidad);
     }
@@ -145,6 +148,7 @@ public class Empleado extends Persona {
     public void agregarBeneficio(String beneficio) {
         this.beneficios.add(beneficio);
     }
+
     public void eliminarBeneficio(String beneficio) {
         this.beneficios.remove(beneficio);
     }
@@ -152,6 +156,7 @@ public class Empleado extends Persona {
     public void agregarReconocimiento(String reconocimiento) {
         this.reconocimientos.add(reconocimiento);
     }
+
     public void eliminarReconocimiento(String reconocimiento) {
         this.reconocimientos.remove(reconocimiento);
     }
@@ -159,15 +164,16 @@ public class Empleado extends Persona {
     public void agregarContrato(Contrato contrato) {
         this.contratos.add(contrato);
     }
+
     public void eliminarContrato(Contrato contrato) {
         this.contratos.remove(contrato);
     }
 
-    //Métodos
-    
-    //Método para registrar la entrada de un empleado
+    // Métodos
+
+    // Método para registrar la entrada de un empleado
     public void registrarEntradaSalida(boolean esEntrada) {
-        Time horaActual = null; //<-- modificar para entrega final :)
+        Time horaActual = null; // <-- modificar para entrega final :)
         if (esEntrada) {
             for (Contrato contrato : contratos) {
                 contrato.getHorarioLaboral().setEntrada(horaActual);
@@ -178,7 +184,5 @@ public class Empleado extends Persona {
             }
         }
     }
-    
-    
-  
+
 }

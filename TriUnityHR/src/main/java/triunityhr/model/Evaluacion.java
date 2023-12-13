@@ -3,30 +3,32 @@ package triunityhr.model;
 import java.time.LocalDateTime;
 //import java.util.Date;
 
-public class Evaluacion extends Formulario{
+public class Evaluacion extends Formulario {
     // Atributos
     private String resultado;
     private String comentarios;
     private int calificacion;
     private String[] criterios;
     private String areaEvaluada;
-    
+    private boolean estado;
+
     // Constructor
-   public Evaluacion(String resultado, String comentarios, int calificacion, 
-    String[] criterios, String areaEvaluada, int id, String nombre, 
-    LocalDateTime fecha, String descripccion, boolean estado) {
-       
-        //Llamada a la clase padre Formulario 
+    public Evaluacion(String resultado, String comentarios, int calificacion,
+            String[] criterios, String areaEvaluada, int id, String nombre,
+            LocalDateTime fecha, String descripccion, boolean estado) {
+
+        // Llamada a la clase padre Formulario
         super(id, nombre, fecha, descripccion, estado);
-        
+
         this.resultado = resultado;
         this.comentarios = comentarios;
         this.calificacion = calificacion;
         this.criterios = criterios;
         this.areaEvaluada = areaEvaluada;
+        this.estado = estado;
     }
 
-    //Getters y Setters
+    // Getters y Setters
 
     public String getResultado() {
         return resultado;
@@ -67,7 +69,15 @@ public class Evaluacion extends Formulario{
     public void setAreaEvaluada(String areaEvaluada) {
         this.areaEvaluada = areaEvaluada;
     }
-    
-    //Métodos
-    
+
+    public boolean isEstado() {
+        return estado;
+    }
+
+    public void setEstado(boolean estado) {
+        this.estado = estado;
+    }
+
+    // Métodos
+
 }

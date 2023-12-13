@@ -1,6 +1,7 @@
 package triunityhr.model;
 
 import java.util.Date;
+import java.util.HashSet;
 import java.util.Set;
 
 public class Empresa {
@@ -17,6 +18,7 @@ public class Empresa {
         this.id = id;
         this.nombre = nombre;
         this.direccion = direccion;
+        this.listaDepartamentos = new HashSet<>();
     }
 
     // Getters y Setters de los atributos
