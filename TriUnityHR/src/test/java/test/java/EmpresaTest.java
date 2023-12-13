@@ -3,6 +3,7 @@ package test.java;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import triunityhr.model.Empresa;
+import triunityhr.model.Departamento;
 import triunityhr.model.Informe;
 
 import java.util.Date;
@@ -23,6 +24,8 @@ public class EmpresaTest {
         empresa = new Empresa(idEmpresa, nombreEmpresa, direccionEmpresa);
 
         }
+
+
 
     @Test
     public void testGenerarInforme() {

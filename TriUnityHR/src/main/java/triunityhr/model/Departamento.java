@@ -1,5 +1,6 @@
 package triunityhr.model;
 
+import java.util.HashSet;
 import java.util.Set;
 
 public class Departamento {
@@ -14,13 +15,12 @@ public class Departamento {
     
     // Constructor
     public Departamento(String nombreDepartamento, Departamento dependeDe, 
-    String idDepartamento, String[] contacto, 
-    Set<Empleado> listaEmpleados, Gerente jefeDepartamento) {
+    String idDepartamento, String[] contacto, Gerente jefeDepartamento) {
         this.nombreDepartamento = nombreDepartamento;
         this.dependeDe = dependeDe;
         this.idDepartamento = idDepartamento;
         this.contacto = contacto;
-        this.listaEmpleados = listaEmpleados;
+        this.listaEmpleados = new HashSet<>();
         this.jefeDepartamento = jefeDepartamento;
     }
 
