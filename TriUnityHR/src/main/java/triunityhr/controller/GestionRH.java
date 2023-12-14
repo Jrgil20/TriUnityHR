@@ -2,16 +2,19 @@ package triunityhr.controller;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
+import triunityhr.TriUnityHR;
 import triunityhr.model.*;
 
 import java.io.IOException;
@@ -24,6 +27,9 @@ public class GestionRH implements Employee, Initializable {
 
     @FXML
     private Button botonAgregarVentanaEmergente;
+
+    @FXML
+    private ComboBox comboBoxDepartamentos;
 
     @FXML
     private TableView<Empleado> tabla;
@@ -208,48 +214,20 @@ public class GestionRH implements Employee, Initializable {
         empleado.eliminarBeneficio(beneficio);
     }
 
+    private void initializeComboBoxDepartamentos() {
+        Set<Departamento> listaDepartamentos = TriUnityHR.empresa.getListaDepartamentos();
+        Set<String> listaNombresDepartamentos = new HashSet<>();
+        for (Departamento departamento : listaDepartamentos) {
+            listaNombresDepartamentos.add(departamento.getNombreDepartamento());
+        }
+        comboBoxDepartamentos.getItems().addAll(listaNombresDepartamentos);
+    }
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 
-        // Crea la lista de empleados
-        ObservableList<Empleado> datos = FXCollections.observableArrayList();
-
-        // Enlaza las columnas con los atributos de la clase Empleado
-        columnaNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
-        columnaCargo.setCellValueFactory(new PropertyValueFactory<>("puesto"));
-        columnaCedula.setCellValueFactory(new PropertyValueFactory<>("iDdeEmpleado"));
-
-        // Enlaza la TableView a la lista
-
-        // Crea el empleado
-        String nombre = "John Doe";
-        int edad = 30;
-        char sexo = 'M';
-        String nacionalidad = "USA";
-        int identificacion = 123456789;
-        String direccion = "123 Main St";
-        String telefono = "555-1234";
-        String correo = "john.doe@example.com";
-        String estadoCivil = "Soltero";
-        String escolaridad = "Universidad";
-        String profesion = "Ingeniero";
-        String iDdeEmpleado = "E001";
-        ArrayList<String> experienciaLaboral = new ArrayList<>();
-        String fechaDeContratacion = "2022-01-01";
-        Set<Contrato> contratos = new HashSet<>();
-        ArrayList<String> habilidades = new ArrayList<>();
-        String departamento = "Ventas";
-        ArrayList<String> beneficios = new ArrayList<>();
-        ArrayList<String> reconocimientos = new ArrayList<>();
-        String puesto = "Vendedor";
-
-        Empleado empleado = new Empleado(nombre, edad, sexo, nacionalidad, identificacion, direccion, telefono, correo,
-                estadoCivil, escolaridad, profesion, iDdeEmpleado, experienciaLaboral, fechaDeContratacion,
-                habilidades, departamento, beneficios, reconocimientos, puesto);
-
-        // Agrega el empleado a la lista
-        datos.add(empleado);
-        tabla.setItems(datos);
+        // INICIALIZAR COMBOBOX DEPARTAMENTOS
+        initializeComboBoxDepartamentos();
     }
 
     @FXML
@@ -264,6 +242,29 @@ public class GestionRH implements Employee, Initializable {
         } catch (IOException e) {
             e.printStackTrace();
         }
+        handleSelectDepartament(actionEvent);
     }
 
+    @FXML
+    public void handleSelectDepartament(ActionEvent actionEvent) {
+        String departamentoElegido = comboBoxDepartamentos.getValue().toString();
+        Departamento departamento = TriUnityHR.empresa.buscarDepartamento(departamentoElegido);
+
+        // Mostrar la tabla aqui
+        ObservableList<Empleado> datos = FXCollections.observableArrayList();
+        // Agrega la lista de empleados a la tabla
+        // Enlaza las columnas con los atributos de la clase Empleado
+        columnaNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        columnaCargo.setCellValueFactory(new PropertyValueFactory<>("puesto"));
+        columnaCedula.setCellValueFactory(new PropertyValueFactory<>("iDdeEmpleado"));
+
+        datos.addAll(departamento.getListaEmpleados());
+        // Agrega el empleado a la lista
+        tabla.setItems(datos);
+
+    }
+
+    public void handleAddDepartementButtonAction(ActionEvent actionEvent) {
+
+    }
 }

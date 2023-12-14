@@ -41,14 +41,7 @@
         </TableView>
         <Label layoutX="393.0" layoutY="8.0" prefHeight="430.0" prefWidth="0.0" style="-fx-border-width: 0 0 0 0.5; -fx-border-color: c6c6c6;" />
         <Label layoutX="402.0" layoutY="18.0" styleClass="searchLabel" text="Buscar" />
-        <ComboBox layoutX="402.0" layoutY="51.0" prefHeight="12.0" prefWidth="186.0" promptText="Departamento" styleClass="searchDepartaentComboBox">
-            <items>
-                <FXCollections fx:factory="observableArrayList">
-                    <String fx:value="Ventas" />
-                    <String fx:value="Desarrollo" />
-                    <String fx:value="Finanzas" />
-                </FXCollections>
-            </items>
+        <ComboBox fx:id="comboBoxDepartamentos" layoutX="402.0" layoutY="51.0" onAction="#handleSelectDepartament" prefHeight="12.0" prefWidth="186.0" promptText="Departamento" styleClass="searchDepartaentComboBox">
         </ComboBox>
         <Label layoutX="403.0" layoutY="91.0" style="-fx-font-family: Open Sans;" styleClass="buscarLabel" text="Buscar por cédula" textFill="#686868" />
         <TextField layoutX="402.0" layoutY="113.0" styleClass="textField" />
@@ -61,7 +54,7 @@
                 </ImageView>
             </graphic>
         </Button>
-        <VBox layoutX="402.0" layoutY="213.0" prefHeight="120.0" prefWidth="234.0" styleClass="staticsVbox">
+        <VBox layoutX="403.0" layoutY="326.0" prefHeight="120.0" prefWidth="234.0" styleClass="staticsVbox">
             <children>
                 <Label styleClass="staticsLabelTitle" text="Costos Laborales">
                     <VBox.margin>
@@ -94,7 +87,7 @@
                 <Insets left="12.0" />
             </padding>
         </VBox>
-        <Label layoutX="403.0" layoutY="197.0" prefHeight="1.0" prefWidth="234.0" style="-fx-border-color: C8c8c8; -fx-border-width: 0 0 0.5 0;">
+        <Label layoutX="403.0" layoutY="187.0" prefHeight="1.0" prefWidth="234.0" style="-fx-border-color: C8c8c8; -fx-border-width: 0 0 0.5 0;">
             <font>
                 <Font size="1.0" />
             </font>
@@ -113,6 +106,22 @@
             <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../images/deleteIcon.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+      <Label layoutX="403.0" layoutY="313.0" prefHeight="1.0" prefWidth="234.0" style="-fx-border-color: C8c8c8; -fx-border-width: 0 0 0.5 0;">
+         <font>
+            <Font size="1.0" />
+         </font>
+      </Label>
+      <Label layoutX="402.0" layoutY="199.0" styleClass="searchLabel" text="Crear Departamento" />
+      <TextField fx:id="fieldCrearDepartamento" layoutX="402.0" layoutY="230.0" prefHeight="27.0" prefWidth="195.0" promptText="Nombre de nuevo departamento" styleClass="textField" />
+      <Button fx:id="botonCrearDepartamento" layoutX="402.0" layoutY="269.0" mnemonicParsing="false" onAction="#handleAddDepartementButtonAction" style="-fx-font-size: 10;" styleClass="btnLogin" text="Crear" textFill="WHITE">
+         <graphic>
+            <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/addIcon.png" />
                </image>
             </ImageView>
          </graphic>

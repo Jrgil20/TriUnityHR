@@ -2,17 +2,20 @@ package triunityhr.controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
+import triunityhr.model.Empresa;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
 public class DashboardController implements Initializable {
 
-    //BOTONES DEL SIDE MENU
+        // BOTONES DEL SIDE MENU
         @FXML
         private Button btnResumen;
         @FXML
@@ -26,7 +29,7 @@ public class DashboardController implements Initializable {
         @FXML
         private Button btnAnalisis;
 
-        //PANELES
+        // PANELES
         @FXML
         private Pane panelResumen;
         @FXML
@@ -39,7 +42,6 @@ public class DashboardController implements Initializable {
         private Pane panelExperiencia;
         @FXML
         private Pane panelAnalisis;
-
 
         @FXML
         private void handleButtonAction(ActionEvent event) {
@@ -74,7 +76,7 @@ public class DashboardController implements Initializable {
                 boton.getStyleClass().add("selectedButton");
         }
 
-        private void mostrarPanel(Pane panel){
+        private void mostrarPanel(Pane panel) {
                 panelEmpleados.setVisible(false);
                 panelResumen.setVisible(false);
                 panelReclutar.setVisible(false);

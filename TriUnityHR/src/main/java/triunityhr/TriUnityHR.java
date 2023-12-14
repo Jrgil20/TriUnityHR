@@ -6,6 +6,9 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import triunityhr.controller.GestionRH;
+import triunityhr.controller.LoginControl;
+import triunityhr.model.Empresa;
 
 import java.io.IOException;
 import java.util.Objects;
@@ -18,6 +21,8 @@ import java.util.Objects;
  */
 public class TriUnityHR extends Application {
 
+    public static Empresa empresa = new Empresa();
+
     public static void main(String[] args) {
         launch(args);
     }
@@ -25,7 +30,8 @@ public class TriUnityHR extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         try {
-            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/view/login.fxml")));
+            FXMLLoader loader = new FXMLLoader(Objects.requireNonNull(getClass().getResource("/view/login.fxml")));
+            Parent root = loader.load();
             Scene scene = new Scene(root, 800, 500);
             stage.setResizable(false);
             stage.setTitle("TriUnityHR");
@@ -37,4 +43,5 @@ public class TriUnityHR extends Application {
             throw new RuntimeException(e);
         }
     }
+
 }

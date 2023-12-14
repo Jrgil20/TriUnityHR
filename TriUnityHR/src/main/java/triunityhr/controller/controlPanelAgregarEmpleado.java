@@ -4,7 +4,10 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
+import javafx.stage.Stage;
+import triunityhr.TriUnityHR;
 import triunityhr.model.Contrato;
+import triunityhr.model.Departamento;
 import triunityhr.model.Empleado;
 
 import java.net.URL;
@@ -12,6 +15,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.ResourceBundle;
 import java.util.Set;
+import javafx.scene.Node;
 
 public class controlPanelAgregarEmpleado implements Initializable {
 
@@ -46,6 +50,12 @@ public class controlPanelAgregarEmpleado implements Initializable {
     @FXML
     private ComboBox<String> fieldDepartamento;
 
+    /**
+     * Lee los datos de los campos de texto y los guarda en un objeto de tipo
+     * Empleado
+     * 
+     * @return Empleado
+     */
     public Empleado leerDatosEmpleado() {
         String nombreAux = fieldNombre.getText();
         int edadAux = fieldEdad.getValue();
@@ -59,19 +69,41 @@ public class controlPanelAgregarEmpleado implements Initializable {
         String escolaridadAux = fieldEscolaridad.getValue();
         String profesionAux = fieldProfesion.getText();
         String idEmpleadoAux = fieldIdEmpleado.getText();
-        ArrayList<String> experienciaLaboralAux = new ArrayList<>(); // Aquí puedes agregar lógica para llenar esta
-                                                                     // lista
-        String fechaContratacionAux = null; // Aquí puedes agregar lógica para obtener esta fecha
-        Set<Contrato> contratosAux = new HashSet<>(); // Aquí puedes agregar lógica para llenar este set
-        ArrayList<String> habilidadesAux = new ArrayList<>(); // Aquí puedes agregar lógica para llenar esta lista
+        ArrayList<String> experienciaLaboralAux = new ArrayList<>();
+        String departamentoAux = fieldDepartamento.getValue();
+
+        String fechaContratacionAux = null;
+        ArrayList<String> habilidadesAux = new ArrayList<>();
         String puestoAux = fieldPuesto.getText();
-        ArrayList<String> beneficiosAux = new ArrayList<>(); // Aquí puedes agregar lógica para llenar esta lista
-        ArrayList<String> reconocimientosAux = new ArrayList<>(); // Aquí puedes agregar lógica para llenar esta lista
+        ArrayList<String> beneficiosAux = new ArrayList<>();
+        ArrayList<String> reconocimientosAux = new ArrayList<>();
 
         return new Empleado(nombreAux, edadAux, sexoAux, nacionalidadAux, identificacionAux, direccionAux,
                 telefonoAux, correoAux, estadoCivilAux, escolaridadAux, profesionAux, idEmpleadoAux,
-                experienciaLaboralAux, fechaContratacionAux, habilidadesAux, puestoAux,
-                beneficiosAux, reconocimientosAux, puestoAux);
+                experienciaLaboralAux, fechaContratacionAux, habilidadesAux, departamentoAux, beneficiosAux,
+                reconocimientosAux, puestoAux);
+    }
+
+    /**
+     * Escribe los datos de un objeto de tipo Empleado en los campos de texto
+     * 
+     * @param empleado
+     */
+    public void escribirDatosEmpleado(Empleado empleado) {
+        fieldNombre.setText(empleado.getNombre());
+        fieldEdad.getValueFactory().setValue(empleado.getEdad());
+        fieldSexo.setValue(String.valueOf(empleado.getSexo()));
+        fieldNacionalidad.setText(empleado.getNacionalidad());
+        fieldIdentificacion.setText(String.valueOf(empleado.getIdentificacion()));
+        fieldDireccion.setText(empleado.getDireccion());
+        fieldTelefono.setText(empleado.getTelefono());
+        fieldCorreo.setText(empleado.getCorreo());
+        fieldEdoCivil.setValue(empleado.getEstadoCivil());
+        fieldEscolaridad.setValue(empleado.getEscolaridad());
+        fieldProfesion.setText(empleado.getProfesion());
+        fieldIdEmpleado.setText(empleado.getIDdeEmpleado());
+        fieldPuesto.setText(empleado.getPuesto());
+        // Aquí puedes agregar lógica para llenar los campos de lista y conjunto
     }
 
     /**
@@ -118,15 +150,30 @@ public class controlPanelAgregarEmpleado implements Initializable {
         }
     }
 
+    private void initializeComboBoxDepartamentos() {
+        Set<Departamento> listaDepartamentos = TriUnityHR.empresa.getListaDepartamentos();
+        Set<String> listaNombresDepartamentos = new HashSet<>();
+        for (Departamento departamento : listaDepartamentos) {
+            listaNombresDepartamentos.add(departamento.getNombreDepartamento());
+        }
+        fieldDepartamento.getItems().addAll(listaNombresDepartamentos);
+    }
+
     @FXML
     public void handleAddButtonAction(ActionEvent event) {
         verificarCampos();
         Empleado empleado = leerDatosEmpleado();
+        String departamentoEmpleado = empleado.getDepartamento();
+        Departamento departamento = TriUnityHR.empresa.buscarDepartamento(departamentoEmpleado);
+        departamento.agregarEmpleado(empleado);
+        // Cerrar esta ventana
+        ((Stage) ((Node) (event.getSource())).getScene().getWindow()).close();
+
         // Aquí se agrega la lógica para agregar el empleado a la base de datos
     }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-
+        initializeComboBoxDepartamentos();
     }
 }
