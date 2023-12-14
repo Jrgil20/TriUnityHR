@@ -1,6 +1,5 @@
 package triunityhr.controller;
 
-import java.awt.event.ActionEvent;
 import java.net.URL;
 import java.sql.Date;
 import java.sql.Time;
@@ -11,11 +10,13 @@ import java.util.Random;
 import java.util.ResourceBundle;
 import java.util.Set;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import triunityhr.model.Empresa;
 import triunityhr.TriUnityHR;
@@ -39,6 +40,9 @@ public class AnalisisRH implements Employee, Initializable {
 
     @FXML
     ComboBox<String> comboBoxElegirDepartamento;
+
+    @FXML
+    Button rButton;
 
     private void initializeComboBoxDepartamentos() {
         Set<Departamento> listaDepartamentos = TriUnityHR.empresa.getListaDepartamentos();
@@ -155,5 +159,9 @@ public class AnalisisRH implements Employee, Initializable {
         set3.getData().add(new XYChart.Data(12, rand.nextInt(60)));
         set3.getData().add(new XYChart.Data(43, rand.nextInt(60)));
         graficoAsistencias.getData().addAll(set3);
+    }
+
+    public void reloadButton(ActionEvent actionEvent) {
+        initializeComboBoxDepartamentos();
     }
 }

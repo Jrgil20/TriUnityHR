@@ -104,5 +104,19 @@ public class Departamento {
         }
         return null;
     }
+
+    /**
+     * Método para buscar un empleado en la lista según su identificación, se necesita la identificación del empleado
+     * @param identificacion
+     * @return
+     */
+    public Empleado buscarEmpleadoPorIdentificacion(int identificacion) {
+        for (Empleado empleado : listaEmpleados) {
+            if (empleado.getIdentificacion() == identificacion) {
+                return empleado;
+            }
+        }
+        return null;
+    }
   
 }

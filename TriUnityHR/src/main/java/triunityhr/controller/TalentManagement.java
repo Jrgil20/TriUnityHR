@@ -1,6 +1,12 @@
 package triunityhr.controller;
 
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TextField;
+import org.w3c.dom.Text;
+import triunityhr.TriUnityHR;
 import triunityhr.model.Departamento;
 import triunityhr.model.Empleado;
 import triunityhr.model.Empresa;
@@ -9,11 +15,35 @@ import triunityhr.model.Evaluacion;
 import java.net.URL;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.ResourceBundle;
+import java.util.Set;
 
 public class TalentManagement implements Employee, Initializable {
 
-    
+
+    @FXML
+    private ComboBox<String> comboBoxDepartamentos;
+    @FXML
+    private TextField fieldBuscarCedula;
+
+    @FXML
+    private TextField fieldID;
+    @FXML
+    private TextField fieldPuesto;
+    @FXML
+    private TextField fieldFechaContratacion;
+    @FXML
+    private TextField fieldNombre;
+    @FXML
+    private TextField fieldEdad;
+    @FXML
+    private TextField fieldGenero;
+    @FXML
+    private TextField fieldSalario;
+    @FXML
+    private TextField fieldCorreo;
+
     private Departamento elegirDepartamento(Empresa empresa,String idDepartamento) {
         // Recorrer todos los departamentos
         for (Departamento departamento : empresa.getListaDepartamentos()) {
@@ -237,10 +267,60 @@ public class TalentManagement implements Employee, Initializable {
         }
     }
 
+    private void initializeComboBoxDepartamentos() {
+        Set<Departamento> listaDepartamentos = TriUnityHR.empresa.getListaDepartamentos();
+        Set<String> listaNombresDepartamentos = new HashSet<>();
+        for (Departamento departamento : listaDepartamentos) {
+            listaNombresDepartamentos.add(departamento.getNombreDepartamento());
+        }
+        comboBoxDepartamentos.getItems().setAll(listaNombresDepartamentos);
+    }
+
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        initializeComboBoxDepartamentos();
+
+        fieldBuscarCedula.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (!newValue.matches("\\d*")) {
+                fieldBuscarCedula.setText(newValue.replaceAll("[^\\d]", ""));
+            }
+        });
+    }
+
+    public void reloadButton(ActionEvent actionEvent) {
+        initializeComboBoxDepartamentos();
+    }
+
+    @FXML
+    public void handleSearchByCedula(ActionEvent actionEvent) {
+        String cedulaString = fieldBuscarCedula.getText();
+        if (cedulaString.isEmpty()) {
+            return;
+        }
+        int cedula = Integer.parseInt(cedulaString);
+        String departamentoSeleccionado = comboBoxDepartamentos.getSelectionModel().getSelectedItem();
+        if (departamentoSeleccionado == null) {
+            return;
+        }
+        Departamento departamento = TriUnityHR.empresa.buscarDepartamento(departamentoSeleccionado);
+        Empleado empleado = departamento.buscarEmpleadoPorIdentificacion(cedula);
+        if (empleado == null) {
+            return;
+        }
+        mostrarEmpleado(empleado);
 
     }
-    
+
+    private void mostrarEmpleado(Empleado empleado){
+        fieldID.setText(String.valueOf(empleado.getIdentificacion()));
+        fieldPuesto.setText(empleado.getPuesto());
+        fieldFechaContratacion.setText("14/12/2022");
+        fieldNombre.setText(empleado.getNombre());
+        fieldEdad.setText(String.valueOf(empleado.getEdad()));
+        fieldGenero.setText(String.valueOf(empleado.getSexo()));
+        fieldSalario.setText("1232.32");
+        fieldCorreo.setText(empleado.getCorreo());
+    }
 }
 
