@@ -1,21 +1,17 @@
 package triunityhr.controller;
 
-import java.sql.Date;
-import java.sql.Time;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Set;
-
-import triunityhr.model.Empresa;
-import triunityhr.model.Contrato;
-import triunityhr.model.Deduccion;
+import javafx.fxml.Initializable;
 import triunityhr.model.Departamento;
 import triunityhr.model.Empleado;
+import triunityhr.model.Empresa;
 import triunityhr.model.Evaluacion;
-import triunityhr.model.Evento;
 
-public class TalentManagement implements Employee {
+import java.net.URL;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.ResourceBundle;
+
+public class TalentManagement implements Employee, Initializable {
 
     
     private Departamento elegirDepartamento(Empresa empresa,String idDepartamento) {
@@ -239,6 +235,11 @@ public class TalentManagement implements Employee {
         if(tipo.equals("evaluación de formación") || tipo.equals("evaluacion de formacion")){
             //Evaluacion evaluacion = new Evaluacion();
         }
+    }
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+
     }
     
 }

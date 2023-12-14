@@ -24,6 +24,15 @@ public class Departamento {
         this.jefeDepartamento = jefeDepartamento;
     }
 
+    public Departamento(String nombreDepartamento) {
+        this.nombreDepartamento = nombreDepartamento;
+        this.dependeDe = null;
+        this.idDepartamento = "";
+        this.contacto = new String[0];
+        this.listaEmpleados = new HashSet<>();
+        this.jefeDepartamento = null;
+    }
+
     // Getters y Setters
     public String getNombreDepartamento() {
         return nombreDepartamento;

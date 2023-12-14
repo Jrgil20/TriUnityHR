@@ -19,6 +19,8 @@ import javafx.scene.Node;
 
 public class controlPanelAgregarEmpleado implements Initializable {
 
+    private Empleado empleado;
+
     @FXML
     private TextField fieldIdentificacion;
     @FXML
@@ -49,6 +51,11 @@ public class controlPanelAgregarEmpleado implements Initializable {
     private TextField fieldIdEmpleado;
     @FXML
     private ComboBox<String> fieldDepartamento;
+
+    public void setEmpleado(Empleado empleado) {
+        this.empleado = empleado;
+        escribirDatosEmpleado(empleado);
+    }
 
     /**
      * Lee los datos de los campos de texto y los guarda en un objeto de tipo
@@ -103,6 +110,7 @@ public class controlPanelAgregarEmpleado implements Initializable {
         fieldProfesion.setText(empleado.getProfesion());
         fieldIdEmpleado.setText(empleado.getIDdeEmpleado());
         fieldPuesto.setText(empleado.getPuesto());
+        fieldDepartamento.setValue(empleado.getDepartamento());
         // Aquí puedes agregar lógica para llenar los campos de lista y conjunto
     }
 
@@ -156,16 +164,40 @@ public class controlPanelAgregarEmpleado implements Initializable {
         for (Departamento departamento : listaDepartamentos) {
             listaNombresDepartamentos.add(departamento.getNombreDepartamento());
         }
-        fieldDepartamento.getItems().addAll(listaNombresDepartamentos);
+        fieldDepartamento.getItems().setAll(listaNombresDepartamentos);
+    }
+
+    public void modificarEmpleado(Empleado empleado) {
+        Empleado empleadoAux = leerDatosEmpleado();
+
+        empleado.setNombre(empleadoAux.getNombre());
+        empleado.setEdad(empleadoAux.getEdad());
+        empleado.setSexo(empleadoAux.getSexo());
+        empleado.setNacionalidad(empleadoAux.getNacionalidad());
+        empleado.setIdentificacion(empleadoAux.getIdentificacion());
+        empleado.setDireccion(empleadoAux.getDireccion());
+        empleado.setTelefono(empleadoAux.getTelefono());
+        empleado.setCorreo(empleadoAux.getCorreo());
+        empleado.setEstadoCivil(empleadoAux.getEstadoCivil());
+        empleado.setEscolaridad(empleadoAux.getEscolaridad());
+        empleado.setProfesion(empleadoAux.getProfesion());
+        empleado.setIDdeEmpleado(empleadoAux.getIDdeEmpleado());
+        empleado.setPuesto(empleadoAux.getPuesto());
     }
 
     @FXML
     public void handleAddButtonAction(ActionEvent event) {
+        // si empleado es null, entonces se va a agregar un empleado nuevo
+        // si empleado no es null, entonces se va a modificar un empleado existente
         verificarCampos();
-        Empleado empleado = leerDatosEmpleado();
-        String departamentoEmpleado = empleado.getDepartamento();
-        Departamento departamento = TriUnityHR.empresa.buscarDepartamento(departamentoEmpleado);
-        departamento.agregarEmpleado(empleado);
+        if (empleado != null) {
+            modificarEmpleado(empleado);
+        } else {
+            Empleado empleadoAux = leerDatosEmpleado();
+            String departamentoEmpleado = empleadoAux.getDepartamento();
+            Departamento departamento = TriUnityHR.empresa.buscarDepartamento(departamentoEmpleado);
+            departamento.agregarEmpleado(empleadoAux);
+        }
         // Cerrar esta ventana
         ((Stage) ((Node) (event.getSource())).getScene().getWindow()).close();
 
@@ -175,5 +207,11 @@ public class controlPanelAgregarEmpleado implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         initializeComboBoxDepartamentos();
+        // Asegurarse de que solo se puedan ingresar números enteros en el TextField
+        fieldIdentificacion.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (!newValue.matches("\\d*")) {
+                fieldIdentificacion.setText(newValue.replaceAll("[^\\d]", ""));
+            }
+        });
     }
 }

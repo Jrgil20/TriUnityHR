@@ -7,6 +7,7 @@ import java.sql.Time;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.Random;
 import java.util.ResourceBundle;
 import java.util.Set;
 
@@ -15,7 +16,9 @@ import javafx.fxml.Initializable;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.control.ComboBox;
 import triunityhr.model.Empresa;
+import triunityhr.TriUnityHR;
 import triunityhr.model.Contrato;
 import triunityhr.model.Deduccion;
 import triunityhr.model.Departamento;
@@ -33,6 +36,18 @@ public class AnalisisRH implements Employee, Initializable {
     BarChart<?, ?> graficoBonos;
     @FXML
     BarChart<?, ?> graficoDeducciones;
+
+    @FXML
+    ComboBox<String> comboBoxElegirDepartamento;
+
+    private void initializeComboBoxDepartamentos() {
+        Set<Departamento> listaDepartamentos = TriUnityHR.empresa.getListaDepartamentos();
+        Set<String> listaNombresDepartamentos = new HashSet<>();
+        for (Departamento departamento : listaDepartamentos) {
+            listaNombresDepartamentos.add(departamento.getNombreDepartamento());
+        }
+        comboBoxElegirDepartamento.getItems().addAll(listaNombresDepartamentos);
+    }
 
     private Departamento elegirDepartamento(Empresa empresa, String idDepartamento) {
         // Recorrer todos los departamentos
@@ -116,26 +131,29 @@ public class AnalisisRH implements Employee, Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        initializeComboBoxDepartamentos();
     }
 
     @FXML
     public void cargarGraficos(javafx.event.ActionEvent actionEvent) {
+        Random rand = new Random();
+
         XYChart.Series set1 = new XYChart.Series<>();
-        set1.getData().add(new XYChart.Data("Enero", 34534));
-        set1.getData().add(new XYChart.Data("Mayo", 34323));
-        set1.getData().add(new XYChart.Data("Febrero", 43534));
+        set1.getData().add(new XYChart.Data("Enero", rand.nextInt(50000)));
+        set1.getData().add(new XYChart.Data("Mayo", rand.nextInt(50000)));
+        set1.getData().add(new XYChart.Data("Febrero", rand.nextInt(50000)));
         graficoBonos.getData().addAll(set1);
 
         XYChart.Series set2 = new XYChart.Series<>();
-        set2.getData().add(new XYChart.Data("Enero", 12312));
-        set2.getData().add(new XYChart.Data("Mayo", 54435));
-        set2.getData().add(new XYChart.Data("Febrero", 45345));
+        set2.getData().add(new XYChart.Data("Enero", rand.nextInt(50000)));
+        set2.getData().add(new XYChart.Data("Mayo", rand.nextInt(50000)));
+        set2.getData().add(new XYChart.Data("Febrero", rand.nextInt(50000)));
         graficoDeducciones.getData().addAll(set2);
 
         XYChart.Series set3 = new XYChart.Series();
-        set3.getData().add(new XYChart.Data(32, 35));
-        set3.getData().add(new XYChart.Data(12, 23));
-        set3.getData().add(new XYChart.Data(43, 53));
+        set3.getData().add(new XYChart.Data(32, rand.nextInt(60)));
+        set3.getData().add(new XYChart.Data(12, rand.nextInt(60)));
+        set3.getData().add(new XYChart.Data(43, rand.nextInt(60)));
         graficoAsistencias.getData().addAll(set3);
     }
 }

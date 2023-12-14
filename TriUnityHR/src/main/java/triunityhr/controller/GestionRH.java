@@ -8,10 +8,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 import triunityhr.TriUnityHR;
@@ -30,6 +27,11 @@ public class GestionRH implements Employee, Initializable {
 
     @FXML
     private ComboBox comboBoxDepartamentos;
+
+    @FXML
+    private TextField fieldCrearDepartamento;
+    @FXML
+    private Button botonCrearDepartamento;
 
     @FXML
     private TableView<Empleado> tabla;
@@ -220,7 +222,7 @@ public class GestionRH implements Employee, Initializable {
         for (Departamento departamento : listaDepartamentos) {
             listaNombresDepartamentos.add(departamento.getNombreDepartamento());
         }
-        comboBoxDepartamentos.getItems().addAll(listaNombresDepartamentos);
+        comboBoxDepartamentos.getItems().setAll(listaNombresDepartamentos);
     }
 
     @Override
@@ -245,9 +247,12 @@ public class GestionRH implements Employee, Initializable {
         handleSelectDepartament(actionEvent);
     }
 
-    @FXML
-    public void handleSelectDepartament(ActionEvent actionEvent) {
-        String departamentoElegido = comboBoxDepartamentos.getValue().toString();
+    private void actualizarTabla() {
+        Object objectDepartamentoElegido = comboBoxDepartamentos.getValue();
+        if (objectDepartamentoElegido == null) {
+            return;
+        }
+        String departamentoElegido = objectDepartamentoElegido.toString();
         Departamento departamento = TriUnityHR.empresa.buscarDepartamento(departamentoElegido);
 
         // Mostrar la tabla aqui
@@ -256,15 +261,100 @@ public class GestionRH implements Employee, Initializable {
         // Enlaza las columnas con los atributos de la clase Empleado
         columnaNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         columnaCargo.setCellValueFactory(new PropertyValueFactory<>("puesto"));
-        columnaCedula.setCellValueFactory(new PropertyValueFactory<>("iDdeEmpleado"));
+        columnaCedula.setCellValueFactory(new PropertyValueFactory<>("identificacion"));
 
-        datos.addAll(departamento.getListaEmpleados());
+        if (departamento.getListaEmpleados() != null) {
+            datos.setAll(departamento.getListaEmpleados());
+        }
         // Agrega el empleado a la lista
         tabla.setItems(datos);
+    }
 
+    @FXML
+    public void handleSelectDepartament(ActionEvent actionEvent) {
+        actualizarTabla();
     }
 
     public void handleAddDepartementButtonAction(ActionEvent actionEvent) {
+        String nombreDepartamento = fieldCrearDepartamento.getText();
+        if (nombreDepartamento.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Error al crear el departamento");
+            alert.setContentText("El nombre del departamento no puede estar vacío");
+            alert.showAndWait();
+            return;
+        } else {
+            for (Departamento departamento : TriUnityHR.empresa.getListaDepartamentos()) {
+                if (departamento.getNombreDepartamento().equals(nombreDepartamento)) {
+                    Alert alert = new Alert(Alert.AlertType.ERROR);
+                    alert.setTitle("Error");
+                    alert.setHeaderText("Error al crear el departamento");
+                    alert.setContentText("El nombre del departamento ya existe");
+                    alert.showAndWait();
+                    return;
+                }
+            }
+        }
+        Departamento nuevoDepartamento = new Departamento(nombreDepartamento);
+        TriUnityHR.empresa.agregarDepartamento(nuevoDepartamento);
+        initializeComboBoxDepartamentos();
+        fieldCrearDepartamento.setText("");
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Información");
+        alert.setHeaderText("Departamento creado exitosamente");
+        alert.setContentText("El departamento " + nombreDepartamento + " ha sido creado exitosamente");
+        alert.showAndWait();
+    }
 
+    @FXML
+    public void handleModifyButtonAction(ActionEvent actionEvent) {
+        Empleado empleadoSeleccionado = tabla.getSelectionModel().getSelectedItem();
+        try {
+            Stage stage = new Stage();
+            FXMLLoader loader = new FXMLLoader();
+            loader.setLocation(getClass().getResource("/view/panelAgregarEmpleado.fxml"));
+            Parent root = loader.load();
+
+            // Obtener el controlador
+            controlPanelAgregarEmpleado controlador = loader.getController();
+            controlador.setEmpleado(empleadoSeleccionado);
+
+            Scene scene = new Scene(root);
+            stage.setScene(scene);
+            stage.showAndWait();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        tabla.refresh();
+    }
+
+    @FXML
+    public void handleDeleteButtonAction(ActionEvent actionEvent) {
+        Empleado empleadoSeleccionado = tabla.getSelectionModel().getSelectedItem();
+        if (empleadoSeleccionado == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Error al eliminar el empleado");
+            alert.setContentText("No se ha seleccionado ningún empleado");
+            alert.showAndWait();
+            return;
+        } else {
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Confirmación");
+            alert.setHeaderText("¿Está seguro de eliminar el empleado?");
+            alert.setContentText("Se eliminará el empleado " + empleadoSeleccionado.getNombre());
+            Optional<ButtonType> result = alert.showAndWait();
+            if (result.get() == ButtonType.OK) {
+                Object objectDepartamentoElegido = comboBoxDepartamentos.getValue();
+                if (objectDepartamentoElegido == null) {
+                    return;
+                }
+                String departamentoElegido = objectDepartamentoElegido.toString();
+                Departamento departamento = TriUnityHR.empresa.buscarDepartamento(departamentoElegido);
+                departamento.eliminarEmpleado(empleadoSeleccionado);
+                actualizarTabla();
+            }
+        }
     }
 }
