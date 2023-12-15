@@ -3,7 +3,10 @@ package triunityhr;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -25,32 +28,64 @@ public class TriUnityHR extends Application {
 
     private static Connection connection;
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws SQLException {
         try {
             connection = getConnection();
         } catch (SQLException e) {
             e.printStackTrace();
         }    
         System.out.println("Driver cargado correctamente: " + connection);
+
+        //valores de prueba
+        String nombre = "Joel";
+        String apellido = "Miller";
+        String cedula = "33333333";
+
+        String query = "SELECT COUNT(*) AS total FROM datos WHERE Cedula = ?";
+        PreparedStatement stmt = connection.prepareStatement(query);
+        stmt.setString(1, cedula);
+        ResultSet rs = stmt.executeQuery();
+
+        //valida si el usuario existe
+        if(rs.next()){
+            int total = rs.getInt("total");
+            if(total > 0){
+                System.out.println("El usuario ya existe");
+            }else{
+                System.out.println("El usuario no existe, se agregara al usuario");
+                query = "INSERT INTO datos (Nombre, Apellido, Cedula) VALUES (?, ?, ?)";
+                stmt = connection.prepareStatement(query);
+                stmt.setString(1, nombre);
+                stmt.setString(2, apellido);
+                stmt.setString(3, cedula);
+                stmt.executeUpdate();
+            }
+        }
+
         launch(args);
     }
 
     public static Connection getConnection() throws SQLException{
-        Connection c;
-        String host = "127.0.0.1";
+        Connection conn = null;
+        String host = "localhost";
         String user = "root";
         String password = "admin";
-        String db = "sys";
+        String db = "test";
         int port = 3306;
 
         try {
             Class.forName("org.mariadb.jdbc.Driver");
-        } catch (Exception e) {
-            System.out.println("Error al cargar el driver " + e.getMessage());
+            String url = String.format("jdbc:mariadb://%s:%d/%s", host, port, db);
+            conn = DriverManager.getConnection(url, user, password);
+            System.out.println("Connected to the database.");
+        } catch (ClassNotFoundException e) {
+            System.out.println("MariaDB JDBC Driver not found.");
+            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println("Connection failed.");
+            e.printStackTrace();
         }
-        String url = String.format("jdbc:mariadb://%s:%d/%s", host, port, db);
-        c = DriverManager.getConnection(url, user, password);
-        return c;
+        return conn;
     }
 
     @Override
