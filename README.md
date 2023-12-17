@@ -1,2 +1,2 @@
-# TriUnityHR
-Repositorio para el Proyecto TriUnityHR 
+# triunityhr.TriUnityHR
+Repositorio para el Proyecto triunityhr.TriUnityHR 
