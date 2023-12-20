@@ -13,6 +13,13 @@ public class Salario {
     private Set<Deduccion> deducciones;
 
     // Constructor
+    public salario(String periodoDePago, double salarioBase) {
+        this.periodoDePago = periodoDePago;
+        this.salarioBase = salarioBase;
+        this.bonos = new HashSet<>();
+        this.deducciones = new HashSet<>();
+    }
+
     public Salario(double salarioBase) {
         this.salarioBase = salarioBase;
         this.bonos = new HashSet<>();

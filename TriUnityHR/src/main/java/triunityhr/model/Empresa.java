@@ -24,6 +24,13 @@ public class Empresa {
         this.listaDepartamentos = new HashSet<>();
     }
 
+    public Empresa(int id, String nombre) {
+        this.id = id;
+        this.nombre = nombre;
+        this.direccion = null;
+        this.listaDepartamentos = new HashSet<>();
+    }
+
     /*
      * Inicializa la empresa con datos preCargados
      */
