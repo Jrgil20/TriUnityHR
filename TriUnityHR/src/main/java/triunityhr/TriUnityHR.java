@@ -14,9 +14,12 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import triunityhr.model.Contrato;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  *
@@ -33,18 +36,45 @@ public class TriUnityHR extends Application {
 
         //valores de prueba para ingresar en la BD
         String nombre = "Mario";
-        String apellido = "Bros.";
-        String cedula = "22222222";
+        int edad = 18;
+        char sexo = 'M';
+        String Nacionalidad = "Venezolano";
+        int Identificacion = 12345678;
+        String direccion = "Calle 1";
+        String telefono = "0414-1234567";
+        String correo = "matias@gmail.com";
+        String estadoCivil = "Soltero";
+        String escolaridad = "Bachiller";
+        String profesion = "Ing. Informático";
+        String iDdeEmpleado = "11111";
+        ArrayList<String> experienciaLaboral = new ArrayList<String>();
+        experienciaLaboral.add("exp 1");
+        experienciaLaboral.add("exp 2");
+        String fechaDeContratacion = "25/12/2023";
+        Set<Contrato> contratos = null;
+        ArrayList<String> habilidades = new ArrayList<String>();
+        habilidades.add("habilidad 1");
+        habilidades.add("habilidad 2");
+        String departamento = "Recursos humanos";
+        // aun no se define que es beneficios
+        ArrayList<String> beneficios = new ArrayList<String>();
+        beneficios.add("beneficio 1");
+        beneficios.add("beneficio 2");
+        // aun no se define que es reconocimiento
+        ArrayList<String> reconocimientos = new ArrayList<String>();
+        reconocimientos.add("reconocimiento 1");
+        reconocimientos.add("reconocimiento 2");
+        String puesto = "Jefe de Recursos Humanos";    
            
         //////////////////////////prueba de BD///////////////////////////////////////////////////
-        if(existeUsuario(nombre, apellido, cedula)){
+        if(existeUsuario(Integer.toString(Identificacion))){
             System.out.println("El usuario con los datos dados ya existe en la base de datos");
         }
         else{
-            darAltaUsuario(nombre, apellido, cedula);
+            darAltaUsuario(nombre, Integer.toString(edad), sexo, Nacionalidad, Integer.toString(Identificacion), direccion, telefono, correo, estadoCivil, escolaridad, profesion, iDdeEmpleado, experienciaLaboral, fechaDeContratacion, contratos, habilidades, departamento, beneficios, reconocimientos, puesto);
         }
-        modificarUsuario(cedula);
-        darBajaDeUsuario(cedula);
+        modificarUsuario(Integer.toString(Identificacion));
+        darBajaDeUsuario(Integer.toString(Identificacion));
         //////////////////////////fin prueba de BD///////////////////////////////////////////////
         
         launch(args);
@@ -86,13 +116,12 @@ public class TriUnityHR extends Application {
         return conn;
     }
 
-    public static boolean existeUsuario(String nombre, String apellido, String cedula){
+    public static boolean existeUsuario(String Identificacion){
         //Metodo que valida si un usuario existe o no en una tabla de la BD
         //Los valores que se pasan por los parametros estan de prueba solamente
         boolean res = true;
 
-        try (PreparedStatement stmt = connection.prepareStatement("SELECT COUNT(*) AS total FROM datos WHERE Cedula = ?")) {
-            stmt.setString(1, cedula);
+        try (PreparedStatement stmt = connection.prepareStatement("SELECT COUNT(*) AS total FROM datos WHERE Identificacion = "+Identificacion)) {
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
                     int total = rs.getInt("total");
@@ -111,17 +140,46 @@ public class TriUnityHR extends Application {
         return res;
     }
 
-    public static void darAltaUsuario(String nombre, String apellido, String cedula){
+    public static void darAltaUsuario(String nombre, String edad, 
+    char sexo, String Nacionalidad, String Identificacion, 
+    String direccion, String telefono, String correo, String estadoCivil, 
+    String escolaridad, String profesion, String iDdeEmpleado, 
+    ArrayList<String> experienciaLaboral, String fechaDeContratacion, 
+    Set<Contrato> contratos, ArrayList<String> habilidades, 
+    String departamento, ArrayList<String> beneficios, 
+    ArrayList<String> reconocimientos, String puesto){
         //Metodo que sirve para agregar a un usuario a una tabla de la BD
-        //Los valores que se pasan por los parametros estan de prueba solamente
-        System.out.println("Se agregara al usuario con los siguientes datos:"
-                        +"\nNombre: "+nombre
-                        +"\nApellido: "+apellido
-                        +"\nCedula: "+cedula);
-        try (PreparedStatement insertStmt = connection.prepareStatement("INSERT INTO datos (Nombre, Apellido, Cedula) VALUES (?, ?, ?)")) {
+        //Los valores que se pasan por los parametros estan de prueba solamente        
+        try (PreparedStatement insertStmt = connection.prepareStatement("INSERT INTO datos (Nombre, Edad, Sexo, Nacionalidad, Identificacion, Direccion, Telefono, Correo, Estado_Civil, Escolaridad, Profesion, ID_Empleado, ExperienciaLaboral, Fecha, Contratos, Habilidades, Departamento, Beneficios, Reconocimientos, Puesto) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
+            String listaOSet;
             insertStmt.setString(1, nombre);
-            insertStmt.setString(2, apellido);
-            insertStmt.setString(3, cedula);
+            insertStmt.setString(2, edad);
+            insertStmt.setString(3, String.valueOf(sexo));
+            insertStmt.setString(4, Nacionalidad);
+            insertStmt.setString(5, Identificacion);  
+            insertStmt.setString(6, direccion);
+            insertStmt.setString(7, telefono);
+            insertStmt.setString(8, correo);
+            insertStmt.setString(9, estadoCivil);
+            insertStmt.setString(10, escolaridad);
+            insertStmt.setString(11, profesion);
+            insertStmt.setString(12, iDdeEmpleado);
+            listaOSet = String.join(",", experienciaLaboral);
+            insertStmt.setString(13, listaOSet);
+            insertStmt.setString(14, fechaDeContratacion);
+
+            //listaOSet = String.join(",", contratos);
+            //falta un metodo toString en la clase Contrato para pasar los objetos Contrato a String
+            insertStmt.setString(15, "contrato generico");
+
+            listaOSet = String.join(",", habilidades);
+            insertStmt.setString(16, listaOSet);
+            insertStmt.setString(17, departamento);
+            listaOSet = String.join(",", beneficios);
+            insertStmt.setString(18, listaOSet);
+            listaOSet = String.join(",", reconocimientos);
+            insertStmt.setString(19, listaOSet);
+            insertStmt.setString(20, puesto);                                 
             insertStmt.executeUpdate();
         }
         catch(SQLException e){
@@ -130,12 +188,11 @@ public class TriUnityHR extends Application {
         System.out.println("Usuario agregado a la base de datos exitosamente");
     }
 
-    public static void modificarUsuario(String cedula){
+    public static void modificarUsuario(String Identificacion){
         //Metodo para modificar los datos de un usuario en la tabla de la BD
         //Los datos definidos son para pruebas
-        try(PreparedStatement stmt = connection.prepareStatement("UPDATE datos set Nombre = ?, Apellido = ? WHERE Cedula = "+cedula)){
-            stmt.setString(1, "La Vaca");
-            stmt.setString(2, "Lola");
+        try(PreparedStatement stmt = connection.prepareStatement("UPDATE datos set Nombre = ? WHERE Identificacion = "+Identificacion)){
+            stmt.setString(1, "Pepito Grillo");
             stmt.executeUpdate();
         }
         catch(SQLException e){
@@ -144,10 +201,10 @@ public class TriUnityHR extends Application {
         System.out.println("Datos modificados exitosamente");
     }
 
-    public static void darBajaDeUsuario(String cedula){
+    public static void darBajaDeUsuario(String Identificacion){
         //Metodo para modificar los datos de un usuario en la tabla de la BD
         //Los datos definidos son para pruebas
-        try(PreparedStatement stmt = connection.prepareStatement("DELETE FROM datos WHERE Cedula = "+cedula)){            
+        try(PreparedStatement stmt = connection.prepareStatement("DELETE FROM datos WHERE Identificacion = "+Identificacion)){            
             stmt.executeUpdate();
         }
         catch(SQLException e){
