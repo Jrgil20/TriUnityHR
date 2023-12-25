@@ -35,16 +35,22 @@ public class TriUnityHR extends Application {
         String nombre = "Mario";
         String apellido = "Bros.";
         String cedula = "22222222";
-                
+           
+        //////////////////////////prueba de BD///////////////////////////////////////////////////
         if(existeUsuario(nombre, apellido, cedula)){
             System.out.println("El usuario con los datos dados ya existe en la base de datos");
         }
         else{
-            altaDeUsuario(nombre, apellido, cedula);
+            darAltaUsuario(nombre, apellido, cedula);
         }
+        modificarUsuario(cedula);
+        darBajaDeUsuario(cedula);
+        //////////////////////////fin prueba de BD///////////////////////////////////////////////
         
         launch(args);
     }
+
+    ////////////////////////METODOS RELATIVOS A LA BD////////////////////////////////////////////
 
     public static void conectarBD(){
         //Metodo para conectar la base de datos con el programa
@@ -105,7 +111,7 @@ public class TriUnityHR extends Application {
         return res;
     }
 
-    public static void altaDeUsuario(String nombre, String apellido, String cedula){
+    public static void darAltaUsuario(String nombre, String apellido, String cedula){
         //Metodo que sirve para agregar a un usuario a una tabla de la BD
         //Los valores que se pasan por los parametros estan de prueba solamente
         System.out.println("Se agregara al usuario con los siguientes datos:"
@@ -123,6 +129,34 @@ public class TriUnityHR extends Application {
         }
         System.out.println("Usuario agregado a la base de datos exitosamente");
     }
+
+    public static void modificarUsuario(String cedula){
+        //Metodo para modificar los datos de un usuario en la tabla de la BD
+        //Los datos definidos son para pruebas
+        try(PreparedStatement stmt = connection.prepareStatement("UPDATE datos set Nombre = ?, Apellido = ? WHERE Cedula = "+cedula)){
+            stmt.setString(1, "La Vaca");
+            stmt.setString(2, "Lola");
+            stmt.executeUpdate();
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        System.out.println("Datos modificados exitosamente");
+    }
+
+    public static void darBajaDeUsuario(String cedula){
+        //Metodo para modificar los datos de un usuario en la tabla de la BD
+        //Los datos definidos son para pruebas
+        try(PreparedStatement stmt = connection.prepareStatement("DELETE FROM datos WHERE Cedula = "+cedula)){            
+            stmt.executeUpdate();
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        System.out.println("Usuario eliminado exitosamente");
+    }
+
+    ////////////////////////FIN DE METODOS RELATIVOS A LA BD/////////////////////////////////////////
 
     @Override
     public void start(Stage stage) throws IOException {
