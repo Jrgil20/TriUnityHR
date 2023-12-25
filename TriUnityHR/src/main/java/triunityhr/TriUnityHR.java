@@ -27,45 +27,37 @@ import java.util.Objects;
 public class TriUnityHR extends Application {
 
     private static Connection connection;
-
+    
     public static void main(String[] args) throws SQLException {
+        conectarBD();          
+
+        //valores de prueba para ingresar en la BD
+        String nombre = "Mario";
+        String apellido = "Bros.";
+        String cedula = "22222222";
+                
+        if(existeUsuario(nombre, apellido, cedula)){
+            System.out.println("El usuario con los datos dados ya existe en la base de datos");
+        }
+        else{
+            altaDeUsuario(nombre, apellido, cedula);
+        }
+        
+        launch(args);
+    }
+
+    public static void conectarBD(){
+        //Metodo para conectar la base de datos con el programa
         try {
             connection = getConnection();
         } catch (SQLException e) {
             e.printStackTrace();
-        }    
-        System.out.println("Driver cargado correctamente: " + connection);
-
-        //valores de prueba
-        String nombre = "Joel";
-        String apellido = "Miller";
-        String cedula = "33333333";
-
-        String query = "SELECT COUNT(*) AS total FROM datos WHERE Cedula = ?";
-        PreparedStatement stmt = connection.prepareStatement(query);
-        stmt.setString(1, cedula);
-        ResultSet rs = stmt.executeQuery();
-
-        //valida si el usuario existe
-        if(rs.next()){
-            int total = rs.getInt("total");
-            if(total > 0){
-                System.out.println("El usuario ya existe");
-            }else{
-                System.out.println("El usuario no existe, se agregara al usuario");
-                query = "INSERT INTO datos (Nombre, Apellido, Cedula) VALUES (?, ?, ?)";
-                stmt = connection.prepareStatement(query);
-                stmt.setString(1, nombre);
-                stmt.setString(2, apellido);
-                stmt.setString(3, cedula);
-                stmt.executeUpdate();
-            }
         }
-
-        launch(args);
+        System.out.println("Driver cargado correctamente: " + connection); //Este mensaje solo es una prueba para saber si se conectó o no la bd
     }
-
+    
     public static Connection getConnection() throws SQLException{
+        //Metodo que sirve para obtener la conexion con la base de datos
         Connection conn = null;
         String host = "localhost";
         String user = "root";
@@ -77,15 +69,59 @@ public class TriUnityHR extends Application {
             Class.forName("org.mariadb.jdbc.Driver");
             String url = String.format("jdbc:mariadb://%s:%d/%s", host, port, db);
             conn = DriverManager.getConnection(url, user, password);
-            System.out.println("Connected to the database.");
+            System.out.println("Conectado a la base de datos.");
         } catch (ClassNotFoundException e) {
-            System.out.println("MariaDB JDBC Driver not found.");
+            System.out.println("MariaDB JDBC Driver no encontrado.");
             e.printStackTrace();
         } catch (SQLException e) {
-            System.out.println("Connection failed.");
+            System.out.println("Conexion fallida.");
             e.printStackTrace();
         }
         return conn;
+    }
+
+    public static boolean existeUsuario(String nombre, String apellido, String cedula){
+        //Metodo que valida si un usuario existe o no en una tabla de la BD
+        //Los valores que se pasan por los parametros estan de prueba solamente
+        boolean res = true;
+
+        try (PreparedStatement stmt = connection.prepareStatement("SELECT COUNT(*) AS total FROM datos WHERE Cedula = ?")) {
+            stmt.setString(1, cedula);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    int total = rs.getInt("total");
+                    if (total > 0) {
+                        //Si existe el usuario retorna verdadero
+                        res = true;
+                    } else {
+                        //Si no existe el usuario retorna falso
+                        res = false;
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return res;
+    }
+
+    public static void altaDeUsuario(String nombre, String apellido, String cedula){
+        //Metodo que sirve para agregar a un usuario a una tabla de la BD
+        //Los valores que se pasan por los parametros estan de prueba solamente
+        System.out.println("Se agregara al usuario con los siguientes datos:"
+                        +"\nNombre: "+nombre
+                        +"\nApellido: "+apellido
+                        +"\nCedula: "+cedula);
+        try (PreparedStatement insertStmt = connection.prepareStatement("INSERT INTO datos (Nombre, Apellido, Cedula) VALUES (?, ?, ?)")) {
+            insertStmt.setString(1, nombre);
+            insertStmt.setString(2, apellido);
+            insertStmt.setString(3, cedula);
+            insertStmt.executeUpdate();
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        System.out.println("Usuario agregado a la base de datos exitosamente");
     }
 
     @Override
