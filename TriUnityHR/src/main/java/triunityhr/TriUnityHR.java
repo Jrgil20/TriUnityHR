@@ -35,14 +35,14 @@ public class TriUnityHR extends Application {
         conectarBD();          
 
         //valores de prueba para ingresar en la BD
-        String nombre = "Mario";
+        String nombre = "Luis";
         int edad = 18;
         char sexo = 'M';
         String Nacionalidad = "Venezolano";
-        int Identificacion = 12345678;
+        int Identificacion = 34567890;
         String direccion = "Calle 1";
         String telefono = "0414-1234567";
-        String correo = "matias@gmail.com";
+        String correo = "luis@gmail.com";
         String estadoCivil = "Soltero";
         String escolaridad = "Bachiller";
         String profesion = "Ing. Informático";
@@ -73,8 +73,12 @@ public class TriUnityHR extends Application {
         else{
             darAltaUsuario(nombre, Integer.toString(edad), sexo, Nacionalidad, Integer.toString(Identificacion), direccion, telefono, correo, estadoCivil, escolaridad, profesion, iDdeEmpleado, experienciaLaboral, fechaDeContratacion, contratos, habilidades, departamento, beneficios, reconocimientos, puesto);
         }
-        modificarUsuario(Integer.toString(Identificacion));
-        darBajaDeUsuario(Integer.toString(Identificacion));
+        //ordenarTabla("ASC");
+        //agruparTabla("Profesion");
+        //modificarUsuario(Integer.toString(Identificacion));
+        //darBajaDeUsuario(Integer.toString(Identificacion));
+
+
         //////////////////////////fin prueba de BD///////////////////////////////////////////////
         
         launch(args);
@@ -138,6 +142,40 @@ public class TriUnityHR extends Application {
             e.printStackTrace();
         }
         return res;
+    }
+
+    public static void ordenarTabla(String orderBy){
+        //Metodo que sirve para ordenar la tabla según sea conveniente con el parámetro orderBy
+        //Este método no ordena la BD de forma permanente, solo devuelve una consulta de la BD en ese orden
+        try(PreparedStatement stmt = connection.prepareStatement("SELECT * FROM datos ORDER BY Nombre "+orderBy)){
+            ResultSet rs = stmt.executeQuery();
+            while(rs.next()){
+                // Procesa cada fila aquí.
+                //Valores de ejemplo
+                System.out.println("Nombre: " + rs.getString("Nombre") + ", Edad: " + rs.getString("Edad"));
+                // Agregar más campos según sea necesario...
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        System.out.println("Tabla ordenada en "+orderBy+" de manera exitosa");
+    }
+
+    public static void agruparTabla(String groupBy){
+        //Metodo que sirve para agrupar la tabla según sea conveniente con el parámetro groupBy
+        //Devuelve una consulta de la BD agrupando sus datos SIN REPETIDOS
+        try(PreparedStatement stmt = connection.prepareStatement("SELECT Profesion FROM datos GROUP BY "+groupBy)){
+            ResultSet rs = stmt.executeQuery();
+            while(rs.next()){
+                // Procesa cada fila aquí.
+                //Valores de ejemplo
+                System.out.println("Profesion: "+rs.getString("Profesion"));
+                // Agregar más campos según sea necesario...
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        System.out.println("Tabla agrupada en "+groupBy+" de manera exitosa");
     }
 
     public static void darAltaUsuario(String nombre, String edad, 
