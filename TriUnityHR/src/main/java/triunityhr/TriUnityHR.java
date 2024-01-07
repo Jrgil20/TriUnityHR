@@ -1,12 +1,29 @@
 package triunityhr;
 
-import java.sql.Connection;
-import java.sql.DatabaseMetaData;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import com.sun.istack.internal.logging.Logger;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Level;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.Result;
+import javax.xml.transform.Source;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerConfigurationException;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
+import org.w3c.dom.DOMImplementation;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+import org.w3c.dom.Text;
+import sun.util.logging.PlatformLogger;
+
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -29,229 +46,128 @@ import java.util.Set;
  */
 public class TriUnityHR extends Application {
 
-    private static Connection connection;
     
-    public static void main(String[] args) throws SQLException {
-        conectarBD();          
-
-        //valores de prueba para ingresar en la BD
-        String nombre = "Luis";
-        int edad = 18;
-        char sexo = 'M';
-        String Nacionalidad = "Venezolano";
-        int Identificacion = 34567890;
-        String direccion = "Calle 1";
-        String telefono = "0414-1234567";
-        String correo = "luis@gmail.com";
-        String estadoCivil = "Soltero";
-        String escolaridad = "Bachiller";
-        String profesion = "Ing. Informático";
-        String iDdeEmpleado = "11111";
-        ArrayList<String> experienciaLaboral = new ArrayList<String>();
-        experienciaLaboral.add("exp 1");
-        experienciaLaboral.add("exp 2");
-        String fechaDeContratacion = "25/12/2023";
-        Set<Contrato> contratos = null;
-        ArrayList<String> habilidades = new ArrayList<String>();
-        habilidades.add("habilidad 1");
-        habilidades.add("habilidad 2");
-        String departamento = "Recursos humanos";
-        // aun no se define que es beneficios
-        ArrayList<String> beneficios = new ArrayList<String>();
-        beneficios.add("beneficio 1");
-        beneficios.add("beneficio 2");
-        // aun no se define que es reconocimiento
-        ArrayList<String> reconocimientos = new ArrayList<String>();
-        reconocimientos.add("reconocimiento 1");
-        reconocimientos.add("reconocimiento 2");
-        String puesto = "Jefe de Recursos Humanos";    
-           
-        //////////////////////////prueba de BD///////////////////////////////////////////////////
-        if(existeUsuario(Integer.toString(Identificacion))){
-            System.out.println("El usuario con los datos dados ya existe en la base de datos");
-        }
-        else{
-            darAltaUsuario(nombre, Integer.toString(edad), sexo, Nacionalidad, Integer.toString(Identificacion), direccion, telefono, correo, estadoCivil, escolaridad, profesion, iDdeEmpleado, experienciaLaboral, fechaDeContratacion, contratos, habilidades, departamento, beneficios, reconocimientos, puesto);
-        }
-        //ordenarTabla("ASC");
-        //agruparTabla("Profesion");
-        //modificarUsuario(Integer.toString(Identificacion));
-        //darBajaDeUsuario(Integer.toString(Identificacion));
-
-
-        //////////////////////////fin prueba de BD///////////////////////////////////////////////
+    public static void main(String[] args) throws SQLException {    
         
+        ///////////////////PRUEBAS ARCHIVO XML////////////////////////////
+        
+        //valores de prueba para ingresar en el archivo xml
+        String nomArchivo = "empleados";
+        String absolutePath;
+
+        //Esta parte es exclusivamente si ya existe el archivo xml. Se cambia el file.xml por el nombre del archivo
+        /*
+        URL resourceUrl = Main.class.getResource("/file.xml");
+        File file = new File(resourceUrl.toURI());
+        absolutePath = file.getAbsolutePath();
+        */
+
+
+        //Se crea una lista con los empleados a agregar al archivo
+        List<Empleado> listaEmpleados = new ArrayList<Empleado>();
+
+        //Se agregan empleados a la lista (No tienen valores de momento)
+        //Las pruebas solo se estan haciendo con empleados, pero luego se debe adaptar a cada respectiva
+        //clase que requiera un archivo xml donde guardar sus datos
+        listaEmpleados.add(new Empleado());
+
+        try {
+            if (Files.exists(Paths.get(absolutePath))) {
+                leerXML();
+            } else {            
+                crearXML(nomArchivo, listaEmpleados);
+            }
+        } catch(Exception e) {
+            e.printStackTrace();
+        }
+        ///////////////////FIN PRUEBAS ARCHIVO XML////////////////////////////
+
+
         launch(args);
-    }
-
-    ////////////////////////METODOS RELATIVOS A LA BD////////////////////////////////////////////
-
-    public static void conectarBD(){
-        //Metodo para conectar la base de datos con el programa
-        try {
-            connection = getConnection();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        System.out.println("Driver cargado correctamente: " + connection); //Este mensaje solo es una prueba para saber si se conectó o no la bd
-    }
+    }        
     
-    public static Connection getConnection() throws SQLException{
-        //Metodo que sirve para obtener la conexion con la base de datos
-        Connection conn = null;
-        String host = "localhost";
-        String user = "root";
-        String password = "admin";
-        String db = "test";
-        int port = 3306;
 
+    ////////////////////////METODOS DE GESTION DE ARCHIVOS XML/////////////////////////////////////////
+
+    public static void crearXML(String nomArchivo, List<Empleado> listaEmpleados) throws ParserConfigurationException, TransformerConfigurationException, TransformerException {
+        /*Método que sirve para crear un archivo xml donde se guardarán de manera persitente los datos
+        de una clase determinada a manera de objeto (todo esto si el archivo xml no existe)*/
+
+
+        //Se crea una instancia de la clase DocumentBuilderFactory para crear el documento xml
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        
+        //Lo que sigue debe ir siempre en el bloque try catch para evitar posibles excepciones
         try {
-            Class.forName("org.mariadb.jdbc.Driver");
-            String url = String.format("jdbc:mariadb://%s:%d/%s", host, port, db);
-            conn = DriverManager.getConnection(url, user, password);
-            System.out.println("Conectado a la base de datos.");
-        } catch (ClassNotFoundException e) {
-            System.out.println("MariaDB JDBC Driver no encontrado.");
-            e.printStackTrace();
-        } catch (SQLException e) {
-            System.out.println("Conexion fallida.");
+            DocumentBuilder builder = factory.newDocumentBuilder();
+            DOMImplementation implementation = builder.getDOMImplementation();
+            Document document = implementation.createDocument(null, nomArchivo, null);
+            document.setXmlVersion("1.0");
+            
+            //Nodo raiz
+            Element raiz = document.getDocumentElement();
+            
+            for(int i = 0 ; i <listaEmpleados.size() ; i++) {
+                Element itemNode = document.createElement("Empleado");
+                
+                //Sólo se están agregando los datos del ID del empleado mientras se hagan pruebas
+                Element idNode = document.createElement("ID");
+                Text nodeIdValue =document.createTextNode("" +  listaEmpleados.get(i).getIDdeEmpleado());
+                idNode.appendChild(nodeIdValue);                
+                
+                itemNode.appendChild(idNode);
+                
+                raiz.appendChild(itemNode);
+            }
+            
+            // GENERA XML
+            Source source = new DOMSource(document);
+            
+            // DONDE SE GUARDARA
+            Result result = new StreamResult(new java.io.File(nomArchivo + ".xml"));
+            Transformer transformer = TransformerFactory.newInstance().newTransformer();
+            transformer.transform(source, result);
+        
+        } catch(ParserConfigurationException e) {
             e.printStackTrace();
         }
-        return conn;
     }
 
-    public static boolean existeUsuario(String Identificacion){
-        //Metodo que valida si un usuario existe o no en una tabla de la BD
-        //Los valores que se pasan por los parametros estan de prueba solamente
-        boolean res = true;
+    public static void leerXML() {
+        /*Método que sirve para leer los datos de un archivo xml y luego pasar dichos datos
+        a un objeto de la clase en cuestión siempre y cuando el archivo a leer exista*/
 
-        try (PreparedStatement stmt = connection.prepareStatement("SELECT COUNT(*) AS total FROM datos WHERE Identificacion = "+Identificacion)) {
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    int total = rs.getInt("total");
-                    if (total > 0) {
-                        //Si existe el usuario retorna verdadero
-                        res = true;
-                    } else {
-                        //Si no existe el usuario retorna falso
-                        res = false;
-                    }
+        try {
+            //el nombre del archivo es provisional para pruebas
+            File archivo = new File("empleados.xml");
+            
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder documentBuilder = factory.newDocumentBuilder();
+            Document document = documentBuilder.parse(archivo);
+            
+            document.getDocumentElement().normalize();
+            
+            System.out.println("Elemento raiz: " + document.getDocumentElement().getNodeName());
+            
+            NodeList listaEmpleados = document.getElementsByTagName("USUARIO");
+            
+            for(int i = 0 ; i < listaEmpleados.getLength() ; i++) {
+                Node nodo = listaEmpleados.item(i);
+                System.out.println("Elemento: " + nodo.getNodeName());
+                
+                if(nodo.getNodeType() == Node.ELEMENT_NODE) {
+                    Element element = (Element) nodo;
+                    System.out.println("ID: " + element.getElementsByTagName("ID").item(0).getTextContent());
+                    System.out.println("");
                 }
             }
-        } catch (SQLException e) {
+            
+        } catch(Exception e) {
             e.printStackTrace();
         }
-        return res;
     }
 
-    public static void ordenarTabla(String orderBy){
-        //Metodo que sirve para ordenar la tabla según sea conveniente con el parámetro orderBy
-        //Este método no ordena la BD de forma permanente, solo devuelve una consulta de la BD en ese orden
-        try(PreparedStatement stmt = connection.prepareStatement("SELECT * FROM datos ORDER BY Nombre "+orderBy)){
-            ResultSet rs = stmt.executeQuery();
-            while(rs.next()){
-                // Procesa cada fila aquí.
-                //Valores de ejemplo
-                System.out.println("Nombre: " + rs.getString("Nombre") + ", Edad: " + rs.getString("Edad"));
-                // Agregar más campos según sea necesario...
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        System.out.println("Tabla ordenada en "+orderBy+" de manera exitosa");
-    }
-
-    public static void agruparTabla(String groupBy){
-        //Metodo que sirve para agrupar la tabla según sea conveniente con el parámetro groupBy
-        //Devuelve una consulta de la BD agrupando sus datos SIN REPETIDOS
-        try(PreparedStatement stmt = connection.prepareStatement("SELECT Profesion FROM datos GROUP BY "+groupBy)){
-            ResultSet rs = stmt.executeQuery();
-            while(rs.next()){
-                // Procesa cada fila aquí.
-                //Valores de ejemplo
-                System.out.println("Profesion: "+rs.getString("Profesion"));
-                // Agregar más campos según sea necesario...
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        System.out.println("Tabla agrupada en "+groupBy+" de manera exitosa");
-    }
-
-    public static void darAltaUsuario(String nombre, String edad, 
-    char sexo, String Nacionalidad, String Identificacion, 
-    String direccion, String telefono, String correo, String estadoCivil, 
-    String escolaridad, String profesion, String iDdeEmpleado, 
-    ArrayList<String> experienciaLaboral, String fechaDeContratacion, 
-    Set<Contrato> contratos, ArrayList<String> habilidades, 
-    String departamento, ArrayList<String> beneficios, 
-    ArrayList<String> reconocimientos, String puesto){
-        //Metodo que sirve para agregar a un usuario a una tabla de la BD
-        //Los valores que se pasan por los parametros estan de prueba solamente        
-        try (PreparedStatement insertStmt = connection.prepareStatement("INSERT INTO datos (Nombre, Edad, Sexo, Nacionalidad, Identificacion, Direccion, Telefono, Correo, Estado_Civil, Escolaridad, Profesion, ID_Empleado, ExperienciaLaboral, Fecha, Contratos, Habilidades, Departamento, Beneficios, Reconocimientos, Puesto) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
-            String listaOSet;
-            insertStmt.setString(1, nombre);
-            insertStmt.setString(2, edad);
-            insertStmt.setString(3, String.valueOf(sexo));
-            insertStmt.setString(4, Nacionalidad);
-            insertStmt.setString(5, Identificacion);  
-            insertStmt.setString(6, direccion);
-            insertStmt.setString(7, telefono);
-            insertStmt.setString(8, correo);
-            insertStmt.setString(9, estadoCivil);
-            insertStmt.setString(10, escolaridad);
-            insertStmt.setString(11, profesion);
-            insertStmt.setString(12, iDdeEmpleado);
-            listaOSet = String.join(",", experienciaLaboral);
-            insertStmt.setString(13, listaOSet);
-            insertStmt.setString(14, fechaDeContratacion);
-
-            //listaOSet = String.join(",", contratos);
-            //falta un metodo toString en la clase Contrato para pasar los objetos Contrato a String
-            insertStmt.setString(15, "contrato generico");
-
-            listaOSet = String.join(",", habilidades);
-            insertStmt.setString(16, listaOSet);
-            insertStmt.setString(17, departamento);
-            listaOSet = String.join(",", beneficios);
-            insertStmt.setString(18, listaOSet);
-            listaOSet = String.join(",", reconocimientos);
-            insertStmt.setString(19, listaOSet);
-            insertStmt.setString(20, puesto);                                 
-            insertStmt.executeUpdate();
-        }
-        catch(SQLException e){
-            e.printStackTrace();
-        }
-        System.out.println("Usuario agregado a la base de datos exitosamente");
-    }
-
-    public static void modificarUsuario(String Identificacion){
-        //Metodo para modificar los datos de un usuario en la tabla de la BD
-        //Los datos definidos son para pruebas
-        try(PreparedStatement stmt = connection.prepareStatement("UPDATE datos set Nombre = ? WHERE Identificacion = "+Identificacion)){
-            stmt.setString(1, "Pepito Grillo");
-            stmt.executeUpdate();
-        }
-        catch(SQLException e){
-            e.printStackTrace();
-        }
-        System.out.println("Datos modificados exitosamente");
-    }
-
-    public static void darBajaDeUsuario(String Identificacion){
-        //Metodo para modificar los datos de un usuario en la tabla de la BD
-        //Los datos definidos son para pruebas
-        try(PreparedStatement stmt = connection.prepareStatement("DELETE FROM datos WHERE Identificacion = "+Identificacion)){            
-            stmt.executeUpdate();
-        }
-        catch(SQLException e){
-            e.printStackTrace();
-        }
-        System.out.println("Usuario eliminado exitosamente");
-    }
-
-    ////////////////////////FIN DE METODOS RELATIVOS A LA BD/////////////////////////////////////////
+    ////////////////////////FIN DE METODOS DE GESTION DE ARCHIVOS XML//////////////////////////////////////
 
     @Override
     public void start(Stage stage) throws IOException {
