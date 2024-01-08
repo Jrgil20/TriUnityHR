@@ -13,6 +13,7 @@ public class Salario {
     private Set<Deduccion> deducciones;
 
     // Constructor
+
     public Salario(double salarioBase) {
         this.salarioBase = salarioBase;
         this.bonos = new HashSet<>();
