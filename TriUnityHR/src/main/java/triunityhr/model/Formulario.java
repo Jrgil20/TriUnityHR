@@ -21,15 +21,6 @@ public class Formulario {
         this.estado = estado;
     }
 
-    public Formulario(int id, String nombre,
-            LocalDateTime fecha, String descripccion) {
-        this.id = id;
-        this.nombre = nombre;
-        this.fecha = fecha;
-        this.descripccion = descripccion;
-        this.estado = false;
-    }
-
     // Getters y Setters
     public int getId() {
         return id;

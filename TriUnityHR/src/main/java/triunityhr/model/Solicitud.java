@@ -19,14 +19,6 @@ public class Solicitud {
         this.motivo = motivo;
     }
 
-    public Solicitud(int id, String tipo, Date fecha, String motivo) {
-        this.id = id;
-        this.tipo = tipo;
-        this.fecha = fecha;
-        this.estado = null;
-        this.motivo = motivo;
-    }
-
     // Getters y Setters
     public int getId() {
         return id;

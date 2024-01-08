@@ -10,6 +10,7 @@ public class Evaluacion extends Formulario {
     private int calificacion;
     private String[] criterios;
     private String areaEvaluada;
+    private boolean estado;
 
     // Constructor
     public Evaluacion(String resultado, String comentarios, int calificacion,
@@ -24,21 +25,9 @@ public class Evaluacion extends Formulario {
         this.calificacion = calificacion;
         this.criterios = criterios;
         this.areaEvaluada = areaEvaluada;
+        this.estado = estado;
     }
 
-        public Evaluacion(String resultado, String comentarios, int calificacion,
-            String[] criterios, String areaEvaluada, int id, String nombre,
-            LocalDateTime fecha, String descripccion) {
-
-        // Llamada a la clase padre Formulario
-        super(id, nombre, fecha, descripccion);
-
-        this.resultado = resultado;
-        this.comentarios = comentarios;
-        this.calificacion = calificacion;
-        this.criterios = criterios;
-        this.areaEvaluada = areaEvaluada;
-    }
     // Getters y Setters
 
     public String getResultado() {
@@ -81,7 +70,13 @@ public class Evaluacion extends Formulario {
         this.areaEvaluada = areaEvaluada;
     }
 
+    public boolean isEstado() {
+        return estado;
+    }
 
+    public void setEstado(boolean estado) {
+        this.estado = estado;
+    }
 
     // Métodos
 

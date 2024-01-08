@@ -15,23 +15,6 @@ public class Deduccion {
         this.montoFijo = montoFijo;
     }
 
-    // Constructor sin porcentaje
-    public Deduccion(String nombre, String tipo, double montoFijo) {
-        this.nombre = nombre;
-        this.tipo = tipo;
-        this.porcentaje = 0;
-        this.montoFijo = montoFijo;
-    }
-
-    // Constructor sin monto fijo
-    public Deduccion(String nombre, String tipo, int porcentaje) {
-        this.nombre = nombre;
-        this.tipo = tipo;
-        this.porcentaje = porcentaje;
-        this.montoFijo = 0;
-    }
-    
-
     // Getters
     public String getNombre() {
         return nombre;

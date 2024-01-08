@@ -7,19 +7,12 @@ public class Bono {
     private String fechaDeEntrega;
     private boolean recurrente;
 
-    // Constructores
+    // Constructor
     public Bono(String nombre, double monto, String fechaDeEntrega, boolean recurrente) {
         this.nombre = nombre;
         this.monto = monto;
         this.fechaDeEntrega = fechaDeEntrega;
         this.recurrente = recurrente;
-    }
-    
-    public Bono(String nombre, double monto, String fechaDeEntrega) {
-        this.nombre = nombre;
-        this.monto = monto;
-        this.fechaDeEntrega = fechaDeEntrega;
-        this.recurrente = false;
     }
 
     // Getters y Setters

@@ -51,31 +51,6 @@ public class Empleado extends Persona {
         this.puesto = puesto;
     }
 
-    public Empleado(String nombre, int edad, char sexo, String nacionalidad,
-        int identificacion,
-        String direccion, String telefono, String correo,
-        String estadoCivil, String escolaridad,
-        String profesion, String iDdeEmpleado,
-        String fechaDeContratacion,
-        String departamento,
-        String puesto) {
-
-        // Llama al constructor de la clase padre Persona
-        super(nombre, edad, sexo, nacionalidad, identificacion,
-            direccion, telefono, correo,
-            estadoCivil, escolaridad, profesion);
-
-        this.iDdeEmpleado = iDdeEmpleado;
-        this.experienciaLaboral = new ArrayList<>(); // Load an empty ArrayList
-        this.fechaDeContratacion = fechaDeContratacion;
-        this.contratos = new HashSet<>();
-        this.habilidades = new ArrayList<>(); // Load an empty ArrayList
-        this.departamento = departamento;
-        this.beneficios = new ArrayList<>(); // Load an empty ArrayList
-        this.reconocimientos = new ArrayList<>(); // Load an empty ArrayList
-        this.puesto = puesto;
-    }
-
     public Empleado() {
         super();
     }
