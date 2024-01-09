@@ -100,18 +100,18 @@ public class TriUnityHR extends Application {
         //Metodo que sirve para obtener la conexion con la base de datos
         Connection conn = null;
         String host = "localhost";
+        String db = "test";
         String user = "root";
         String password = "admin";
-        String db = "test";
         int port = 3306;
 
         try {
-            Class.forName("org.mariadb.jdbc.Driver");
-            String url = String.format("jdbc:mariadb://%s:%d/%s", host, port, db);
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            String url = String.format("jdbc:mysql://%s:%d/%s", host, port, db);
             conn = DriverManager.getConnection(url, user, password);
             System.out.println("Conectado a la base de datos.");
         } catch (ClassNotFoundException e) {
-            System.out.println("MariaDB JDBC Driver no encontrado.");
+            System.out.println("MySQL Driver no encontrado.");
             e.printStackTrace();
         } catch (SQLException e) {
             System.out.println("Conexion fallida.");
@@ -188,7 +188,7 @@ public class TriUnityHR extends Application {
     ArrayList<String> reconocimientos, String puesto){
         //Metodo que sirve para agregar a un usuario a una tabla de la BD
         //Los valores que se pasan por los parametros estan de prueba solamente        
-        try (PreparedStatement insertStmt = connection.prepareStatement("INSERT INTO datos (Nombre, Edad, Sexo, Nacionalidad, Identificacion, Direccion, Telefono, Correo, Estado_Civil, Escolaridad, Profesion, ID_Empleado, ExperienciaLaboral, Fecha, Contratos, Habilidades, Departamento, Beneficios, Reconocimientos, Puesto) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
+        try (PreparedStatement insertStmt = connection.prepareStatement("INSERT INTO datos (Nombre, Edad, Sexo, Nacionalidad, Identificacion, Direccion, Telefono, Correo, Estado_Civil, Escolaridad, Profesion, ID_Empleado, Experiencia_Laboral, Fecha, Contratos, Habilidades, Departamento, Beneficios, Reconocimientos, Puesto) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
             String listaOSet;
             insertStmt.setString(1, nombre);
             insertStmt.setString(2, edad);
