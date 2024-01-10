@@ -24,6 +24,17 @@ public class Departamento {
         this.jefeDepartamento = jefeDepartamento;
     }
 
+    // constructor con nombre y id
+    public Departamento(String nombreDepartamento,String idDepartamento) {
+        this.nombreDepartamento = nombreDepartamento;
+        this.dependeDe = null;
+        this.idDepartamento = idDepartamento;
+        this.contacto = new String[0];
+        this.listaEmpleados = new HashSet<>();
+        this.jefeDepartamento = null;
+    }
+
+    // constructor con nombre
     public Departamento(String nombreDepartamento) {
         this.nombreDepartamento = nombreDepartamento;
         this.dependeDe = null;
