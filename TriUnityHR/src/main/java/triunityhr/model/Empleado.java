@@ -22,6 +22,7 @@ public class Empleado extends Persona {
     // aun no se define que es reconocimiento
     protected ArrayList<String> reconocimientos;
     protected String puesto;
+    protected String estadoContratacion = "Aplicado";
 
     // Constructor
     public Empleado(String nombre, int edad, char sexo, String nacionalidad,
@@ -49,6 +50,34 @@ public class Empleado extends Persona {
         this.beneficios = beneficios;
         this.reconocimientos = reconocimientos;
         this.puesto = puesto;
+    }
+
+    public Empleado(String nombre, int edad, char sexo, String nacionalidad,
+                    int identificacion,
+                    String direccion, String telefono, String correo,
+                    String estadoCivil, String escolaridad,
+                    String profesion, String iDdeEmpleado,
+                    ArrayList<String> experienciaLaboral,
+                    String fechaDeContratacion,
+                    ArrayList<String> habilidades,
+                    String departamento, ArrayList<String> beneficios,
+                    ArrayList<String> reconocimientos, String puesto, String estadoContratacion) {
+
+        // Llama al constructor de la clase padre Persona
+        super(nombre, edad, sexo, nacionalidad, identificacion,
+                direccion, telefono, correo,
+                estadoCivil, escolaridad, profesion);
+
+        this.iDdeEmpleado = iDdeEmpleado;
+        this.experienciaLaboral = experienciaLaboral;
+        this.fechaDeContratacion = fechaDeContratacion;
+        this.contratos = new HashSet<>();
+        this.habilidades = habilidades;
+        this.departamento = departamento;
+        this.beneficios = beneficios;
+        this.reconocimientos = reconocimientos;
+        this.puesto = puesto;
+        this.estadoContratacion = estadoContratacion;
     }
 
     public Empleado(String nombre, int edad, char sexo, String nacionalidad,
@@ -153,6 +182,14 @@ public class Empleado extends Persona {
         this.puesto = puesto;
     }
 
+    public String getEstadoContratacion() {
+        return estadoContratacion;
+    }
+
+    public void setEstadoContratacion(String estadoContratacion) {
+        this.estadoContratacion = estadoContratacion;
+    }
+
     // Metodos
     public void agregarExperienciaLaboral(String experienciaLaboral) {
         this.experienciaLaboral.add(experienciaLaboral);
@@ -195,6 +232,7 @@ public class Empleado extends Persona {
     }
 
     // Métodos
+
 
     // Método para registrar la entrada de un empleado
     public void registrarEntradaSalida(boolean esEntrada) {

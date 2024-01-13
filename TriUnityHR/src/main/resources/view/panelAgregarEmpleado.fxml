@@ -71,5 +71,16 @@
       <ComboBox fx:id="fieldDepartamento" layoutX="400.0" layoutY="139.0" prefHeight="27.0" prefWidth="202.0" styleClass="searchDepartaentComboBox">
       </ComboBox>
       <Label layoutX="400.0" layoutY="116.0" text="Departamento" />
+      <Label layoutX="402.0" layoutY="254.0" text="Estatus de contratacion" />
+      <ComboBox fx:id="fieldEstadoContratacion" layoutX="402.0" layoutY="278.0" prefHeight="27.0" prefWidth="202.0" styleClass="searchDepartaentComboBox">
+          <items>
+              <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="Aplicado" />
+                  <String fx:value="Entrevista" />
+                  <String fx:value="Oferta" />
+                  <String fx:value="Contratado" />
+              </FXCollections>
+          </items>
+      </ComboBox>
    </children>
 </AnchorPane>

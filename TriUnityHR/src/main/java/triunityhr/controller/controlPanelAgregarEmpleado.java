@@ -51,6 +51,8 @@ public class controlPanelAgregarEmpleado implements Initializable {
     private TextField fieldIdEmpleado;
     @FXML
     private ComboBox<String> fieldDepartamento;
+    @FXML
+    private ComboBox<String> fieldEstadoContratacion;
 
     public void setEmpleado(Empleado empleado) {
         this.empleado = empleado;
@@ -78,6 +80,7 @@ public class controlPanelAgregarEmpleado implements Initializable {
         String idEmpleadoAux = fieldIdEmpleado.getText();
         ArrayList<String> experienciaLaboralAux = new ArrayList<>();
         String departamentoAux = fieldDepartamento.getValue();
+        String estadoContratacionAux = fieldEstadoContratacion.getValue();
 
         String fechaContratacionAux = null;
         ArrayList<String> habilidadesAux = new ArrayList<>();
@@ -88,7 +91,7 @@ public class controlPanelAgregarEmpleado implements Initializable {
         return new Empleado(nombreAux, edadAux, sexoAux, nacionalidadAux, identificacionAux, direccionAux,
                 telefonoAux, correoAux, estadoCivilAux, escolaridadAux, profesionAux, idEmpleadoAux,
                 experienciaLaboralAux, fechaContratacionAux, habilidadesAux, departamentoAux, beneficiosAux,
-                reconocimientosAux, puestoAux);
+                reconocimientosAux, puestoAux, estadoContratacionAux);
     }
 
     /**
@@ -111,6 +114,7 @@ public class controlPanelAgregarEmpleado implements Initializable {
         fieldIdEmpleado.setText(empleado.getIDdeEmpleado());
         fieldPuesto.setText(empleado.getPuesto());
         fieldDepartamento.setValue(empleado.getDepartamento());
+        fieldEstadoContratacion.setValue(empleado.getEstadoContratacion());
         // Aquí puedes agregar lógica para llenar los campos de lista y conjunto
     }
 
@@ -148,6 +152,8 @@ public class controlPanelAgregarEmpleado implements Initializable {
             camposIncorrectos.append("ID Empleado\n");
         if (fieldDepartamento.getValue() == null || fieldDepartamento.getValue().isEmpty())
             camposIncorrectos.append("Departamento\n");
+        if (fieldEstadoContratacion.getValue() == null || fieldEstadoContratacion.getValue().isEmpty())
+            camposIncorrectos.append("Estado de Contratacion\n");
 
         if (!camposIncorrectos.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -183,6 +189,7 @@ public class controlPanelAgregarEmpleado implements Initializable {
         empleado.setProfesion(empleadoAux.getProfesion());
         empleado.setIDdeEmpleado(empleadoAux.getIDdeEmpleado());
         empleado.setPuesto(empleadoAux.getPuesto());
+        empleado.setEstadoContratacion(empleadoAux.getEstadoContratacion());
     }
 
     @FXML

@@ -307,6 +307,9 @@ public class GestionRH implements Employee, Initializable {
         alert.showAndWait();
     }
 
+    /*
+    * Si el usuario presiona el botón de modificar, se abre una ventana emergente
+    * */
     @FXML
     public void handleModifyButtonAction(ActionEvent actionEvent) {
         Empleado empleadoSeleccionado = tabla.getSelectionModel().getSelectedItem();
