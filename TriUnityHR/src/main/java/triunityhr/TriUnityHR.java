@@ -11,11 +11,14 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.Objects;
 import java.util.Set;
 
 import triunityhr.model.Contrato;
 import triunityhr.model.Empleado;
+import triunityhr.model.Salario;
 import triunityhr.BaseDeDatos;
 
 /**
@@ -62,25 +65,41 @@ public class TriUnityHR extends Application {
         reconocimientos.add("reconocimiento 2");
         String puesto = "Jefe de Recursos Humanos";
            
-        //////////////////////////prueba de BD///////////////////////////////////////////////////
+        //////////////////////////prueba de BD///////////////////////////////////////////////////    
 
-        dataBase.crearTablaEmpleados();
-        dataBase.crearTablaContratos();
-        //dataBase.crearTabla("Contratos");
-
-        if(dataBase.existeEmpleado(Integer.toString(Identificacion))){
+        if(!dataBase.existeDatoEnTabla("Empleados","Identificacion",Integer.toString(Identificacion))){
             System.out.println("El Empleado con los datos dados ya existe en la base de datos");
         }
         else{
-            dataBase.darAltaEmpleado(nombre, Integer.toString(edad), sexo, Nacionalidad, Integer.toString(Identificacion), direccion, telefono, correo, estadoCivil, escolaridad, profesion, iDdeEmpleado, experienciaLaboral, fechaDeContratacion, contratos, habilidades, departamento, beneficios, reconocimientos, puesto);
+            //dataBase.darAltaEmpleado(nombre, Integer.toString(edad), sexo, Nacionalidad, Integer.toString(Identificacion), direccion, telefono, correo, estadoCivil, escolaridad, profesion, iDdeEmpleado, experienciaLaboral, fechaDeContratacion, contratos, habilidades, departamento, beneficios, reconocimientos, puesto);
+            
+            //prueba contrato
+            Date fechaActual = new Date();
+            Calendar calendar = Calendar.getInstance();
+            calendar.set(Calendar.YEAR, 2025);
+            calendar.set(Calendar.MONTH, Calendar.JANUARY);
+            calendar.set(Calendar.DAY_OF_MONTH, 14);
+            Date fechaFinal = calendar.getTime();
+            Contrato contrato = new Contrato("123456", "tipo x", fechaActual, fechaFinal, null, 5, null);
+            
+            if(!dataBase.existeDatoEnTabla("Contratos","ID_Contrato",contrato.getIdContrato()))
+                dataBase.darAltaContrato(contrato.getIdContrato(), contrato.getTipoContrato(), contrato.getFechaDeInicio(), contrato.getFechaFinal(), contrato.getSalario(), contrato.getTiempoLibre(),contrato.getHorarioLaboral());
+            else{
+                System.out.println("El contrato con los datos dados ya existe en la base de datos");
+            }
+
+            //prueba salario
+            Salario salario = new Salario(12345);
+            if(!dataBase.existeDatoEnTabla("Salarios","ID_Empleado",iDdeEmpleado))
+                dataBase.darAltaSalario(iDdeEmpleado, salario.getSalarioBase(), salario.getBonos(),salario.getDeducciones(),salario.getSalarioNeto());
+            else{
+                System.out.println("El salario con los datos dados ya existe en la base de datos");
+            }
         }
         //dataBase.ordenarTabla("Empleados","Nombre","ASC");
         //dataBase.agruparTabla("Profesion", "Profesion", "Empleados");
         //dataBase.modificarEmpleado(Integer.toString(Identificacion));
-        //dataBase.darBajaDeEmpleado(Integer.toString(Identificacion));
-        Empleado empleado = dataBase.obtenerEmpleado("12345678");
-        if(empleado != null)
-            System.out.println("El nombre de este empleado es: "+empleado.getNombre()+"\n");
+        //dataBase.darBajaEnUnaTabla("Empleados","Identificacion",Integer.toString(Identificacion));
 
         //////////////////////////fin prueba de BD///////////////////////////////////////////////
         

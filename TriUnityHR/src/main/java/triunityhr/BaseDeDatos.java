@@ -8,7 +8,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+import triunityhr.model.Bono;
 import triunityhr.model.Contrato;
+import triunityhr.model.Deduccion;
 import triunityhr.model.Empleado;
 import triunityhr.model.HorarioLaboral;
 import triunityhr.model.Salario;
@@ -26,6 +28,7 @@ public class BaseDeDatos {
         this.conectarBD(host, dbName, user, password, port);
         this.crearTablaEmpleados();
         this.crearTablaContratos();
+        this.crearTablaSalario();
     }
 
     public Connection getConnection(){
@@ -133,10 +136,10 @@ public class BaseDeDatos {
         System.out.println("Tabla agrupada en "+groupBy+" de manera exitosa");
     }
 
-    public void ordenarTabla(String table, String columnName , String orderBy){
+    public void ordenarTabla(String tableName, String columnName , String orderBy){
         //Metodo que sirve para ordenar la tabla según sea conveniente con el parámetro orderBy
         //Este método no ordena la BD de forma permanente, solo devuelve una consulta de la BD en ese orden
-        try(PreparedStatement stmt = connection.prepareStatement("SELECT * FROM datos ORDER BY Nombre "+orderBy)){
+        try(PreparedStatement stmt = connection.prepareStatement("SELECT * FROM "+tableName+" ORDER BY "+columnName+" "+orderBy)){
             ResultSet rs = stmt.executeQuery();
             while(rs.next()){
                 // Procesa cada fila aquí.
@@ -150,12 +153,44 @@ public class BaseDeDatos {
         System.out.println("Tabla ordenada en "+orderBy+" de manera exitosa");
     }
 
+    public boolean existeDatoEnTabla(String tableName, String columnName, String searchValue){
+        //Metodo que valida si un valor existe o no en una tabla de la BD
+
+        boolean res = true;
+
+        try (PreparedStatement stmt = connection.prepareStatement("SELECT COUNT(*) AS total FROM "+tableName+" WHERE "+columnName+" = "+searchValue)) {
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    int total = rs.getInt("total");
+                    if (total == 0) {
+                        //Si no existe el usuario retorna falso
+                        res = false;
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return res;
+    }
+
+    public void darBajaDeUnaTabla(String tableName, String columnName, String deleteValue){
+        //Metodo para eliminar una fila en la tabla de la BD
+        
+        try(PreparedStatement stmt = connection.prepareStatement("DELETE FROM "+tableName+" WHERE "+columnName+" = "+deleteValue)){            
+            stmt.executeUpdate();
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        System.out.println("Dato eliminado exitosamente");
+    }
 
     //////////////////////////////METODOS ESPECIFICOS PARA EMPLEADOS//////////////////////////////
     public Empleado obtenerEmpleado(String Identificacion){
 
 
-        if(!existeEmpleado(Identificacion)){
+        if(!existeDatoEnTabla("Empleados","Identificacion", Identificacion)){
             System.out.print("Error, el Empleado con identificacion "+Identificacion+" no existe");
             return null;
         }        
@@ -241,27 +276,6 @@ public class BaseDeDatos {
         }
     }
 
-    public boolean existeEmpleado(String Identificacion){
-        //Metodo que valida si un usuario existe o no en una tabla de la BD
-        //Los valores que se pasan por los parametros estan de prueba solamente
-        boolean res = true;
-
-        try (PreparedStatement stmt = connection.prepareStatement("SELECT COUNT(*) AS total FROM Empleados WHERE Identificacion = "+Identificacion)) {
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    int total = rs.getInt("total");
-                    if (total == 0) {
-                        //Si no existe el usuario retorna falso
-                        res = false;
-                    }
-                }
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        return res;
-    }
-
     public void darAltaEmpleado(String nombre, String edad, 
     char sexo, String Nacionalidad, String Identificacion, 
     String direccion, String telefono, String correo, String estadoCivil, 
@@ -325,19 +339,9 @@ public class BaseDeDatos {
         System.out.println("Datos modificados exitosamente");
     }
 
-    public void darBajaDeEmpleado(String Identificacion){
-        //Metodo para modificar los datos de un usuario en la tabla de la BD
-        //Los datos definidos son para pruebas
-        try(PreparedStatement stmt = connection.prepareStatement("DELETE FROM Empleados WHERE Identificacion = "+Identificacion)){            
-            stmt.executeUpdate();
-        }
-        catch(SQLException e){
-            e.printStackTrace();
-        }
-        System.out.println("Usuario eliminado exitosamente");
-    }
-
     //////////////////////////////FIN DE METODOS ESPECIFICOS PARA EMPLEADOS//////////////////////////////
+
+
 
     //////////////////////////////METODOS ESPECIFICOS PARA CONTRATOS//////////////////////////////
 
@@ -380,7 +384,7 @@ public class BaseDeDatos {
         //Los valores que se pasan por los parametros estan de prueba solamente
         boolean res = true;
        
-        try (PreparedStatement stmt = connection.prepareStatement("SELECT COUNT(*) AS total FROM datos WHERE ID_Contrato = "+idContrato)) {
+        try (PreparedStatement stmt = connection.prepareStatement("SELECT COUNT(*) AS total FROM Contratos WHERE ID_Contrato = "+idContrato)) {
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
                     int total = rs.getInt("total");
@@ -413,15 +417,17 @@ public class BaseDeDatos {
         }
     }
 
-    public void darAltaContrato(String idContrato, String descripcion, Date fechaInicio, Date fechaFin, String idEmpleado) {
+    public void darAltaContrato(String idContrato, String tipoContrato, Date fechaInicio, Date fechaFin, Salario salario, int tiempoLibre, HorarioLaboral horario) {
         try (PreparedStatement stmt = connection.prepareStatement(
-            "INSERT INTO contratos (idContrato, descripcion, fechaInicio, fechaFin, idEmpleado) VALUES (?, ?, ?, ?, ?)")) {
+            "INSERT INTO contratos (ID_Contrato, Tipo_Contrato, Fecha_Inicio, Fecha_Final, Salario, Tiempo_Libre, Horario_Laboral) VALUES (?, ?, ?, ?, ?, ?, ?)")) {
             
             stmt.setString(1, idContrato);
-            stmt.setString(2, descripcion);
+            stmt.setString(2, tipoContrato);
             stmt.setDate(3, new java.sql.Date(fechaInicio.getTime())); //valor inicio de prueba
             stmt.setDate(4, new java.sql.Date(fechaFin.getTime())); //valor final de prueba
-            stmt.setString(5, idEmpleado);
+            stmt.setString(5, null); //-> por terminar
+            stmt.setInt(6, tiempoLibre);
+            stmt.setString(7, null); //-> falta
     
             stmt.executeUpdate();
         } catch (SQLException e) {
@@ -429,15 +435,79 @@ public class BaseDeDatos {
         }
     }
 
-    public void darBajaContrato(String idContrato) {
-        try (PreparedStatement stmt = connection.prepareStatement(
-            "DELETE FROM contratos WHERE idContrato = "+idContrato)) {               
-            stmt.executeUpdate();
+    //////////////////////////////FIN DE METODOS ESPECIFICOS PARA CONTRATOS//////////////////////////////
+
+
+    //////////////////////////////METODOS ESPECIFICOS PARA SALARIO//////////////////////////////
+    public void crearTablaSalario() {
+        try (Statement stmt = connection.createStatement()) {
+            String sql = "CREATE TABLE IF NOT EXISTS Salarios (" +
+                "ID_Empleado VARCHAR(255), " +
+                "Salario_Basico DOUBLE, " +
+                "Bonificaciones VARCHAR(255), " +
+                "Deducciones VARCHAR(255), " +
+                "Salario_Neto DOUBLE" +
+                ")";
+            stmt.execute(sql);
         } catch (SQLException e) {
-            System.out.println("Error al dar de baja el contrato: " + e.getMessage());
+            System.out.println("Error al crear la tabla salario: " + e.getMessage());
         }
     }
-    //////////////////////////////FIN DE METODOS ESPECIFICOS PARA CONTRATOS//////////////////////////////
+
+    public void darAltaSalario(String idEmpleado, double salarioBasico, Set<Bono> bonificaciones, Set<Deduccion> deducciones, double salarioNeto) {
+
+        try (PreparedStatement stmt = connection.prepareStatement(
+            "INSERT INTO Salarios (ID_Empleado, Salario_Basico, Bonificaciones, Deducciones, Salario_Neto) VALUES (?, ?, ?, ?, ?)")) {
+            
+            stmt.setString(1, idEmpleado);
+            stmt.setDouble(2, salarioBasico);
+            stmt.setString(3, null); //->falta agregar
+            stmt.setString(4, null); //->falta agregar
+            stmt.setDouble(5, salarioNeto);
+
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Error al dar de alta el salario: " + e.getMessage());
+        }
+    }
+
+    public void modificarSalario(String columnName, String idEmpleado){
+        //Metodo para modificar los datos del salario en la tabla de la BD
+        
+        int parameterIndex;
+
+        try(PreparedStatement stmt = connection.prepareStatement("UPDATE Salarios set "+columnName+" = ? WHERE ID_Empleado = "+idEmpleado)){
+            switch (columnName) {
+                case "ID_Empleado":
+                    parameterIndex = 1;
+                    break;
+                case "Salario_Basico":
+                    parameterIndex = 2;
+                    break;
+                case "Bonificaciones":
+                    parameterIndex = 3;
+                    break;
+                case "Deducciones":
+                    parameterIndex = 4;
+                    break;
+                case "Salario_Neto":
+                    parameterIndex = 5;
+                    break;
+                default:
+                    throw new IllegalArgumentException("Invalid column name: " + columnName);
+            }
+
+            if(parameterIndex == 1 || parameterIndex == 3 || parameterIndex == 4)
+                stmt.setString(parameterIndex, "12345678");
+            else
+                stmt.setDouble(parameterIndex, 1234.4);
+            stmt.executeUpdate();
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        System.out.println("Datos modificados exitosamente");
+    }
 
     ////////////////////////FIN DE METODOS RELATIVOS A LA BD/////////////////////////////////////////
 
