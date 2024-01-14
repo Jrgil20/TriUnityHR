@@ -71,6 +71,8 @@ public class TriUnityHR extends Application {
         //////////////////////////prueba de BD///////////////////////////////////////////////////
 
         crearDB("hola_como_estas");
+        crearTabla("tabla_1");
+        
 
         if(existeUsuario(Integer.toString(Identificacion))){
             System.out.println("El usuario con los datos dados ya existe en la base de datos");
@@ -198,6 +200,36 @@ public class TriUnityHR extends Application {
         } catch (SQLException e) {
             // Mostrar un mensaje de error
             System.out.println("Error al crear la base de datos: " + e.getMessage());
+        }
+    }
+
+    public static void crearTabla(String tableName) {
+        try (Statement stmt = connection.createStatement()) {
+            String sql = "CREATE TABLE IF NOT EXISTS "+tableName+" (" +
+                "Nombre VARCHAR(50), " +
+                "Edad INT, " +
+                "Sexo CHAR(1), " +
+                "Nacionalidad VARCHAR(50), " +
+                "Identificacion INT, " +
+                "Direccion VARCHAR(150), " +
+                "Telefono VARCHAR(50), " +
+                "Correo VARCHAR(50), " +
+                "Estado_Civil VARCHAR(50), " +
+                "Escolaridad VARCHAR(50), " +
+                "Profesion VARCHAR(50), " +
+                "ID_Empleado TINYTEXT, " +
+                "ExperienciaLaboral LONGTEXT, " +
+                "Fecha TINYTEXT, " +
+                "Contratos LONGTEXT, " +
+                "Habilidades LONGTEXT, " +
+                "Departamento VARCHAR(50), " +
+                "Beneficios LONGTEXT, " +
+                "Reconocimientos LONGTEXT, " +
+                "Puesto VARCHAR(50)" +
+                ")";
+            stmt.execute(sql);
+        } catch (SQLException e) {
+            System.out.println("Error al crear la tabla usuarios: " + e.getMessage());
         }
     }
 
