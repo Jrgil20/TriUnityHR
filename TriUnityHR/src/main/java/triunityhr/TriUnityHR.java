@@ -1,7 +1,7 @@
 package triunityhr;
 
 import java.sql.Connection;
-import java.sql.DatabaseMetaData;
+//import java.sql.DatabaseMetaData;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -15,9 +15,11 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import triunityhr.model.Contrato;
+import triunityhr.model.Empleado;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.Set;
 
@@ -68,7 +70,7 @@ public class TriUnityHR extends Application {
            
         //////////////////////////prueba de BD///////////////////////////////////////////////////
 
-        crearDB("test");
+        crearDB("hola_como_estas");
 
         if(existeUsuario(Integer.toString(Identificacion))){
             System.out.println("El usuario con los datos dados ya existe en la base de datos");
@@ -80,7 +82,8 @@ public class TriUnityHR extends Application {
         //agruparTabla("Profesion");
         //modificarUsuario(Integer.toString(Identificacion));
         //darBajaDeUsuario(Integer.toString(Identificacion));
-
+        Empleado empleado = obtenerEmpleado("12345678");
+        System.out.println("El nombre de este empleado es: "+empleado.getNombre());
 
         //////////////////////////fin prueba de BD///////////////////////////////////////////////
         
@@ -88,6 +91,71 @@ public class TriUnityHR extends Application {
     }
 
     ////////////////////////METODOS RELATIVOS A LA BD////////////////////////////////////////////
+
+    public static ArrayList<String> stringToArrayList(String joinedString){
+        String[] splitArray = joinedString.split(",");
+        ArrayList<String> splitList = new ArrayList<>(Arrays.asList(splitArray));
+        return splitList;
+    }
+
+    public static Empleado obtenerEmpleado(String Identificacion){
+
+
+        if(!existeUsuario(Identificacion)){
+            System.out.print("Error, el usuario con identificacion "+Identificacion+" no existe");
+            return null;
+        }        
+
+        Empleado empleado = new Empleado();
+        
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM datos WHERE Identificacion = "+Identificacion);
+
+            while (rs.next()) {                
+                ArrayList<String> lista = new ArrayList<>();
+                Set<Contrato> contratos = null; //falta crear una lectura de objeto de tablas especifica para contratos
+                String joinedString;
+
+                empleado.setNombre(rs.getString("Nombre"));
+                empleado.setEdad(Integer.parseInt(rs.getString("Edad")));
+                empleado.setSexo(rs.getString("Sexo").charAt(0));
+                empleado.setNacionalidad(rs.getString("Nacionalidad"));
+                empleado.setIdentificacion(Integer.parseInt(rs.getString("Identificacion")));
+                empleado.setDireccion(rs.getString("Direccion"));
+                empleado.setTelefono(rs.getString("Telefono"));
+                empleado.setCorreo(rs.getString("Correo"));
+                empleado.setEstadoCivil(rs.getString("Estado_civil"));
+                empleado.setEscolaridad(rs.getString("Escolaridad"));
+                empleado.setProfesion(rs.getString("Profesion"));
+                empleado.setIDdeEmpleado(rs.getString("ID_Empleado"));
+                joinedString = rs.getString("ExperienciaLaboral");
+                lista = stringToArrayList(joinedString);
+                empleado.setExperienciaLaboral(lista);                
+                empleado.setFechaDeContratacion(rs.getString("Fecha"));
+
+                /*joinedString = rs.getString("contratos");
+                lista = stringToArrayList(joinedString);*/
+                empleado.setContratos(contratos);
+
+                joinedString = rs.getString("Habilidades");
+                lista = stringToArrayList(joinedString);
+                empleado.setHabilidades(lista);
+                empleado.setDepartamento(rs.getString("Departamento"));
+                joinedString = rs.getString("Beneficios");
+                lista = stringToArrayList(joinedString);
+                empleado.setBeneficios(lista);
+                joinedString = rs.getString("Reconocimientos");
+                lista = stringToArrayList(joinedString);
+                empleado.setReconocimientos(lista);
+                empleado.setPuesto(rs.getString("Puesto"));
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener los empleados: " + e.getMessage());
+        }
+
+        return empleado;        
+    }
 
     public static boolean databaseExists(String dbName) {
 
@@ -176,10 +244,7 @@ public class TriUnityHR extends Application {
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
                     int total = rs.getInt("total");
-                    if (total > 0) {
-                        //Si existe el usuario retorna verdadero
-                        res = true;
-                    } else {
+                    if (total == 0) {
                         //Si no existe el usuario retorna falso
                         res = false;
                     }
