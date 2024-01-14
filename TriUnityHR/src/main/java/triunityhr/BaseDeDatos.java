@@ -347,7 +347,7 @@ public class BaseDeDatos {
 
     public Contrato obtenerContrato(String idContrato){
         
-        if(!existeContrato(idContrato)){
+        if(!existeDatoEnTabla("Contratos","ID_Contrato",idContrato)){
             System.out.print("Error, el contrato con identificacion "+idContrato+" no existe");
             return null;
         }
@@ -377,27 +377,6 @@ public class BaseDeDatos {
         }
 
         return null;
-    }
-
-    public boolean existeContrato(String idContrato){
-        //Metodo que valida si un contrato existe o no en una tabla de la BD
-        //Los valores que se pasan por los parametros estan de prueba solamente
-        boolean res = true;
-       
-        try (PreparedStatement stmt = connection.prepareStatement("SELECT COUNT(*) AS total FROM Contratos WHERE ID_Contrato = "+idContrato)) {
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    int total = rs.getInt("total");
-                    if (total == 0) {
-                        //Si no existe el usuario retorna falso
-                        res = false;
-                    }
-                }
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        return res;
     }
 
     public void crearTablaContratos(){
@@ -439,6 +418,35 @@ public class BaseDeDatos {
 
 
     //////////////////////////////METODOS ESPECIFICOS PARA SALARIO//////////////////////////////
+    public Salario obtenerSalario(String ID_Empleado){
+        
+        if(!existeDatoEnTabla("Salarios","ID_Empleado",ID_Empleado)){
+            System.out.print("Error, el contrato con identificacion "+ID_Empleado+" no existe");
+            return null;
+        }
+
+        Salario salario = new Salario(2005);
+
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Salarios WHERE ID_Empleado = "+ID_Empleado);
+
+            while (rs.next()) {                
+                Set<Bono> bonos = null; //falta
+                Set<Deduccion> deducciones = null;//falta
+
+                salario.setSalarioBase(rs.getDouble("Salario_Basico"));
+                salario.setBonos(bonos);
+                salario.setDeducciones(deducciones);
+                salario.setSalarioNeto(rs.getDouble("Salario_Neto"));
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener los contratos: " + e.getMessage());
+        }
+
+        return salario;
+    }
+
     public void crearTablaSalario() {
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Salarios (" +
@@ -508,6 +516,8 @@ public class BaseDeDatos {
         }
         System.out.println("Datos modificados exitosamente");
     }
+
+    //////////////////////////////FIN DE METODOS ESPECIFICOS PARA SALARIOS//////////////////////////////
 
     ////////////////////////FIN DE METODOS RELATIVOS A LA BD/////////////////////////////////////////
 

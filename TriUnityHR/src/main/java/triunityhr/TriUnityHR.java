@@ -89,7 +89,8 @@ public class TriUnityHR extends Application {
             }
 
             //prueba salario
-            Salario salario = new Salario(12345);
+            Salario salario = dataBase.obtenerSalario("11111");
+            System.out.println("El empleado con la identificacion 11111 tiene un salario base de "+salario.getSalarioBase());
             if(!dataBase.existeDatoEnTabla("Salarios","ID_Empleado",iDdeEmpleado))
                 dataBase.darAltaSalario(iDdeEmpleado, salario.getSalarioBase(), salario.getBonos(),salario.getDeducciones(),salario.getSalarioNeto());
             else{
