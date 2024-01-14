@@ -7,6 +7,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Time;
 
 import triunityhr.model.Bono;
 import triunityhr.model.Contrato;
@@ -34,6 +35,7 @@ public class BaseDeDatos {
         this.crearTablaSalario();
         this.crearTablaBonos();
         this.crearTablaDeducciones();
+        this.crearTablaHorariosLaborales();
     }
 
     public Connection getConnection(){
@@ -192,11 +194,11 @@ public class BaseDeDatos {
     }
 
     //////////////////////////////METODOS ESPECIFICOS PARA EMPLEADOS//////////////////////////////
-    public Empleado obtenerEmpleado(String Identificacion){
+    public Empleado obtenerEmpleado(String idEmpleado){
 
 
-        if(!existeDatoEnTabla("Empleados","Identificacion", Identificacion)){
-            System.out.print("Error, el Empleado con identificacion "+Identificacion+" no existe");
+        if(!existeDatoEnTabla("Empleados","ID_Empleado", idEmpleado)){
+            System.out.print("Error, el Empleado con idEmpleado "+idEmpleado+" no existe");
             return null;
         }        
 
@@ -204,11 +206,10 @@ public class BaseDeDatos {
         
         try {
             Statement stmt = connection.createStatement();
-            ResultSet rs = stmt.executeQuery("SELECT * FROM Empleados WHERE Identificacion = "+Identificacion);
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Empleados WHERE ID_Empleado = "+idEmpleado);
 
             while (rs.next()) {                
                 ArrayList<String> lista = new ArrayList<>();
-                Set<Contrato> contratos = null; //falta crear una lectura de objeto de tablas especifica para contratos
                 String joinedString;
 
                 empleado.setNombre(rs.getString("Nombre"));
@@ -223,15 +224,11 @@ public class BaseDeDatos {
                 empleado.setEscolaridad(rs.getString("Escolaridad"));
                 empleado.setProfesion(rs.getString("Profesion"));
                 empleado.setIDdeEmpleado(rs.getString("ID_Empleado"));
-                joinedString = rs.getString("ExperienciaLaboral");
+                joinedString = rs.getString("Experiencia_Laboral");
                 lista = stringToArrayList(joinedString);
                 empleado.setExperienciaLaboral(lista);                
                 empleado.setFechaDeContratacion(rs.getString("Fecha"));
-
-                /*joinedString = rs.getString("contratos");
-                lista = stringToArrayList(joinedString);*/
-                empleado.setContratos(contratos);
-
+                empleado.setContratos(this.obtenerSetContratos(idEmpleado));
                 joinedString = rs.getString("Habilidades");
                 lista = stringToArrayList(joinedString);
                 empleado.setHabilidades(lista);
@@ -352,12 +349,12 @@ public class BaseDeDatos {
     //////////////////////////////FIN DE METODOS ESPECIFICOS PARA EMPLEADOS//////////////////////////////
 
 
-
     //////////////////////////////METODOS ESPECIFICOS PARA CONTRATOS//////////////////////////////
 
-    public Contrato obtenerContrato(String idContrato){
+    public Contrato obtenerContrato(String idContrato, String idEmpleado){
         
-        if(!existeDatoEnTabla("Contratos","ID_Contrato",idContrato)){
+        if(!existeDatoEnTabla("Contratos","ID_Contrato",idContrato) ||
+        !existeDatoEnTabla("Contratos","ID_Empleado",idEmpleado)){
             System.out.print("Error, el contrato con identificacion "+idContrato+" no existe");
             return null;
         }
@@ -366,29 +363,55 @@ public class BaseDeDatos {
         
         try {
             Statement stmt = connection.createStatement();
-            ResultSet rs = stmt.executeQuery("SELECT * FROM datos WHERE ID_Contrato = "+idContrato);
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Contratos WHERE ID_Contrato = "+idContrato);
 
             while (rs.next()) {                
-                String joinedString;
-                ArrayList<String> lista = new ArrayList<>();
-                Salario salario = null; //falta crear una lectura de objeto de tablas especifica para salarios
-                HorarioLaboral horario = null; //falta crear una lectura de objeto de tablas especifica para horarios
-
                 contrato.setIdContrato(rs.getString("ID_Contrato"));
                 contrato.setTipoContrato(rs.getString("Tipo_Contrato"));
                 contrato.setFechaDeInicio(rs.getDate("Fecha_Inicio"));
                 contrato.setFechaFinal(rs.getDate("Fecha_Final"));
-                contrato.setSalario(salario);
+                contrato.setSalario(obtenerSalario(idEmpleado));
                 contrato.setTiempoLibre(Integer.parseInt(rs.getString("Tiempo_Libre")));
-                contrato.setHorarioLaboral(horario);
+                contrato.setHorarioLaboral(obtenerHorario(idEmpleado));
             }
         } catch (SQLException e) {
             System.out.println("Error al obtener los contratos: " + e.getMessage());
         }
 
-        return null;
+        return contrato;
     }
 
+    public Set<Contrato> obtenerSetContratos(String idEmpleado){
+        
+        if(!existeDatoEnTabla("Contratos","ID_Empleado",idEmpleado)){
+            System.out.print("Error, el contrato con identificacion "+idEmpleado+" no existe");
+            return null;
+        }
+        
+        Set<Contrato> contratos = new HashSet<>();
+        Contrato contrato = new Contrato("", "", null, null, null, 0, null);
+        
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Contratos WHERE ID_Empleado = "+idEmpleado);
+
+            while (rs.next()) {                
+                contrato.setIdContrato(rs.getString("ID_Contrato"));
+                contrato.setTipoContrato(rs.getString("Tipo_Contrato"));
+                contrato.setFechaDeInicio(rs.getDate("Fecha_Inicio"));
+                contrato.setFechaFinal(rs.getDate("Fecha_Final"));
+                contrato.setSalario(obtenerSalario(idEmpleado));
+                contrato.setTiempoLibre(Integer.parseInt(rs.getString("Tiempo_Libre")));
+                contrato.setHorarioLaboral(obtenerHorario(idEmpleado));
+                contratos.add(contrato);
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener los contratos: " + e.getMessage());
+        }
+
+        return contratos;
+    }
+    
     public void crearTablaContratos(){
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Contratos (" +
@@ -398,7 +421,8 @@ public class BaseDeDatos {
                 "Fecha_Final DATE, " +
                 "Salario LONGTEXT, " +
                 "Tiempo_Libre INT, " +
-                "Horario_Laboral LONGTEXT" +
+                "Horario_Laboral LONGTEXT, " +
+                "ID_Empleado VARCHAR(250)" +
                 ")";
             stmt.execute(sql);
         } catch (SQLException e) {
@@ -406,17 +430,19 @@ public class BaseDeDatos {
         }
     }
 
-    public void darAltaContrato(String idContrato, String tipoContrato, Date fechaInicio, Date fechaFin, String idEmpleadoSalario, int tiempoLibre, HorarioLaboral horario) {
+    public void darAltaContrato(String idContrato, String tipoContrato, Date fechaInicio, 
+    Date fechaFin, String idEmpleado, int tiempoLibre) {
         try (PreparedStatement stmt = connection.prepareStatement(
-            "INSERT INTO contratos (ID_Contrato, Tipo_Contrato, Fecha_Inicio, Fecha_Final, Salario, Tiempo_Libre, Horario_Laboral) VALUES (?, ?, ?, ?, ?, ?, ?)")) {
+            "INSERT INTO contratos (ID_Contrato, Tipo_Contrato, Fecha_Inicio, Fecha_Final, Salario, Tiempo_Libre, Horario_Laboral, ID_Empleado) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")) {
             
             stmt.setString(1, idContrato);
             stmt.setString(2, tipoContrato);
-            stmt.setDate(3, new java.sql.Date(fechaInicio.getTime())); //valor inicio de prueba
-            stmt.setDate(4, new java.sql.Date(fechaFin.getTime())); //valor final de prueba
-            stmt.setString(5, idEmpleadoSalario); //-> por terminar
+            stmt.setDate(3, new java.sql.Date(fechaInicio.getTime()));
+            stmt.setDate(4, new java.sql.Date(fechaFin.getTime()));
+            stmt.setString(5, idEmpleado);
             stmt.setInt(6, tiempoLibre);
-            stmt.setString(7, null); //-> falta
+            stmt.setString(7, idEmpleado);
+            stmt.setString(8, idEmpleado);
     
             stmt.executeUpdate();
         } catch (SQLException e) {
@@ -478,7 +504,7 @@ public class BaseDeDatos {
                 salario.setSalarioNeto(rs.getDouble("Salario_Neto"));
             }
         } catch (SQLException e) {
-            System.out.println("Error al obtener los contratos: " + e.getMessage());
+            System.out.println("Error al obtener el salario: " + e.getMessage());
         }
 
         return salario;
@@ -595,7 +621,7 @@ public class BaseDeDatos {
                 bono.setRecurrente(rs.getBoolean("Recurrente"));
             }
         } catch (SQLException e) {
-            System.out.println("Error al obtener los contratos: " + e.getMessage());
+            System.out.println("Error al obtener las bonificaciones: " + e.getMessage());
         }
 
         return bono;
@@ -701,7 +727,7 @@ public class BaseDeDatos {
                 deduccion.setMontoFijo(rs.getDouble("Monto_Fijo"));
             }
         } catch (SQLException e) {
-            System.out.println("Error al obtener los contratos: " + e.getMessage());
+            System.out.println("Error al obtener las deducciones: " + e.getMessage());
         }
 
         return deduccion;
@@ -780,6 +806,112 @@ public class BaseDeDatos {
     }
 
     //////////////////////////////FIN DE METODOS ESPECIFICOS PARA DEDUCCIONES//////////////////////////////
+
+
+    //////////////////////////////METODOS ESPECIFICOS PARA HORARIO LABORAL//////////////////////////////
+
+    public HorarioLaboral obtenerHorario(String ID_Empleado){
+        
+        if(!existeDatoEnTabla("Horarios_Laborales","ID_Empleado",ID_Empleado)){
+            System.out.print("Error, la deduccion con identificacion "+ID_Empleado+" no existe");
+            return null;
+        }
+
+        HorarioLaboral horario = new HorarioLaboral(null,null,null,null, 0);
+
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Horarios_Laborales WHERE ID_Empleado = "+ID_Empleado);
+
+            while (rs.next()) {                
+                horario.setInicio(rs.getTime("Inicio"));
+                horario.setFin(rs.getTime("Fin"));
+                horario.setEntrada(rs.getTime("Entrada"));
+                horario.setSalida(rs.getTime("Salida"));
+                horario.setHorasExtra(rs.getInt("Horas_Extra"));
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener los horarios: " + e.getMessage());
+        }
+
+        return horario;
+    }
+
+    public void crearTablaHorariosLaborales(){
+        try (Statement stmt = connection.createStatement()) {
+            String sql = "CREATE TABLE IF NOT EXISTS Horarios_laborales (" +
+                "ID_Empleado VARCHAR(255), " +
+                "Inicio TIME, " +
+                "Fin TIME, " +
+                "Entrada TIME, " +
+                "Salida TIME, " +
+                "Horas_Extra INT" +
+                ")";
+            stmt.execute(sql);
+        } catch (SQLException e) {
+            System.out.println("Error al crear la tabla Horarios_Laborales: " + e.getMessage());
+        }
+    }
+
+    public void darAltaHorarioLaboral(String idEmpleado, Time inicio, Time fin, Time entrada, Time salida, int horasExtra) {
+        String sql = "INSERT INTO Horarios_Laborales (ID_Empleado, Inicio, Fin, Entrada, Salida, Horas_Extra) VALUES (?, ?, ?, ?, ?, ?)";
+    
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, idEmpleado);
+            stmt.setTime(2, inicio);
+            stmt.setTime(3, fin);
+            stmt.setTime(4, entrada);
+            stmt.setTime(5, salida);
+            stmt.setInt(6, horasExtra);
+    
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Error al dar de alta el horario laboral: " + e.getMessage());
+        }
+    }
+
+    public void modificarHorarioLaboral(String columnName, String idEmpleado, String newValue){
+        //Metodo para modificar los datos del bono en la tabla de la BD
+        
+        int parameterIndex;
+
+        try(PreparedStatement stmt = connection.prepareStatement("UPDATE Horarios_Laborales set "+columnName+" = ? WHERE ID_Empleado = "+idEmpleado)){
+            switch (columnName) {
+                case "ID_Empleado":
+                    parameterIndex = 1;
+                    break;
+                case "Inicio":
+                    parameterIndex = 2;
+                    break;
+                case "Fin":
+                    parameterIndex = 3;
+                    break;
+                case "Salida":
+                    parameterIndex = 4;
+                    break;
+                case "Horas_Extra":
+                    parameterIndex = 5;
+                    break;
+                default:
+                    throw new IllegalArgumentException("Invalid column name: " + columnName);
+            }
+
+            if(parameterIndex >= 2 || parameterIndex <= 4)
+                stmt.setTime(1, Time.valueOf(newValue));
+            else if(parameterIndex == 1)
+                stmt.setString(1, newValue);
+            else{
+                stmt.setInt(1, Integer.parseInt(newValue));
+            }
+            stmt.executeUpdate();
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        System.out.println("Datos modificados exitosamente");
+    }
+
+    //////////////////////////////FIN DE METODOS ESPECIFICOS PARA HORARIO LABORAL//////////////////////////////
 
     ////////////////////////FIN DE METODOS RELATIVOS A LA BD/////////////////////////////////////////
 

@@ -1,6 +1,7 @@
 package triunityhr;
 
 import java.sql.SQLException;
+import java.sql.Time;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -22,6 +23,7 @@ import triunityhr.model.Bono;
 import triunityhr.model.Contrato;
 import triunityhr.model.Deduccion;
 import triunityhr.model.Empleado;
+import triunityhr.model.HorarioLaboral;
 import triunityhr.model.Salario;
 import triunityhr.BaseDeDatos;
 
@@ -78,7 +80,9 @@ public class TriUnityHR extends Application {
 
             //prueba empleado
             //dataBase.darAltaEmpleado(nombre, Integer.toString(edad), sexo, Nacionalidad, Integer.toString(Identificacion), direccion, telefono, correo, estadoCivil, escolaridad, profesion, iDdeEmpleado, experienciaLaboral, fechaDeContratacion, contratos, habilidades, departamento, beneficios, reconocimientos, puesto);
-            
+            Empleado empleado = dataBase.obtenerEmpleado("'"+iDdeEmpleado+"'");
+            System.out.println("El nombre de este empleado es: "+empleado.getNombre());
+            /*
             //prueba contrato
             Date fechaActual = new Date();
             Calendar calendar = Calendar.getInstance();
@@ -135,15 +139,38 @@ public class TriUnityHR extends Application {
                 dataBase.modificarSalario("Deducciones", iDdeEmpleado, nombresDeducciones);
             }
 
-            Contrato contrato = new Contrato("123456", "tipo x", fechaActual, fechaFinal, dataBase.obtenerSalario(iDdeEmpleado), 5, null);
-            contratos.add(contrato);
-            if(!dataBase.existeDatoEnTabla("Contratos","ID_Contrato",contrato.getIdContrato()))
-                dataBase.darAltaContrato(contrato.getIdContrato(), contrato.getTipoContrato(), contrato.getFechaDeInicio(), contrato.getFechaFinal(), iDdeEmpleado, contrato.getTiempoLibre(),contrato.getHorarioLaboral());
+            //prueba horario laboral
+            Time inicioJornada = Time.valueOf("09:00:00");
+            Time finJornada = Time.valueOf("16:00:00");
+            Time salidaJornada = Time.valueOf("15:00:00");
+            Time finDescanso = Time.valueOf("14:00:00");
+
+            // Crear el objeto HorarioLaboral
+            HorarioLaboral horario = new HorarioLaboral(inicioJornada, finJornada, salidaJornada, finDescanso, 10);        
+
+            if(!dataBase.existeDatoEnTabla("Horarios_Laborales","ID_Empleado",iDdeEmpleado) && 
+            !dataBase.existeDatoEnTabla("Horarios_Laborales","Inicio","'"+inicioJornada.toString()+"'") && 
+            !dataBase.existeDatoEnTabla("Horarios_Laborales","Fin","'"+finJornada.toString()+"'") && 
+            !dataBase.existeDatoEnTabla("Horarios_Laborales","Entrada","'"+salidaJornada.toString()+"'") && 
+            !dataBase.existeDatoEnTabla("Horarios_Laborales","Salida","'"+finDescanso.toString()+"'")){
+                dataBase.darAltaHorarioLaboral(iDdeEmpleado, horario.getInicio(), horario.getFin(), horario.getEntrada(), horario.getSalida(), horario.getHorasExtra());
+            }
             else{
-                System.out.println("El contrato con los datos dados ya existe en la base de datos");
+                System.out.println("El horario con los datos dados ya existe en la base de datos");
             }
 
+            //Prueba contrato
+            dataBase.darBajaDeUnaTabla("Contratos", "Tipo_Contrato", "'tipo x'");
+            Contrato contrato = new Contrato("123456", "tipo x", fechaActual, fechaFinal, dataBase.obtenerSalario(iDdeEmpleado), 5, horario);
+            contratos.add(contrato);
+            if(!dataBase.existeDatoEnTabla("Contratos","ID_Contrato",contrato.getIdContrato()))
+                dataBase.darAltaContrato(contrato.getIdContrato(), contrato.getTipoContrato(), contrato.getFechaDeInicio(), contrato.getFechaFinal(), iDdeEmpleado, contrato.getTiempoLibre());
+            else{
+                System.out.println("El contrato con los datos dados ya existe en la base de datos");
+            }*/
+            
         }
+
         //dataBase.ordenarTabla("Empleados","Nombre","ASC");
         //dataBase.agruparTabla("Profesion", "Profesion", "Empleados");
         //dataBase.modificarEmpleado(Integer.toString(Identificacion));
