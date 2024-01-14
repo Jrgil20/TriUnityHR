@@ -8,6 +8,7 @@ module TriUnityHR {
     requires java.xml;
     requires java.xml.crypto;
     requires com.google.gson;
+    requires java.mail;
 
     opens triunityhr.controller to javafx.fxml;
     opens triunityhr.model to javafx.base;
