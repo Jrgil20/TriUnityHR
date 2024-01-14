@@ -1,0 +1,444 @@
+package triunityhr;
+
+import java.sql.Connection;
+//import java.sql.DatabaseMetaData;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+import triunityhr.model.Contrato;
+import triunityhr.model.Empleado;
+import triunityhr.model.HorarioLaboral;
+import triunityhr.model.Salario;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.Set;
+
+public class BaseDeDatos {
+
+    private Connection connection;
+
+    public BaseDeDatos(String host, String dbName, String user, String password, int port){
+        this.conectarBD(host, dbName, user, password, port);
+        this.crearTablaEmpleados();
+        this.crearTablaContratos();
+    }
+
+    public Connection getConnection(){
+        return connection;
+    }
+    
+    public void setConnection(Connection connection){
+        this.connection = connection;
+    }
+
+    ////////////////////////METODOS RELATIVOS A LA BD////////////////////////////////////////////
+    public ArrayList<String> stringToArrayList(String joinedString){
+        String[] splitArray = joinedString.split(",");
+        ArrayList<String> splitList = new ArrayList<>(Arrays.asList(splitArray));
+        return splitList;
+    }
+
+    public void conectarBD(String host, String dbName, String user, String password, int port){
+        //Metodo para conectar la base de datos con el programa
+        try {
+            connection = obtenerConexion(host, dbName, user, password, port);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        System.out.println("Driver cargado correctamente: " + connection); //Este mensaje solo es una prueba para saber si se conectó o no la bd
+    }
+    
+    public Connection obtenerConexion(String host, String dbName, String user, String password, int port) throws SQLException{
+        //Metodo que sirve para obtener la conexion con la base de datos
+        Connection conn = null;
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            String url = String.format("jdbc:mysql://%s:%d/%s", host, port, dbName);
+            conn = DriverManager.getConnection(url, user, password);
+            System.out.println("Conectado a la base de datos.");
+        } catch (ClassNotFoundException e) {
+            System.out.println("MySQL Driver no encontrado.");
+            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println("Conexion fallida.");
+            e.printStackTrace();
+        }
+        return conn;
+    }
+
+    public void crearDB(String dbName){    
+        
+        
+        //Verificar si ya existe una base de datos con el nombre indicado
+        if (databaseExists(dbName)) {
+            System.out.println("La base de datos ya existe");
+            return;
+        }
+
+        // Establecer la conexión con la base de datos
+        try {
+            // Crear un objeto Statement para ejecutar sentencias SQL
+            Statement stmt = connection.createStatement();
+            // Crear la base de datos
+            String sql = "CREATE DATABASE " + dbName;
+            stmt.executeUpdate(sql);        
+            // Mostrar un mensaje de éxito
+            System.out.println("Base de datos creada con éxito");
+        } catch (SQLException e) {
+            // Mostrar un mensaje de error
+            System.out.println("Error al crear la base de datos: " + e.getMessage());
+        }
+    }
+
+    public boolean databaseExists(String dbName) {
+
+
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery("SHOW DATABASES");
+            while (rs.next()) {
+                //Verifica el nombre de todas las bases de datos que existen
+                if (rs.getString(1).equals(dbName)) {
+                    //Retorna verdadero si al menos una base de datos coincide con el nombre indicado
+                    return true;
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al verificar la existencia de la base de datos: " + e.getMessage());
+        }
+        //Retorna false si ninguna base de datos coincide con el nombre indicado
+        return false;
+    }
+
+    public void agruparTabla(String groupBy, String columnName, String tableName){
+        //Metodo que sirve para agrupar la tabla según sea conveniente con el parámetro groupBy
+        //Devuelve una consulta de la BD agrupando sus datos SIN REPETIDOS
+        try(PreparedStatement stmt = connection.prepareStatement("SELECT "+columnName+" FROM "+tableName+" GROUP BY "+groupBy)){
+            ResultSet rs = stmt.executeQuery();
+            while(rs.next()){
+                // Procesa cada fila aquí.
+                //Valores de ejemplo
+                System.out.println("Profesion: "+rs.getString("Profesion"));
+                // Agregar más campos según sea necesario...
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        System.out.println("Tabla agrupada en "+groupBy+" de manera exitosa");
+    }
+
+    public void ordenarTabla(String table, String columnName , String orderBy){
+        //Metodo que sirve para ordenar la tabla según sea conveniente con el parámetro orderBy
+        //Este método no ordena la BD de forma permanente, solo devuelve una consulta de la BD en ese orden
+        try(PreparedStatement stmt = connection.prepareStatement("SELECT * FROM datos ORDER BY Nombre "+orderBy)){
+            ResultSet rs = stmt.executeQuery();
+            while(rs.next()){
+                // Procesa cada fila aquí.
+                //Valores de ejemplo
+                System.out.println("Nombre: " + rs.getString("Nombre") + ", Edad: " + rs.getString("Edad"));
+                // Agregar más campos según sea necesario...
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        System.out.println("Tabla ordenada en "+orderBy+" de manera exitosa");
+    }
+
+
+    //////////////////////////////METODOS ESPECIFICOS PARA EMPLEADOS//////////////////////////////
+    public Empleado obtenerEmpleado(String Identificacion){
+
+
+        if(!existeEmpleado(Identificacion)){
+            System.out.print("Error, el Empleado con identificacion "+Identificacion+" no existe");
+            return null;
+        }        
+
+        Empleado empleado = new Empleado();
+        
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Empleados WHERE Identificacion = "+Identificacion);
+
+            while (rs.next()) {                
+                ArrayList<String> lista = new ArrayList<>();
+                Set<Contrato> contratos = null; //falta crear una lectura de objeto de tablas especifica para contratos
+                String joinedString;
+
+                empleado.setNombre(rs.getString("Nombre"));
+                empleado.setEdad(Integer.parseInt(rs.getString("Edad")));
+                empleado.setSexo(rs.getString("Sexo").charAt(0));
+                empleado.setNacionalidad(rs.getString("Nacionalidad"));
+                empleado.setIdentificacion(Integer.parseInt(rs.getString("Identificacion")));
+                empleado.setDireccion(rs.getString("Direccion"));
+                empleado.setTelefono(rs.getString("Telefono"));
+                empleado.setCorreo(rs.getString("Correo"));
+                empleado.setEstadoCivil(rs.getString("Estado_civil"));
+                empleado.setEscolaridad(rs.getString("Escolaridad"));
+                empleado.setProfesion(rs.getString("Profesion"));
+                empleado.setIDdeEmpleado(rs.getString("ID_Empleado"));
+                joinedString = rs.getString("ExperienciaLaboral");
+                lista = stringToArrayList(joinedString);
+                empleado.setExperienciaLaboral(lista);                
+                empleado.setFechaDeContratacion(rs.getString("Fecha"));
+
+                /*joinedString = rs.getString("contratos");
+                lista = stringToArrayList(joinedString);*/
+                empleado.setContratos(contratos);
+
+                joinedString = rs.getString("Habilidades");
+                lista = stringToArrayList(joinedString);
+                empleado.setHabilidades(lista);
+                empleado.setDepartamento(rs.getString("Departamento"));
+                joinedString = rs.getString("Beneficios");
+                lista = stringToArrayList(joinedString);
+                empleado.setBeneficios(lista);
+                joinedString = rs.getString("Reconocimientos");
+                lista = stringToArrayList(joinedString);
+                empleado.setReconocimientos(lista);
+                empleado.setPuesto(rs.getString("Puesto"));
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener los empleados: " + e.getMessage());
+        }
+
+        return empleado;        
+    }
+
+    public void crearTablaEmpleados() {
+        try (Statement stmt = connection.createStatement()) {
+            String sql = "CREATE TABLE IF NOT EXISTS Empleados (" +
+                "Nombre VARCHAR(50), " +
+                "Edad INT, " +
+                "Sexo CHAR(1), " +
+                "Nacionalidad VARCHAR(50), " +
+                "Identificacion INT, " +
+                "Direccion VARCHAR(150), " +
+                "Telefono VARCHAR(50), " +
+                "Correo VARCHAR(50), " +
+                "Estado_Civil VARCHAR(50), " +
+                "Escolaridad VARCHAR(50), " +
+                "Profesion VARCHAR(50), " +
+                "ID_Empleado TINYTEXT, " +
+                "Experiencia_Laboral LONGTEXT, " +
+                "Fecha TINYTEXT, " +
+                "Contratos LONGTEXT, " +
+                "Habilidades LONGTEXT, " +
+                "Departamento VARCHAR(50), " +
+                "Beneficios LONGTEXT, " +
+                "Reconocimientos LONGTEXT, " +
+                "Puesto VARCHAR(50)" +
+                ")";
+            stmt.execute(sql);
+        } catch (SQLException e) {
+            System.out.println("Error al crear la tabla usuarios: " + e.getMessage());
+        }
+    }
+
+    public boolean existeEmpleado(String Identificacion){
+        //Metodo que valida si un usuario existe o no en una tabla de la BD
+        //Los valores que se pasan por los parametros estan de prueba solamente
+        boolean res = true;
+
+        try (PreparedStatement stmt = connection.prepareStatement("SELECT COUNT(*) AS total FROM Empleados WHERE Identificacion = "+Identificacion)) {
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    int total = rs.getInt("total");
+                    if (total == 0) {
+                        //Si no existe el usuario retorna falso
+                        res = false;
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return res;
+    }
+
+    public void darAltaEmpleado(String nombre, String edad, 
+    char sexo, String Nacionalidad, String Identificacion, 
+    String direccion, String telefono, String correo, String estadoCivil, 
+    String escolaridad, String profesion, String iDdeEmpleado, 
+    ArrayList<String> experienciaLaboral, String fechaDeContratacion, 
+    Set<Contrato> contratos, ArrayList<String> habilidades, 
+    String departamento, ArrayList<String> beneficios, 
+    ArrayList<String> reconocimientos, String puesto){
+        //Metodo que sirve para agregar a un Empleado a una tabla de la BD
+        //Los valores que se pasan por los parametros estan de prueba solamente        
+        try (PreparedStatement insertStmt = connection.prepareStatement("INSERT INTO Empleados (Nombre, Edad, Sexo, Nacionalidad, Identificacion, Direccion, Telefono, Correo, Estado_Civil, Escolaridad, Profesion, ID_Empleado, Experiencia_Laboral, Fecha, Contratos, Habilidades, Departamento, Beneficios, Reconocimientos, Puesto) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
+            String listaOSet;
+            insertStmt.setString(1, nombre);
+            insertStmt.setString(2, edad);
+            insertStmt.setString(3, String.valueOf(sexo));
+            insertStmt.setString(4, Nacionalidad);
+            insertStmt.setString(5, Identificacion);  
+            insertStmt.setString(6, direccion);
+            insertStmt.setString(7, telefono);
+            insertStmt.setString(8, correo);
+            insertStmt.setString(9, estadoCivil);
+            insertStmt.setString(10, escolaridad);
+            insertStmt.setString(11, profesion);
+            insertStmt.setString(12, iDdeEmpleado);
+            listaOSet = String.join(",", experienciaLaboral);
+            insertStmt.setString(13, listaOSet);
+            insertStmt.setString(14, fechaDeContratacion);
+
+            //listaOSet = String.join(",", contratos);
+            //falta un metodo toString en la clase Contrato para pasar los objetos Contrato a String
+            insertStmt.setString(15, "contrato generico");
+
+            listaOSet = String.join(",", habilidades);
+            insertStmt.setString(16, listaOSet);
+            insertStmt.setString(17, departamento);
+            listaOSet = String.join(",", beneficios);
+            insertStmt.setString(18, listaOSet);
+            listaOSet = String.join(",", reconocimientos);
+            insertStmt.setString(19, listaOSet);
+            insertStmt.setString(20, puesto);                                 
+            insertStmt.executeUpdate();
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        System.out.println("Empleado agregado a la base de datos exitosamente");
+    }
+
+    public void modificarEmpleado(String Identificacion){
+        //Metodo para modificar los datos de un Empleado en la tabla de la BD
+        //Los datos definidos son para pruebas
+        try(PreparedStatement stmt = connection.prepareStatement("UPDATE Empleados set Nombre = ? WHERE Identificacion = "+Identificacion)){
+            stmt.setString(1, "Pepito Grillo"); //De acuerdo a lo que se seleccione, el indice 
+                                                                //del setString cambia. Ejemplo: Si es la columna Nombre el indice es 1,
+                                                                //si es la columna Edad el indice es 2 y asi sucesivamente
+            stmt.executeUpdate();
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        System.out.println("Datos modificados exitosamente");
+    }
+
+    public void darBajaDeEmpleado(String Identificacion){
+        //Metodo para modificar los datos de un usuario en la tabla de la BD
+        //Los datos definidos son para pruebas
+        try(PreparedStatement stmt = connection.prepareStatement("DELETE FROM Empleados WHERE Identificacion = "+Identificacion)){            
+            stmt.executeUpdate();
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        System.out.println("Usuario eliminado exitosamente");
+    }
+
+    //////////////////////////////FIN DE METODOS ESPECIFICOS PARA EMPLEADOS//////////////////////////////
+
+    //////////////////////////////METODOS ESPECIFICOS PARA CONTRATOS//////////////////////////////
+
+    public Contrato obtenerContrato(String idContrato){
+        
+        if(!existeContrato(idContrato)){
+            System.out.print("Error, el contrato con identificacion "+idContrato+" no existe");
+            return null;
+        }
+        
+        Contrato contrato = new Contrato("", "", null, null, null, 0, null);
+        
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM datos WHERE ID_Contrato = "+idContrato);
+
+            while (rs.next()) {                
+                String joinedString;
+                ArrayList<String> lista = new ArrayList<>();
+                Salario salario = null; //falta crear una lectura de objeto de tablas especifica para salarios
+                HorarioLaboral horario = null; //falta crear una lectura de objeto de tablas especifica para horarios
+
+                contrato.setIdContrato(rs.getString("ID_Contrato"));
+                contrato.setTipoContrato(rs.getString("Tipo_Contrato"));
+                contrato.setFechaDeInicio(rs.getDate("Fecha_Inicio"));
+                contrato.setFechaFinal(rs.getDate("Fecha_Final"));
+                contrato.setSalario(salario);
+                contrato.setTiempoLibre(Integer.parseInt(rs.getString("Tiempo_Libre")));
+                contrato.setHorarioLaboral(horario);
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener los contratos: " + e.getMessage());
+        }
+
+        return null;
+    }
+
+    public boolean existeContrato(String idContrato){
+        //Metodo que valida si un contrato existe o no en una tabla de la BD
+        //Los valores que se pasan por los parametros estan de prueba solamente
+        boolean res = true;
+       
+        try (PreparedStatement stmt = connection.prepareStatement("SELECT COUNT(*) AS total FROM datos WHERE ID_Contrato = "+idContrato)) {
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    int total = rs.getInt("total");
+                    if (total == 0) {
+                        //Si no existe el usuario retorna falso
+                        res = false;
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return res;
+    }
+
+    public void crearTablaContratos(){
+        try (Statement stmt = connection.createStatement()) {
+            String sql = "CREATE TABLE IF NOT EXISTS Contratos (" +
+                "ID_Contrato VARCHAR(50), " +
+                "Tipo_Contrato VARCHAR(50), " +
+                "Fecha_Inicio DATE, " +
+                "Fecha_Final DATE, " +
+                "Salario LONGTEXT, " +
+                "Tiempo_Libre INT, " +
+                "Horario_Laboral LONGTEXT" +
+                ")";
+            stmt.execute(sql);
+        } catch (SQLException e) {
+            System.out.println("Error al crear la tabla contratos: " + e.getMessage());
+        }
+    }
+
+    public void darAltaContrato(String idContrato, String descripcion, Date fechaInicio, Date fechaFin, String idEmpleado) {
+        try (PreparedStatement stmt = connection.prepareStatement(
+            "INSERT INTO contratos (idContrato, descripcion, fechaInicio, fechaFin, idEmpleado) VALUES (?, ?, ?, ?, ?)")) {
+            
+            stmt.setString(1, idContrato);
+            stmt.setString(2, descripcion);
+            stmt.setDate(3, new java.sql.Date(fechaInicio.getTime())); //valor inicio de prueba
+            stmt.setDate(4, new java.sql.Date(fechaFin.getTime())); //valor final de prueba
+            stmt.setString(5, idEmpleado);
+    
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Error al dar de alta el contrato: " + e.getMessage());
+        }
+    }
+
+    public void darBajaContrato(String idContrato) {
+        try (PreparedStatement stmt = connection.prepareStatement(
+            "DELETE FROM contratos WHERE idContrato = "+idContrato)) {               
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Error al dar de baja el contrato: " + e.getMessage());
+        }
+    }
+    //////////////////////////////FIN DE METODOS ESPECIFICOS PARA CONTRATOS//////////////////////////////
+
+    ////////////////////////FIN DE METODOS RELATIVOS A LA BD/////////////////////////////////////////
+
+}

@@ -25,6 +25,7 @@ triunityhr\TriUnityHR.class
 triunityhr\model\Empresa.class
 triunityhr\view\Panel.class
 triunityhr\model\Pago.class
+triunityhr\BaseDeDatos.class
 triunityhr\model\Deduccion.class
 triunityhr\model\Formulario.class
 triunityhr\model\Salario.class
