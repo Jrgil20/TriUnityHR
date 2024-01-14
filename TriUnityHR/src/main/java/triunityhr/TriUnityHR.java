@@ -13,9 +13,11 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+import triunityhr.model.Bono;
 import triunityhr.model.Contrato;
 import triunityhr.model.Empleado;
 import triunityhr.model.Salario;
@@ -71,6 +73,8 @@ public class TriUnityHR extends Application {
             System.out.println("El Empleado con los datos dados ya existe en la base de datos");
         }
         else{
+
+            //prueba empleado
             //dataBase.darAltaEmpleado(nombre, Integer.toString(edad), sexo, Nacionalidad, Integer.toString(Identificacion), direccion, telefono, correo, estadoCivil, escolaridad, profesion, iDdeEmpleado, experienciaLaboral, fechaDeContratacion, contratos, habilidades, departamento, beneficios, reconocimientos, puesto);
             
             //prueba contrato
@@ -88,9 +92,25 @@ public class TriUnityHR extends Application {
                 System.out.println("El contrato con los datos dados ya existe en la base de datos");
             }
 
+            //prueba bono
+            Bono bono = dataBase.obtenerBono(iDdeEmpleado, "'Bono 1'");
+            if(bono != null)
+                System.out.println("El empleado con la identificacion 11111 tiene un bono de $"+bono.getMonto());
+             if(!dataBase.existeDatoEnTabla("Bonos","ID_Empleado",iDdeEmpleado) && !dataBase.existeDatoEnTabla("Bonos","Nombre","'Bono 1'")){
+                dataBase.darAltaBono(iDdeEmpleado, "Bono 1", 1234, "1/14/2024", false);                
+                bono = dataBase.obtenerBono(iDdeEmpleado, "Bono 1");
+            }
+            else{
+                System.out.println("El bono con los datos dados ya existe en la base de datos");
+            }
+
+
             //prueba salario
             Salario salario = dataBase.obtenerSalario("11111");
-            System.out.println("El empleado con la identificacion 11111 tiene un salario base de "+salario.getSalarioBase());
+            salario.setBonos(new HashSet<>());
+            salario.getBonos().add(bono);
+            if(salario != null)
+                System.out.println("El empleado con la identificacion 11111 tiene un salario base de "+salario.getSalarioBase());
             if(!dataBase.existeDatoEnTabla("Salarios","ID_Empleado",iDdeEmpleado))
                 dataBase.darAltaSalario(iDdeEmpleado, salario.getSalarioBase(), salario.getBonos(),salario.getDeducciones(),salario.getSalarioNeto());
             else{

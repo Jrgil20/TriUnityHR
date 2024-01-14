@@ -18,7 +18,10 @@ import triunityhr.model.Salario;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class BaseDeDatos {
 
@@ -29,6 +32,7 @@ public class BaseDeDatos {
         this.crearTablaEmpleados();
         this.crearTablaContratos();
         this.crearTablaSalario();
+        this.crearTablaBonos();
     }
 
     public Connection getConnection(){
@@ -421,7 +425,7 @@ public class BaseDeDatos {
     public Salario obtenerSalario(String ID_Empleado){
         
         if(!existeDatoEnTabla("Salarios","ID_Empleado",ID_Empleado)){
-            System.out.print("Error, el contrato con identificacion "+ID_Empleado+" no existe");
+            System.out.print("Error, el salario con identificacion "+ID_Empleado+" no existe");
             return null;
         }
 
@@ -432,10 +436,23 @@ public class BaseDeDatos {
             ResultSet rs = stmt.executeQuery("SELECT * FROM Salarios WHERE ID_Empleado = "+ID_Empleado);
 
             while (rs.next()) {                
-                Set<Bono> bonos = null; //falta
-                Set<Deduccion> deducciones = null;//falta
+                Set<Bono> bonos = new HashSet<>(); // fix: instantiate a HashSet object
+
+                Set<Deduccion> deducciones = null; // falta
 
                 salario.setSalarioBase(rs.getDouble("Salario_Basico"));
+
+                String lista = rs.getString("Bonificaciones");
+                if(lista != null){
+                    List<String> arrayList = new ArrayList<>(Arrays.asList(lista.split(",")));
+                    int i = 0;
+                    while(arrayList.get(0) != null){
+                        bonos.add(obtenerBono(ID_Empleado, arrayList.get(i)));
+                    }
+                }
+                else{
+                    bonos = null;
+                }
                 salario.setBonos(bonos);
                 salario.setDeducciones(deducciones);
                 salario.setSalarioNeto(rs.getDouble("Salario_Neto"));
@@ -469,7 +486,10 @@ public class BaseDeDatos {
             
             stmt.setString(1, idEmpleado);
             stmt.setDouble(2, salarioBasico);
-            stmt.setString(3, null); //->falta agregar
+            String nombresBonos = bonificaciones.stream()
+            .map(Bono::getNombre)
+            .collect(Collectors.joining(", "));
+            stmt.setString(3, nombresBonos);
             stmt.setString(4, null); //->falta agregar
             stmt.setDouble(5, salarioNeto);
 
@@ -479,7 +499,7 @@ public class BaseDeDatos {
         }
     }
 
-    public void modificarSalario(String columnName, String idEmpleado){
+    public void modificarSalario(String columnName, String idEmpleado, String newValue){
         //Metodo para modificar los datos del salario en la tabla de la BD
         
         int parameterIndex;
@@ -506,9 +526,9 @@ public class BaseDeDatos {
             }
 
             if(parameterIndex == 1 || parameterIndex == 3 || parameterIndex == 4)
-                stmt.setString(parameterIndex, "12345678");
+                stmt.setString(parameterIndex, newValue);
             else
-                stmt.setDouble(parameterIndex, 1234.4);
+                stmt.setDouble(parameterIndex, Double.parseDouble(newValue));
             stmt.executeUpdate();
         }
         catch(SQLException e){
@@ -518,6 +538,113 @@ public class BaseDeDatos {
     }
 
     //////////////////////////////FIN DE METODOS ESPECIFICOS PARA SALARIOS//////////////////////////////
+
+
+    //////////////////////////////METODOS ESPECIFICOS PARA BONOS//////////////////////////////
+    
+    public Bono obtenerBono(String ID_Empleado, String nombreBono){
+        
+        if(!existeDatoEnTabla("Bonos","ID_Empleado",ID_Empleado) ||
+        !existeDatoEnTabla("Bonos","Nombre",nombreBono)){
+            System.out.print("Error, el bono con identificacion "+ID_Empleado+" no existe");
+            return null;
+        }
+
+        Bono bono = new Bono("",0,"",false);
+
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Bonos WHERE ID_Empleado = "+ID_Empleado);
+
+            while (rs.next()) {                
+                bono.setNombre(rs.getString("Nombre"));
+                bono.setMonto(rs.getDouble("Monto"));
+                bono.setFechaDeEntrega(rs.getString("Fecha_De_Entrega"));
+                bono.setRecurrente(rs.getBoolean("Recurrente"));
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener los contratos: " + e.getMessage());
+        }
+
+        return bono;
+    }
+    
+    public void crearTablaBonos() {
+        try (Statement stmt = connection.createStatement()) {
+            String sql = "CREATE TABLE IF NOT EXISTS Bonos (" +
+                "ID_Empleado VARCHAR(255), " +
+                "Nombre VARCHAR(255), " +
+                "Monto DOUBLE, " +
+                "Fecha_De_Entrega VARCHAR(255), " +
+                "Recurrente BOOLEAN" +
+                ")";
+            stmt.execute(sql);
+        } catch (SQLException e) {
+            System.out.println("Error al crear la tabla Bonos: " + e.getMessage());
+        }
+    }
+    
+    public void darAltaBono(String idEmpleado, String nombre, double monto, String fechaDeEntrega,boolean recurrente) {
+        String sql = "INSERT INTO Bonos (ID_Empleado, Nombre, Monto, Fecha_De_Entrega, Recurrente) VALUES (?, ?, ?, ?, ?)";
+    
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, idEmpleado);
+            stmt.setString(2, nombre);
+            stmt.setDouble(3, monto);
+            stmt.setString(4, fechaDeEntrega);
+            stmt.setBoolean(5, recurrente);
+    
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Error al dar de alta el bono: " + e.getMessage());
+        }
+    }
+    
+    public void modificarBono(String columnName, String idEmpleado, String newValue){
+        //Metodo para modificar los datos del bono en la tabla de la BD
+        
+        int parameterIndex;
+
+        try(PreparedStatement stmt = connection.prepareStatement("UPDATE Salarios set "+columnName+" = ? WHERE ID_Empleado = "+idEmpleado)){
+            switch (columnName) {
+                case "ID_Empleado":
+                    parameterIndex = 1;
+                    break;
+                case "Nombre":
+                    parameterIndex = 2;
+                    break;
+                case "Monto":
+                    parameterIndex = 3;
+                    break;
+                case "Fecha_De_Entrega":
+                    parameterIndex = 4;
+                    break;
+                case "Recurrente":
+                    parameterIndex = 5;
+                    break;
+                default:
+                    throw new IllegalArgumentException("Invalid column name: " + columnName);
+            }
+
+            if(parameterIndex == 1 || parameterIndex == 2 || parameterIndex == 4)
+                stmt.setString(parameterIndex, newValue);
+            else if(parameterIndex == 3)
+                stmt.setDouble(parameterIndex, Double.parseDouble(newValue));
+            else
+                if(newValue == "f")
+                    stmt.setBoolean(parameterIndex,false);
+                else
+                    stmt.setBoolean(parameterIndex, true);
+            stmt.executeUpdate();
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        System.out.println("Datos modificados exitosamente");
+    }
+
+    //////////////////////////////FIN DE METODOS ESPECIFICOS PARA BONOS//////////////////////////////
+
 
     ////////////////////////FIN DE METODOS RELATIVOS A LA BD/////////////////////////////////////////
 
