@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
 
 public class BaseDeDatos {
 
-    private Connection connection;
+    private Connection connection; 
 
     public BaseDeDatos(String host, String dbName, String user, String password, int port){
         this.conectarBD(host, dbName, user, password, port);

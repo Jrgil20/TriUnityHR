@@ -10,6 +10,7 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -82,6 +83,10 @@ public class TriUnityHR extends Application {
             //dataBase.darAltaEmpleado(nombre, Integer.toString(edad), sexo, Nacionalidad, Integer.toString(Identificacion), direccion, telefono, correo, estadoCivil, escolaridad, profesion, iDdeEmpleado, experienciaLaboral, fechaDeContratacion, contratos, habilidades, departamento, beneficios, reconocimientos, puesto);
             Empleado empleado = dataBase.obtenerEmpleado("'"+iDdeEmpleado+"'");
             System.out.println("El nombre de este empleado es: "+empleado.getNombre());
+
+
+
+
             /*
             //prueba contrato
             Date fechaActual = new Date();
@@ -175,6 +180,25 @@ public class TriUnityHR extends Application {
         //dataBase.agruparTabla("Profesion", "Profesion", "Empleados");
         //dataBase.modificarEmpleado(Integer.toString(Identificacion));
         //dataBase.darBajaEnUnaTabla("Empleados","Identificacion",Integer.toString(Identificacion));
+
+
+        // Ruta del archivo de salida
+        String outputFile = ".\\export.sql";
+        // Nombre de la base de datos
+        String databaseName = "test";
+        // Usuario de la base de datos
+        String username = "root";
+        // Contraseña de la base de datos
+        String password = "admin";
+        // Comando para ejecutar mysqldump
+        String command = "mysqldump -u " + username + " -p" + password + " " + databaseName + " > " + outputFile;
+        try {
+            // Ejecutar el comando usando el proceso de tiempo de ejecución
+            Runtime.getRuntime().exec(new String[] {"cmd.exe", "/c", command});
+            System.out.println("Base de datos exportada exitosamente");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
         //////////////////////////fin prueba de BD///////////////////////////////////////////////
         
