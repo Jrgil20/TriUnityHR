@@ -313,6 +313,14 @@ public class GestionRH implements Employee, Initializable {
     @FXML
     public void handleModifyButtonAction(ActionEvent actionEvent) {
         Empleado empleadoSeleccionado = tabla.getSelectionModel().getSelectedItem();
+        if (empleadoSeleccionado == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Error al modificar el empleado");
+            alert.setContentText("No se ha seleccionado ningún empleado");
+            alert.showAndWait();
+            return;
+        }
         try {
             Stage stage = new Stage();
             FXMLLoader loader = new FXMLLoader();

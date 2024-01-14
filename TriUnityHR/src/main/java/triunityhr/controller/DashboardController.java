@@ -43,6 +43,20 @@ public class DashboardController implements Initializable {
         @FXML
         private Pane panelAnalisis;
 
+        // Controladores de los paneles
+        @FXML
+        private ResumenControl panelResumenController;
+        @FXML
+        private GestionRH panelEmpleadosController;
+        @FXML
+        private ReclutarController panelReclutarController;
+        @FXML
+        private TalentManagement panelTalentoController;
+        @FXML
+        private ExperienciaController panelExperienciaController;
+        @FXML
+        private AnalisisRH panelAnalisisController;
+
         @FXML
         private void handleButtonAction(ActionEvent event) {
                 if (event.getSource() == btnResumen) {
@@ -57,12 +71,14 @@ public class DashboardController implements Initializable {
                 } else if (event.getSource() == btnTalento) {
                         estilosBotonSeleccionado(btnTalento);
                         mostrarPanel(panelTalento);
+                        panelTalentoController.initializeComboBoxDepartamentos();
                 } else if (event.getSource() == btnExperiencia) {
                         estilosBotonSeleccionado(btnExperiencia);
                         mostrarPanel(panelExperiencia);
                 } else if (event.getSource() == btnAnalisis) {
                         estilosBotonSeleccionado(btnAnalisis);
                         mostrarPanel(panelAnalisis);
+                        panelAnalisisController.initializeComboBoxDepartamentos();
                 }
         }
 

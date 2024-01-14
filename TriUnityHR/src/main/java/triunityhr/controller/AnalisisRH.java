@@ -44,13 +44,13 @@ public class AnalisisRH implements Employee, Initializable {
     @FXML
     Button rButton;
 
-    private void initializeComboBoxDepartamentos() {
+    public void initializeComboBoxDepartamentos() {
         Set<Departamento> listaDepartamentos = TriUnityHR.empresa.getListaDepartamentos();
         Set<String> listaNombresDepartamentos = new HashSet<>();
         for (Departamento departamento : listaDepartamentos) {
             listaNombresDepartamentos.add(departamento.getNombreDepartamento());
         }
-        comboBoxElegirDepartamento.getItems().addAll(listaNombresDepartamentos);
+        comboBoxElegirDepartamento.getItems().setAll(listaNombresDepartamentos);
     }
 
     private Departamento elegirDepartamento(Empresa empresa, String idDepartamento) {
@@ -142,6 +142,11 @@ public class AnalisisRH implements Employee, Initializable {
     public void cargarGraficos(javafx.event.ActionEvent actionEvent) {
         Random rand = new Random();
 
+        // Limpiar los datos de los gráficos
+        graficoBonos.getData().clear();
+        graficoDeducciones.getData().clear();
+        graficoAsistencias.getData().clear();
+
         XYChart.Series set1 = new XYChart.Series<>();
         set1.getData().add(new XYChart.Data("Enero", rand.nextInt(50000)));
         set1.getData().add(new XYChart.Data("Mayo", rand.nextInt(50000)));
@@ -159,9 +164,5 @@ public class AnalisisRH implements Employee, Initializable {
         set3.getData().add(new XYChart.Data(12, rand.nextInt(60)));
         set3.getData().add(new XYChart.Data(43, rand.nextInt(60)));
         graficoAsistencias.getData().addAll(set3);
-    }
-
-    public void reloadButton(ActionEvent actionEvent) {
-        initializeComboBoxDepartamentos();
     }
 }

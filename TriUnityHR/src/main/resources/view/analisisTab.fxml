@@ -9,7 +9,6 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.text.Font?>
 
 <AnchorPane fx:id="panelAnalisis" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0" style="-fx-background-color: FBFBFB;" stylesheets="@main.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="triunityhr.controller.AnalisisRH">
     <children>
@@ -48,10 +47,5 @@
         <Label layoutX="16.0" layoutY="264.0" style="-fx-font-size: 14;" styleClass="buscarLabel" text="Bonos" />
         <Label layoutX="329.0" layoutY="264.0" style="-fx-font-size: 14;" styleClass="buscarLabel" text="Deducciones" />
       <Button disable="true" layoutX="240.0" layoutY="42.0" mnemonicParsing="false" prefHeight="34.0" prefWidth="213.0" styleClass="btnLogin" text="Planificar Contratacion" textFill="WHITE" />
-      <Button fx:id="rButton" layoutX="617.0" layoutY="15.0" mnemonicParsing="false" onAction="#reloadButton" prefHeight="0.0" prefWidth="0.0" text="r">
-         <font>
-            <Font size="4.0" />
-         </font>
-      </Button>
     </children>
 </AnchorPane>

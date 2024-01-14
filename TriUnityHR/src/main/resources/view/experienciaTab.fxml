@@ -7,7 +7,7 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
-<AnchorPane stylesheets="@main.css" fx:id="panelExperiencia" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0" style="-fx-background-color: FBFBFB;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane stylesheets="@main.css" fx:id="panelExperiencia" layoutX="150.0" layoutY="40.0" prefHeight="460.0" prefWidth="650.0" style="-fx-background-color: FBFBFB;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="triunityhr.controller.ExperienciaController">
     <children>
         <Label styleClass="tituloPanelDashboard" text="Experiencia" textFill="#001f70">
             <padding>
