@@ -64,9 +64,12 @@ public class TriUnityHR extends Application {
         ArrayList<String> reconocimientos = new ArrayList<String>();
         reconocimientos.add("reconocimiento 1");
         reconocimientos.add("reconocimiento 2");
-        String puesto = "Jefe de Recursos Humanos";    
+        String puesto = "Jefe de Recursos Humanos";
            
         //////////////////////////prueba de BD///////////////////////////////////////////////////
+
+        crearDB("test");
+
         if(existeUsuario(Integer.toString(Identificacion))){
             System.out.println("El usuario con los datos dados ya existe en la base de datos");
         }
@@ -85,6 +88,50 @@ public class TriUnityHR extends Application {
     }
 
     ////////////////////////METODOS RELATIVOS A LA BD////////////////////////////////////////////
+
+    public static boolean databaseExists(String dbName) {
+
+
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery("SHOW DATABASES");
+            while (rs.next()) {
+                //Verifica el nombre de todas las bases de datos que existen
+                if (rs.getString(1).equals(dbName)) {
+                    //Retorna verdadero si al menos una base de datos coincide con el nombre indicado
+                    return true;
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al verificar la existencia de la base de datos: " + e.getMessage());
+        }
+        //Retorna false si ninguna base de datos coincide con el nombre indicado
+        return false;
+    }
+
+    public static void crearDB(String dbName){    
+        
+        
+        //Verificar si ya existe una base de datos con el nombre indicado
+        if (databaseExists(dbName)) {
+            System.out.println("La base de datos ya existe");
+            return;
+        }
+
+        // Establecer la conexión con la base de datos
+        try {
+            // Crear un objeto Statement para ejecutar sentencias SQL
+            Statement stmt = connection.createStatement();
+            // Crear la base de datos
+            String sql = "CREATE DATABASE " + dbName;
+            stmt.executeUpdate(sql);        
+            // Mostrar un mensaje de éxito
+            System.out.println("Base de datos creada con éxito");
+        } catch (SQLException e) {
+            // Mostrar un mensaje de error
+            System.out.println("Error al crear la base de datos: " + e.getMessage());
+        }
+    }
 
     public static void conectarBD(){
         //Metodo para conectar la base de datos con el programa
