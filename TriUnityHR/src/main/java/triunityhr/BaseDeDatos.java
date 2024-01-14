@@ -33,6 +33,7 @@ public class BaseDeDatos {
         this.crearTablaContratos();
         this.crearTablaSalario();
         this.crearTablaBonos();
+        this.crearTablaDeducciones();
     }
 
     public Connection getConnection(){
@@ -308,9 +309,14 @@ public class BaseDeDatos {
             insertStmt.setString(13, listaOSet);
             insertStmt.setString(14, fechaDeContratacion);
 
-            //listaOSet = String.join(",", contratos);
-            //falta un metodo toString en la clase Contrato para pasar los objetos Contrato a String
-            insertStmt.setString(15, "contrato generico");
+            if(contratos != null){
+                String idsContratos = contratos.stream()
+                .map(Contrato::getIdContrato)
+                .collect(Collectors.joining(", "));
+                insertStmt.setString(15, idsContratos);
+            }
+            else
+                insertStmt.setString(15, null);
 
             listaOSet = String.join(",", habilidades);
             insertStmt.setString(16, listaOSet);
@@ -400,7 +406,7 @@ public class BaseDeDatos {
         }
     }
 
-    public void darAltaContrato(String idContrato, String tipoContrato, Date fechaInicio, Date fechaFin, Salario salario, int tiempoLibre, HorarioLaboral horario) {
+    public void darAltaContrato(String idContrato, String tipoContrato, Date fechaInicio, Date fechaFin, String idEmpleadoSalario, int tiempoLibre, HorarioLaboral horario) {
         try (PreparedStatement stmt = connection.prepareStatement(
             "INSERT INTO contratos (ID_Contrato, Tipo_Contrato, Fecha_Inicio, Fecha_Final, Salario, Tiempo_Libre, Horario_Laboral) VALUES (?, ?, ?, ?, ?, ?, ?)")) {
             
@@ -408,7 +414,7 @@ public class BaseDeDatos {
             stmt.setString(2, tipoContrato);
             stmt.setDate(3, new java.sql.Date(fechaInicio.getTime())); //valor inicio de prueba
             stmt.setDate(4, new java.sql.Date(fechaFin.getTime())); //valor final de prueba
-            stmt.setString(5, null); //-> por terminar
+            stmt.setString(5, idEmpleadoSalario); //-> por terminar
             stmt.setInt(6, tiempoLibre);
             stmt.setString(7, null); //-> falta
     
@@ -436,9 +442,9 @@ public class BaseDeDatos {
             ResultSet rs = stmt.executeQuery("SELECT * FROM Salarios WHERE ID_Empleado = "+ID_Empleado);
 
             while (rs.next()) {                
-                Set<Bono> bonos = new HashSet<>(); // fix: instantiate a HashSet object
+                Set<Bono> bonos = new HashSet<>();
 
-                Set<Deduccion> deducciones = null; // falta
+                Set<Deduccion> deducciones = new HashSet<>();
 
                 salario.setSalarioBase(rs.getDouble("Salario_Basico"));
 
@@ -446,14 +452,28 @@ public class BaseDeDatos {
                 if(lista != null){
                     List<String> arrayList = new ArrayList<>(Arrays.asList(lista.split(",")));
                     int i = 0;
-                    while(arrayList.get(0) != null){
-                        bonos.add(obtenerBono(ID_Empleado, arrayList.get(i)));
+                    while(i < arrayList.size()){
+                        bonos.add(obtenerBono(ID_Empleado, "'"+arrayList.get(i)+"'"));
+                        i++;
                     }
                 }
                 else{
                     bonos = null;
                 }
                 salario.setBonos(bonos);
+                
+                lista = rs.getString("Deducciones");
+                if(lista != null){
+                    List<String> arrayList = new ArrayList<>(Arrays.asList(lista.split(",")));
+                    int i = 0;
+                    while(i < arrayList.size()){
+                        deducciones.add(obtenerDeduccion(ID_Empleado, "'"+arrayList.get(i)+"'"));
+                        i++;
+                    }
+                }
+                else{
+                    deducciones = null;
+                }
                 salario.setDeducciones(deducciones);
                 salario.setSalarioNeto(rs.getDouble("Salario_Neto"));
             }
@@ -486,11 +506,23 @@ public class BaseDeDatos {
             
             stmt.setString(1, idEmpleado);
             stmt.setDouble(2, salarioBasico);
-            String nombresBonos = bonificaciones.stream()
-            .map(Bono::getNombre)
-            .collect(Collectors.joining(", "));
-            stmt.setString(3, nombresBonos);
-            stmt.setString(4, null); //->falta agregar
+            if(bonificaciones != null){
+                String nombresBonos = bonificaciones.stream()
+                .map(Bono::getNombre)
+                .collect(Collectors.joining(", "));
+                stmt.setString(3, nombresBonos);
+            }
+            else
+                stmt.setString(3, null);
+            
+            if (deducciones != null) {
+                String nombresDeducciones = deducciones.stream()
+                .map(Deduccion::getNombre)
+                .collect(Collectors.joining(", "));
+                stmt.setString(4, nombresDeducciones);
+            }          
+            else
+                stmt.setString(4, null);  
             stmt.setDouble(5, salarioNeto);
 
             stmt.executeUpdate();
@@ -526,9 +558,9 @@ public class BaseDeDatos {
             }
 
             if(parameterIndex == 1 || parameterIndex == 3 || parameterIndex == 4)
-                stmt.setString(parameterIndex, newValue);
+                stmt.setString(1, newValue);
             else
-                stmt.setDouble(parameterIndex, Double.parseDouble(newValue));
+                stmt.setDouble(1, Double.parseDouble(newValue));
             stmt.executeUpdate();
         }
         catch(SQLException e){
@@ -605,7 +637,7 @@ public class BaseDeDatos {
         
         int parameterIndex;
 
-        try(PreparedStatement stmt = connection.prepareStatement("UPDATE Salarios set "+columnName+" = ? WHERE ID_Empleado = "+idEmpleado)){
+        try(PreparedStatement stmt = connection.prepareStatement("UPDATE Bonos set "+columnName+" = ? WHERE ID_Empleado = "+idEmpleado)){
             switch (columnName) {
                 case "ID_Empleado":
                     parameterIndex = 1;
@@ -627,14 +659,14 @@ public class BaseDeDatos {
             }
 
             if(parameterIndex == 1 || parameterIndex == 2 || parameterIndex == 4)
-                stmt.setString(parameterIndex, newValue);
+                stmt.setString(1, newValue);
             else if(parameterIndex == 3)
-                stmt.setDouble(parameterIndex, Double.parseDouble(newValue));
+                stmt.setDouble(1, Double.parseDouble(newValue));
             else
                 if(newValue == "f")
-                    stmt.setBoolean(parameterIndex,false);
+                    stmt.setBoolean(1,false);
                 else
-                    stmt.setBoolean(parameterIndex, true);
+                    stmt.setBoolean(1, true);
             stmt.executeUpdate();
         }
         catch(SQLException e){
@@ -645,6 +677,109 @@ public class BaseDeDatos {
 
     //////////////////////////////FIN DE METODOS ESPECIFICOS PARA BONOS//////////////////////////////
 
+
+
+    //////////////////////////////METODOS ESPECIFICOS PARA DEDUCCIONES//////////////////////////////
+    public Deduccion obtenerDeduccion(String ID_Empleado, String nombreDeduccion){
+        
+        if(!existeDatoEnTabla("Deducciones","ID_Empleado",ID_Empleado) ||
+        !existeDatoEnTabla("Deducciones","Nombre",nombreDeduccion)){
+            System.out.print("Error, la deduccion con identificacion "+ID_Empleado+" no existe");
+            return null;
+        }
+
+        Deduccion deduccion = new Deduccion("","",0,0);
+
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Deducciones WHERE ID_Empleado = "+ID_Empleado);
+
+            while (rs.next()) {                
+                deduccion.setNombre(rs.getString("Nombre"));
+                deduccion.setTipo(rs.getString("Tipo"));
+                deduccion.setPorcentaje(rs.getInt("Porcentaje"));
+                deduccion.setMontoFijo(rs.getDouble("Monto_Fijo"));
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener los contratos: " + e.getMessage());
+        }
+
+        return deduccion;
+    }
+
+    public void crearTablaDeducciones(){
+        try (Statement stmt = connection.createStatement()) {
+            String sql = "CREATE TABLE IF NOT EXISTS Deducciones (" +
+                "ID_Empleado VARCHAR(255), " +
+                "Nombre VARCHAR(255), " +
+                "Tipo VARCHAR(255), " +
+                "Porcentaje INT, " +
+                "Monto_Fijo DOUBLE" +
+                ")";
+            stmt.execute(sql);
+        } catch (SQLException e) {
+            System.out.println("Error al crear la tabla Deducciones: " + e.getMessage());
+        }
+    }
+
+    public void darAltaDeduccion(String idEmpleado, String nombre, String tipo, int porcentaje, double montoFijo) {
+        String sql = "INSERT INTO Deducciones (ID_Empleado, Nombre, Tipo, Porcentaje, Monto_Fijo) VALUES (?, ?, ?, ?, ?)";
+    
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, idEmpleado);
+            stmt.setString(2, nombre);
+            stmt.setString(3, tipo);
+            stmt.setInt(4, porcentaje);
+            stmt.setDouble(5, montoFijo);
+    
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Error al dar de alta la deduccion: " + e.getMessage());
+        }
+    }
+
+    public void modificarDeduccion(String columnName, String idEmpleado, String newValue){
+        //Metodo para modificar los datos del bono en la tabla de la BD
+        
+        int parameterIndex;
+
+        try(PreparedStatement stmt = connection.prepareStatement("UPDATE Deducciones set "+columnName+" = ? WHERE ID_Empleado = "+idEmpleado)){
+            switch (columnName) {
+                case "ID_Empleado":
+                    parameterIndex = 1;
+                    break;
+                case "Nombre":
+                    parameterIndex = 2;
+                    break;
+                case "Tipo":
+                    parameterIndex = 3;
+                    break;
+                case "Porcentaje":
+                    parameterIndex = 4;
+                    break;
+                case "Monto_Fijo":
+                    parameterIndex = 5;
+                    break;
+                default:
+                    throw new IllegalArgumentException("Invalid column name: " + columnName);
+            }
+
+            if(parameterIndex == 1 || parameterIndex == 2 || parameterIndex == 3)
+                stmt.setString(1, newValue);
+            else if(parameterIndex == 4)
+                stmt.setInt(1, Integer.parseInt(newValue));
+            else{
+                stmt.setDouble(1, Double.parseDouble(newValue));
+            }
+            stmt.executeUpdate();
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        System.out.println("Datos modificados exitosamente");
+    }
+
+    //////////////////////////////FIN DE METODOS ESPECIFICOS PARA DEDUCCIONES//////////////////////////////
 
     ////////////////////////FIN DE METODOS RELATIVOS A LA BD/////////////////////////////////////////
 

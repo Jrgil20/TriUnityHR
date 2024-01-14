@@ -16,9 +16,11 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import triunityhr.model.Bono;
 import triunityhr.model.Contrato;
+import triunityhr.model.Deduccion;
 import triunityhr.model.Empleado;
 import triunityhr.model.Salario;
 import triunityhr.BaseDeDatos;
@@ -52,7 +54,7 @@ public class TriUnityHR extends Application {
         experienciaLaboral.add("exp 1");
         experienciaLaboral.add("exp 2");
         String fechaDeContratacion = "25/12/2023";
-        Set<Contrato> contratos = null;
+        Set<Contrato> contratos = new HashSet<>();
         ArrayList<String> habilidades = new ArrayList<String>();
         habilidades.add("habilidad 1");
         habilidades.add("habilidad 2");
@@ -83,14 +85,7 @@ public class TriUnityHR extends Application {
             calendar.set(Calendar.YEAR, 2025);
             calendar.set(Calendar.MONTH, Calendar.JANUARY);
             calendar.set(Calendar.DAY_OF_MONTH, 14);
-            Date fechaFinal = calendar.getTime();
-            Contrato contrato = new Contrato("123456", "tipo x", fechaActual, fechaFinal, null, 5, null);
-            
-            if(!dataBase.existeDatoEnTabla("Contratos","ID_Contrato",contrato.getIdContrato()))
-                dataBase.darAltaContrato(contrato.getIdContrato(), contrato.getTipoContrato(), contrato.getFechaDeInicio(), contrato.getFechaFinal(), contrato.getSalario(), contrato.getTiempoLibre(),contrato.getHorarioLaboral());
-            else{
-                System.out.println("El contrato con los datos dados ya existe en la base de datos");
-            }
+            Date fechaFinal = calendar.getTime();            
 
             //prueba bono
             Bono bono = dataBase.obtenerBono(iDdeEmpleado, "'Bono 1'");
@@ -104,18 +99,50 @@ public class TriUnityHR extends Application {
                 System.out.println("El bono con los datos dados ya existe en la base de datos");
             }
 
+            //prueba deduccion
+            Deduccion deduccion = dataBase.obtenerDeduccion(iDdeEmpleado, "'Deduccion 1'");
+            if(deduccion != null)
+                System.out.println("El empleado con la identificacion 11111 tiene una deduccion de %"+deduccion.getPorcentaje());
+             if(!dataBase.existeDatoEnTabla("Deducciones","ID_Empleado",iDdeEmpleado) && !dataBase.existeDatoEnTabla("Deducciones","Nombre","'Deduccion 1'")){
+                dataBase.darAltaDeduccion(iDdeEmpleado, "Deduccion 1", "tipo 1", 10, 4);                
+                deduccion = dataBase.obtenerDeduccion(iDdeEmpleado, "'Deduccion 1'");
+            }
+            else{
+                System.out.println("El deduccion con los datos dados ya existe en la base de datos");
+            }
 
-            //prueba salario
-            Salario salario = dataBase.obtenerSalario("11111");
-            salario.setBonos(new HashSet<>());
-            salario.getBonos().add(bono);
+
+            //prueba salario            
+            Salario salario = dataBase.obtenerSalario("'11111'");
+            if(salario != null){
+                salario.setBonos(new HashSet<>());
+                salario.getBonos().add(bono);
+                salario.setDeducciones(new HashSet<>());
+                salario.getDeducciones().add(deduccion);
+            }
             if(salario != null)
                 System.out.println("El empleado con la identificacion 11111 tiene un salario base de "+salario.getSalarioBase());
-            if(!dataBase.existeDatoEnTabla("Salarios","ID_Empleado",iDdeEmpleado))
-                dataBase.darAltaSalario(iDdeEmpleado, salario.getSalarioBase(), salario.getBonos(),salario.getDeducciones(),salario.getSalarioNeto());
+            if(!dataBase.existeDatoEnTabla("Salarios","ID_Empleado",iDdeEmpleado))                
+                dataBase.darAltaSalario(iDdeEmpleado, 0, null,null,0);
             else{
-                System.out.println("El salario con los datos dados ya existe en la base de datos");
+                String nombresBonos = salario.getBonos().stream()
+                .map(Bono::getNombre)
+                .collect(Collectors.joining(", "));
+                dataBase.modificarSalario("Bonificaciones", iDdeEmpleado, nombresBonos);
+                String nombresDeducciones = salario.getDeducciones().stream()
+                .map(Deduccion::getNombre)
+                .collect(Collectors.joining(", "));
+                dataBase.modificarSalario("Deducciones", iDdeEmpleado, nombresDeducciones);
             }
+
+            Contrato contrato = new Contrato("123456", "tipo x", fechaActual, fechaFinal, dataBase.obtenerSalario(iDdeEmpleado), 5, null);
+            contratos.add(contrato);
+            if(!dataBase.existeDatoEnTabla("Contratos","ID_Contrato",contrato.getIdContrato()))
+                dataBase.darAltaContrato(contrato.getIdContrato(), contrato.getTipoContrato(), contrato.getFechaDeInicio(), contrato.getFechaFinal(), iDdeEmpleado, contrato.getTiempoLibre(),contrato.getHorarioLaboral());
+            else{
+                System.out.println("El contrato con los datos dados ya existe en la base de datos");
+            }
+
         }
         //dataBase.ordenarTabla("Empleados","Nombre","ASC");
         //dataBase.agruparTabla("Profesion", "Profesion", "Empleados");
