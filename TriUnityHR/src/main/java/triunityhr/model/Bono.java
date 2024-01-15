@@ -14,7 +14,7 @@ public class Bono {
         this.fechaDeEntrega = fechaDeEntrega;
         this.recurrente = recurrente;
     }
-    
+
     public Bono(String nombre, double monto, String fechaDeEntrega) {
         this.nombre = nombre;
         this.monto = monto;

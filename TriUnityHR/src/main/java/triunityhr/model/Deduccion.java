@@ -30,7 +30,6 @@ public class Deduccion {
         this.porcentaje = porcentaje;
         this.montoFijo = 0;
     }
-    
 
     // Getters
     public String getNombre() {

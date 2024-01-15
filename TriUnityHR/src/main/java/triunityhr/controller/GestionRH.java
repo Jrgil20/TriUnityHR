@@ -288,7 +288,6 @@ public class GestionRH implements Employee, Initializable {
             for (Departamento departamento : TriUnityHR.empresa.getListaDepartamentos()) {
                 if (departamento.getNombreDepartamento().equals(nombreDepartamento)) {
                     Alert alert = new Alert(Alert.AlertType.ERROR);
-                    alert.setTitle("Error");
                     alert.setHeaderText("Error al crear el departamento");
                     alert.setContentText("El nombre del departamento ya existe");
                     alert.showAndWait();
@@ -308,8 +307,8 @@ public class GestionRH implements Employee, Initializable {
     }
 
     /*
-    * Si el usuario presiona el botón de modificar, se abre una ventana emergente
-    * */
+     * Si el usuario presiona el botón de modificar, se abre una ventana emergente
+     */
     @FXML
     public void handleModifyButtonAction(ActionEvent actionEvent) {
         Empleado empleadoSeleccionado = tabla.getSelectionModel().getSelectedItem();

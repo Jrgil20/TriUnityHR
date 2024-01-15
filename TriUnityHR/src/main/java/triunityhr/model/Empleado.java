@@ -53,15 +53,15 @@ public class Empleado extends Persona {
     }
 
     public Empleado(String nombre, int edad, char sexo, String nacionalidad,
-                    int identificacion,
-                    String direccion, String telefono, String correo,
-                    String estadoCivil, String escolaridad,
-                    String profesion, String iDdeEmpleado,
-                    ArrayList<String> experienciaLaboral,
-                    String fechaDeContratacion,
-                    ArrayList<String> habilidades,
-                    String departamento, ArrayList<String> beneficios,
-                    ArrayList<String> reconocimientos, String puesto, String estadoContratacion) {
+            int identificacion,
+            String direccion, String telefono, String correo,
+            String estadoCivil, String escolaridad,
+            String profesion, String iDdeEmpleado,
+            ArrayList<String> experienciaLaboral,
+            String fechaDeContratacion,
+            ArrayList<String> habilidades,
+            String departamento, ArrayList<String> beneficios,
+            ArrayList<String> reconocimientos, String puesto, String estadoContratacion) {
 
         // Llama al constructor de la clase padre Persona
         super(nombre, edad, sexo, nacionalidad, identificacion,
@@ -81,18 +81,18 @@ public class Empleado extends Persona {
     }
 
     public Empleado(String nombre, int edad, char sexo, String nacionalidad,
-        int identificacion,
-        String direccion, String telefono, String correo,
-        String estadoCivil, String escolaridad,
-        String profesion, String iDdeEmpleado,
-        String fechaDeContratacion,
-        String departamento,
-        String puesto) {
+            int identificacion,
+            String direccion, String telefono, String correo,
+            String estadoCivil, String escolaridad,
+            String profesion, String iDdeEmpleado,
+            String fechaDeContratacion,
+            String departamento,
+            String puesto) {
 
         // Llama al constructor de la clase padre Persona
         super(nombre, edad, sexo, nacionalidad, identificacion,
-            direccion, telefono, correo,
-            estadoCivil, escolaridad, profesion);
+                direccion, telefono, correo,
+                estadoCivil, escolaridad, profesion);
 
         this.iDdeEmpleado = iDdeEmpleado;
         this.experienciaLaboral = new ArrayList<>(); // Load an empty ArrayList
@@ -232,7 +232,6 @@ public class Empleado extends Persona {
     }
 
     // Métodos
-
 
     // Método para registrar la entrada de un empleado
     public void registrarEntradaSalida(boolean esEntrada) {

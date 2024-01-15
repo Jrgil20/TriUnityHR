@@ -12,10 +12,10 @@ public class Departamento {
     private Set<Empleado> listaEmpleados;
 
     private Gerente jefeDepartamento;
-     
+
     // Constructor
-    public Departamento(String nombreDepartamento, Departamento dependeDe, 
-    String idDepartamento, String[] contacto, Gerente jefeDepartamento) {
+    public Departamento(String nombreDepartamento, Departamento dependeDe,
+            String idDepartamento, String[] contacto, Gerente jefeDepartamento) {
         this.nombreDepartamento = nombreDepartamento;
         this.dependeDe = dependeDe;
         this.idDepartamento = idDepartamento;
@@ -25,7 +25,7 @@ public class Departamento {
     }
 
     // constructor con nombre y id
-    public Departamento(String nombreDepartamento,String idDepartamento) {
+    public Departamento(String nombreDepartamento, String idDepartamento) {
         this.nombreDepartamento = nombreDepartamento;
         this.dependeDe = null;
         this.idDepartamento = idDepartamento;
@@ -93,20 +93,20 @@ public class Departamento {
         this.jefeDepartamento = jefeDepartamento;
     }
 
-    //Métodos de la clase
-    
-    //Método para agregar un empleado a la lista
+    // Métodos de la clase
+
+    // Método para agregar un empleado a la lista
     public void agregarEmpleado(Empleado empleado) {
         listaEmpleados.add(empleado);
     }
 
-    //Método para eliminar un empleado de la lista
+    // Método para eliminar un empleado de la lista
     public void eliminarEmpleado(Empleado empleado) {
         listaEmpleados.remove(empleado);
     }
-  
 
-    //Método para buscar un empleado en la lista según su ID, se necesita el ID del empleado
+    // Método para buscar un empleado en la lista según su ID, se necesita el ID del
+    // empleado
     public Empleado buscarEmpleadoPorId(String idEmpleado) {
         for (Empleado empleado : listaEmpleados) {
             if (empleado.getIDdeEmpleado().equals(idEmpleado)) {
@@ -117,7 +117,9 @@ public class Departamento {
     }
 
     /**
-     * Método para buscar un empleado en la lista según su identificación, se necesita la identificación del empleado
+     * Método para buscar un empleado en la lista según su identificación, se
+     * necesita la identificación del empleado
+     * 
      * @param identificacion
      * @return
      */
@@ -129,5 +131,5 @@ public class Departamento {
         }
         return null;
     }
-  
+
 }

@@ -296,6 +296,7 @@ public class TalentManagement implements Employee, Initializable {
         // Agrega el empleado a la lista
         tabla.setItems(datos);
     }
+
     @FXML
     public void handleSelectDepartament(ActionEvent actionEvent) {
         actualizarTabla();
@@ -344,6 +345,5 @@ public class TalentManagement implements Employee, Initializable {
         fieldSalario.setText("1232.32");
         fieldCorreo.setText(empleado.getCorreo());
     }
-
 
 }

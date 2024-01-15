@@ -9,7 +9,7 @@ public class Solicitud {
     private Date fecha;
     private String estado;
     private String motivo;
-    
+
     // Constructor
     public Solicitud(int id, String tipo, Date fecha, String estado, String motivo) {
         this.id = id;
@@ -67,10 +67,10 @@ public class Solicitud {
     public void setMotivo(String motivo) {
         this.motivo = motivo;
     }
-    
+
     // Métodos
-    
-    //Método para marcar el estado de la solicitud
+
+    // Método para marcar el estado de la solicitud
     public void marcarEstado(String estado, String motivo) {
         if (estado.equals("aprobado")) {
             this.estado = estado;
