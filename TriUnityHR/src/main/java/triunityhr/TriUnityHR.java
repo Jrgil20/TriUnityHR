@@ -43,7 +43,7 @@ import triunityhr.BaseDeDatos;
 public class TriUnityHR extends Application {
 
     private static BaseDeDatos dataBase = new BaseDeDatos("localhost", "test", "root", "admin", 3306);
-
+    public static Empresa empresa = new Empresa();
     public static void main(String[] args) throws SQLException {
 
         // valores de prueba para ingresar en la BD
@@ -236,22 +236,6 @@ public class TriUnityHR extends Application {
         ////////////////////////// BD///////////////////////////////////////////////
 
         launch(args);
-    }
-
-    @Override
-    public void start(Stage stage) throws IOException {
-        try {
-            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/view/login.fxml")));
-            Scene scene = new Scene(root, 800, 500);
-            stage.setResizable(false);
-            stage.setTitle("TriUnityHR");
-            stage.setScene(scene);
-            Image icon = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/isotipo.png")));
-            stage.getIcons().add(icon);
-            stage.show();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     @Override

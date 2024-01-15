@@ -1,18 +1,5 @@
 package triunityhr.controller;
 
-import java.awt.event.ActionEvent;
-import java.net.URL;
-import java.sql.Date;
-import java.sql.Time;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Random;
-import java.util.ResourceBundle;
-import java.util.Set;
-
-import javafx.event.ActionEvent;
-
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.chart.BarChart;
@@ -20,16 +7,11 @@ import javafx.scene.chart.LineChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
-import triunityhr.model.Empresa;
 import triunityhr.TriUnityHR;
-import triunityhr.model.Contrato;
-import triunityhr.model.Deduccion;
-import triunityhr.model.Departamento;
-import triunityhr.model.Empleado;
-import triunityhr.model.Evaluacion;
-import triunityhr.model.Evento;
-import triunityhr.model.Informe;
-import triunityhr.model.PlanDeContratacion;
+import triunityhr.model.*;
+
+import java.net.URL;
+import java.util.*;
 
 public class AnalisisRH implements Employee, Initializable {
 

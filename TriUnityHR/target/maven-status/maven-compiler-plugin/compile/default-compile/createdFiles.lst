@@ -1,4 +1,5 @@
 triunityhr\controller\DashboardController.class
+triunityhr\controller\ExperienciaController.class
 triunityhr\controller\ResumenControl.class
 triunityhr\controller\Init.class
 triunityhr\model\Evaluacion.class
@@ -6,6 +7,7 @@ triunityhr\model\Contrato.class
 triunityhr\model\HorarioLaboral.class
 triunityhr\model\Departamento.class
 triunityhr\controller\EmployeeExpManagement.class
+triunityhr\controller\Email.class
 triunityhr\controller\GestionRH.class
 triunityhr\controller\ProfileManagement.class
 triunityhr\controller\controlPanelAgregarEmpleado.class
@@ -26,11 +28,15 @@ triunityhr\model\Empresa.class
 triunityhr\view\Panel.class
 triunityhr\model\Pago.class
 triunityhr\BaseDeDatos.class
+triunityhr\controller\RegExValidator.class
 triunityhr\model\Deduccion.class
 triunityhr\model\Formulario.class
+triunityhr\controller\ReclutarController.class
 triunityhr\model\Salario.class
 triunityhr\model\Informe.class
 triunityhr\controller\LoginControl.class
 triunityhr\model\Bono.class
+triunityhr\controller\Email$1.class
+triunityhr\controller\ReclutarCardController.class
 triunityhr\model\Evento.class
 triunityhr\model\Permiso.class
