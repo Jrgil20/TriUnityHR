@@ -42,7 +42,7 @@ import triunityhr.BaseDeDatos;
  */
 public class TriUnityHR extends Application {
 
-    private static BaseDeDatos dataBase = new BaseDeDatos("localhost", "test", "root", "admin", 3306);
+    private static BaseDeDatos dataBase = new BaseDeDatos("localhost", "test", "root", "", 3306);
     public static Empresa empresa = new Empresa();
     public static void main(String[] args) throws SQLException {
 
@@ -231,6 +231,8 @@ public class TriUnityHR extends Application {
         } catch (IOException e) {
             e.printStackTrace();
         }
+
+        empresa.getListaDepartamentos().iterator().next().agregarEmpleado(dataBase.obtenerEmpleado("'11111'"));
 
         ////////////////////////// fin prueba de
         ////////////////////////// BD///////////////////////////////////////////////
