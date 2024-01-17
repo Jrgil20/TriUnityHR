@@ -14,6 +14,7 @@ import java.sql.Time;
 import triunityhr.model.Bono;
 import triunityhr.model.Contrato;
 import triunityhr.model.Deduccion;
+import triunityhr.model.Departamento;
 import triunityhr.model.Empleado;
 import triunityhr.model.HorarioLaboral;
 import triunityhr.model.Salario;
@@ -38,6 +39,7 @@ public class BaseDeDatos {
         this.crearTablaBonos();
         this.crearTablaDeducciones();
         this.crearTablaHorariosLaborales();
+        this.crearTablaDepartamentos();
     }
 
     public Connection getConnection(){
@@ -958,16 +960,65 @@ public class BaseDeDatos {
 
     //////////////////////////////FIN DE METODOS ESPECIFICOS PARA HORARIO LABORAL//////////////////////////////
 
+    public Departamento obtenerDepartamento(String nombreDepartamento){
+        //Metodo que sirve para obtener un Departamento de una tabla de la BD
+
+        if(!existeDatoEnTabla("Departamentos","Nombre",nombreDepartamento)){
+            System.out.print("Error, el departamento con nombre "+nombreDepartamento+" no existe");
+            return null;
+        }
+
+        Departamento departamento = new Departamento(null, null, null, null, null);
+
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Departamentos WHERE Nombre = "+nombreDepartamento);
+
+            while (rs.next()) {                
+                ArrayList<String> lista = new ArrayList<>();
+                String joinedString;
+
+                departamento.setNombreDepartamento(rs.getString("Nombre"));
+                if((rs.getString("Dependencia_Departamento") == null) && (obtenerDepartamento(rs.getString("Dependencia_Departamento")) == null))
+                    departamento.setDependeDe(null);
+                else
+                    departamento.setDependeDe(obtenerDepartamento(rs.getString("Dependencia_Departamento")));
+
+                departamento.setIdDepartamento(rs.getString("ID_Departamento"));
+    
+                String[] contactos = rs.getString("Contacto").split(",");
+                departamento.setContacto(contactos);
+
+                joinedString = rs.getString("ID_Empleados");
+                lista = stringToArrayList(joinedString);
+                Set<Empleado> setEmpleados= new HashSet<>();
+                if(lista != null)
+                    for (String idEmpleado : lista) {
+                        setEmpleados.add(obtenerEmpleado(idEmpleado));
+                    }
+                departamento.setListaEmpleados(setEmpleados);
+
+                //departamento.setJefeDepartamento(obtenerEmpleado(rs.getString("Gerente"))); -> falta
+                departamento.setJefeDepartamento(null);
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener los departamentos: " + e.getMessage());
+        }
+
+        return departamento;
+    }
+
     public void crearTablaDepartamentos(){
         //Metodo que sirve para crear una tabla de Departamentos en la BD
 
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Departamentos (" +
                 "Nombre VARCHAR(255), " +
-                "Dependencia_Departamento VARCHAR(255)" +
+                "Dependencia_Departamento VARCHAR(255), " +
                 "ID_Departamento VARCHAR(255), " +
                 "Contacto VARCHAR(255), " +
-                "ID_Empleados VARCHAR(300), " +
+                "ID_Empleados VARCHAR(255), " +
+                "Gerente VARCHAR(255) " +
                 ")";
             stmt.execute(sql);
         } catch (SQLException e) {
@@ -975,22 +1026,46 @@ public class BaseDeDatos {
         }
     }
 
-    public void darAltaDepartamento(){
+    public void darAltaDepartamento(String nombre, String dependenciaDepartamento, String idDepartamento, String[] contactos, String idsEmpleados, String idGerente){
         //Metodo que sirve para agregar a un Departamento a una tabla de la BD
 
         try (PreparedStatement stmt = connection.prepareStatement(
-            "INSERT INTO Departamentos (Nombre, Dependencia_Departamento, ID_Departamento, Contacto, Nombre, ID_Empleados) VALUES (?, ?, ?, ?, ?, ?)")) {
+            "INSERT INTO Departamentos (Nombre, Dependencia_Departamento, ID_Departamento, Contacto, ID_Empleados, Gerente) VALUES (?, ?, ?, ?, ?, ?)")) {
             
-            stmt.setString(1, "Nombre");
-            stmt.setString(2, "Dependencia_Departamento");
-            stmt.setString(3, "ID_Departamento");
-            stmt.setString(4, "Contacto");
-            stmt.setString(6, "ID_Empleados");
+            stmt.setString(1, nombre);
+            stmt.setString(2, dependenciaDepartamento);
+            stmt.setString(3, idDepartamento);
+            
+            String con = String.join(",", contactos);
+            stmt.setString(4, con);
+
+            if(idsEmpleados != null){
+                String listaEmpleados = String.join(",", idsEmpleados);
+                stmt.setString(5, listaEmpleados);
+            }
+            else
+                stmt.setString(5, null);
+
+            stmt.setString(6, idGerente);
     
             stmt.executeUpdate();
         } catch (SQLException e) {
             System.out.println("Error al dar de alta el departamento: " + e.getMessage());
         }
+    }
+
+    public void modificarDepartamento(String columnName, String idDepartamento, String newValue){
+        //Metodo para modificar los datos del departamento en la tabla de la BD
+
+        try(PreparedStatement stmt = connection.prepareStatement("UPDATE Departamentos set "+columnName+" = ? WHERE ID_Departamento = "+idDepartamento)){
+
+                stmt.setString(1, newValue);
+            
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        System.out.println("Datos modificados exitosamente");
     }
 
     ////////////////////////FIN DE METODOS RELATIVOS A LA BD/////////////////////////////////////////

@@ -29,6 +29,7 @@ import java.util.stream.Collectors;
 import triunityhr.model.Bono;
 import triunityhr.model.Contrato;
 import triunityhr.model.Deduccion;
+import triunityhr.model.Departamento;
 import triunityhr.model.Empleado;
 import triunityhr.model.HorarioLaboral;
 import triunityhr.model.Salario;
@@ -82,7 +83,7 @@ public class TriUnityHR extends Application {
         String puesto = "Jefe de Recursos Humanos";
         */
 
-        ////////////////////////// prueba de
+        ////////////////////////// fin prueba de
         ////////////////////////// BD///////////////////////////////////////////////////
 
         /*
@@ -241,6 +242,25 @@ public class TriUnityHR extends Application {
         */
 
         //dataBase.ejecutarArchivoSQL(".\\test.sql");
+
+        /*
+        String[] contactos = {"0414-1234567", "0414-7654321"};
+        Departamento departamentoPadre = new Departamento("Dep. 1", null, "123456", contactos, null);
+        Departamento departamentoHijo = new Departamento("Dep. 2", departamentoPadre, "123456", contactos, null);
+
+        dataBase.darAltaDepartamento(departamentoPadre.getNombreDepartamento(), 
+        null, 
+        departamentoPadre.getIdDepartamento(), 
+        departamentoPadre.getContacto(), "11111", 
+        null);
+
+        dataBase.darAltaDepartamento(departamentoHijo.getNombreDepartamento(), 
+        departamentoHijo.getDependeDe().getNombreDepartamento(), 
+        departamentoHijo.getIdDepartamento(), 
+        departamentoHijo.getContacto(), "", 
+        "22222");*/
+
+        Departamento departamento = dataBase.obtenerDepartamento("'Dep. 1'");
 
         empresa.getListaDepartamentos().iterator().next().agregarEmpleado(dataBase.obtenerEmpleado("'11111'"));
         Empresa empresa2 = empresa;

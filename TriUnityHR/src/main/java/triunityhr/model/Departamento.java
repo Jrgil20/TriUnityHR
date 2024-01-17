@@ -10,7 +10,6 @@ public class Departamento {
     private String idDepartamento;
     private String[] contacto;
     private Set<Empleado> listaEmpleados;
-
     private Gerente jefeDepartamento;
 
     // Constructor
