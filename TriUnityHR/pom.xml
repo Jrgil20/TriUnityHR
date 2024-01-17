@@ -52,13 +52,7 @@
             <artifactId>annotations</artifactId>
             <version>RELEASE</version>
             <scope>compile</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.mongodb</groupId>
-            <artifactId>mongodb-driver</artifactId>
-            <version>3.12.10</version> <!-- Revisar todo lo relacionado a mongodb -->
-        </dependency>
-        
+        </dependency>    
         <dependency>
             <groupId>javax.mail</groupId>
             <artifactId>mail</artifactId>

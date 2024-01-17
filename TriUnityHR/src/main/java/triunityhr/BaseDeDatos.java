@@ -1,5 +1,7 @@
 package triunityhr;
 
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.sql.Connection;
 //import java.sql.DatabaseMetaData;
 import java.sql.DriverManager;
@@ -44,6 +46,21 @@ public class BaseDeDatos {
     
     public void setConnection(Connection connection){
         this.connection = connection;
+    }
+
+    public void ejecutarArchivoSQL(String rutaArchivo) {
+        try {
+            // Leer el contenido del archivo
+            String sql = new String(Files.readAllBytes(Paths.get(rutaArchivo)));
+
+            // Crear un Statement
+            Statement stmt = connection.createStatement();
+
+            // Ejecutar el SQL
+            stmt.execute(sql);
+        } catch (Exception e) {
+            System.out.println("Error al ejecutar el archivo SQL: " + e.getMessage());
+        }
     }
 
     ////////////////////////METODOS RELATIVOS A LA BD////////////////////////////////////////////
@@ -195,7 +212,7 @@ public class BaseDeDatos {
 
     //////////////////////////////METODOS ESPECIFICOS PARA EMPLEADOS//////////////////////////////
     public Empleado obtenerEmpleado(String idEmpleado){
-
+        //Metodo que sirve para obtener un Empleado de una tabla de la BD
 
         if(!existeDatoEnTabla("Empleados","ID_Empleado", idEmpleado)){
             System.out.print("Error, el Empleado con idEmpleado "+idEmpleado+" no existe");
@@ -249,6 +266,8 @@ public class BaseDeDatos {
     }
 
     public void crearTablaEmpleados() {
+        //Metodo que sirve para crear una tabla de Empleados en la BD
+
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Empleados (" +
                 "Nombre VARCHAR(50), " +
@@ -287,7 +306,7 @@ public class BaseDeDatos {
     String departamento, ArrayList<String> beneficios, 
     ArrayList<String> reconocimientos, String puesto){
         //Metodo que sirve para agregar a un Empleado a una tabla de la BD
-        //Los valores que se pasan por los parametros estan de prueba solamente        
+               
         try (PreparedStatement insertStmt = connection.prepareStatement("INSERT INTO Empleados (Nombre, Edad, Sexo, Nacionalidad, Identificacion, Direccion, Telefono, Correo, Estado_Civil, Escolaridad, Profesion, ID_Empleado, Experiencia_Laboral, Fecha, Contratos, Habilidades, Departamento, Beneficios, Reconocimientos, Puesto) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
             String listaOSet;
             insertStmt.setString(1, nombre);
@@ -333,7 +352,7 @@ public class BaseDeDatos {
 
     public void modificarEmpleado(String Identificacion){
         //Metodo para modificar los datos de un Empleado en la tabla de la BD
-        //Los datos definidos son para pruebas
+        
         try(PreparedStatement stmt = connection.prepareStatement("UPDATE Empleados set Nombre = ? WHERE Identificacion = "+Identificacion)){
             stmt.setString(1, "Pepito Grillo"); //De acuerdo a lo que se seleccione, el indice 
                                                                 //del setString cambia. Ejemplo: Si es la columna Nombre el indice es 1,
@@ -352,7 +371,8 @@ public class BaseDeDatos {
     //////////////////////////////METODOS ESPECIFICOS PARA CONTRATOS//////////////////////////////
 
     public Contrato obtenerContrato(String idContrato, String idEmpleado){
-        
+        //Metodo que sirve para obtener un Contrato de una tabla de la BD
+
         if(!existeDatoEnTabla("Contratos","ID_Contrato",idContrato) ||
         !existeDatoEnTabla("Contratos","ID_Empleado",idEmpleado)){
             System.out.print("Error, el contrato con identificacion "+idContrato+" no existe");
@@ -382,7 +402,8 @@ public class BaseDeDatos {
     }
 
     public Set<Contrato> obtenerSetContratos(String idEmpleado){
-        
+        //Metodo que sirve para obtener un Set de Contratos de una tabla de la BD
+
         if(!existeDatoEnTabla("Contratos","ID_Empleado",idEmpleado)){
             System.out.print("Error, el contrato con identificacion "+idEmpleado+" no existe");
             return null;
@@ -413,6 +434,8 @@ public class BaseDeDatos {
     }
     
     public void crearTablaContratos(){
+        //Metodo que sirve para crear una tabla de Contratos en la BD
+
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Contratos (" +
                 "ID_Contrato VARCHAR(50), " +
@@ -432,6 +455,8 @@ public class BaseDeDatos {
 
     public void darAltaContrato(String idContrato, String tipoContrato, Date fechaInicio, 
     Date fechaFin, String idEmpleado, int tiempoLibre) {
+        //Metodo que sirve para agregar a un Contrato a una tabla de la BD
+
         try (PreparedStatement stmt = connection.prepareStatement(
             "INSERT INTO contratos (ID_Contrato, Tipo_Contrato, Fecha_Inicio, Fecha_Final, Salario, Tiempo_Libre, Horario_Laboral, ID_Empleado) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")) {
             
@@ -454,8 +479,10 @@ public class BaseDeDatos {
 
 
     //////////////////////////////METODOS ESPECIFICOS PARA SALARIO//////////////////////////////
+    
     public Salario obtenerSalario(String ID_Empleado){
-        
+        //Metodo que sirve para obtener un Salario de una tabla de la BD
+
         if(!existeDatoEnTabla("Salarios","ID_Empleado",ID_Empleado)){
             System.out.print("Error, el salario con identificacion "+ID_Empleado+" no existe");
             return null;
@@ -511,6 +538,8 @@ public class BaseDeDatos {
     }
 
     public void crearTablaSalario() {
+    //Metodo que sirve para crear una tabla de Salarios en la BD
+
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Salarios (" +
                 "ID_Empleado VARCHAR(255), " +
@@ -526,6 +555,7 @@ public class BaseDeDatos {
     }
 
     public void darAltaSalario(String idEmpleado, double salarioBasico, Set<Bono> bonificaciones, Set<Deduccion> deducciones, double salarioNeto) {
+        //Metodo que sirve para agregar a un Salario a una tabla de la BD
 
         try (PreparedStatement stmt = connection.prepareStatement(
             "INSERT INTO Salarios (ID_Empleado, Salario_Basico, Bonificaciones, Deducciones, Salario_Neto) VALUES (?, ?, ?, ?, ?)")) {
@@ -601,7 +631,8 @@ public class BaseDeDatos {
     //////////////////////////////METODOS ESPECIFICOS PARA BONOS//////////////////////////////
     
     public Bono obtenerBono(String ID_Empleado, String nombreBono){
-        
+        //Metodo que sirve para obtener un Bono de una tabla de la BD
+
         if(!existeDatoEnTabla("Bonos","ID_Empleado",ID_Empleado) ||
         !existeDatoEnTabla("Bonos","Nombre",nombreBono)){
             System.out.print("Error, el bono con identificacion "+ID_Empleado+" no existe");
@@ -628,6 +659,8 @@ public class BaseDeDatos {
     }
     
     public void crearTablaBonos() {
+        //Metodo que sirve para crear una tabla de Bonos en la BD
+
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Bonos (" +
                 "ID_Empleado VARCHAR(255), " +
@@ -644,7 +677,8 @@ public class BaseDeDatos {
     
     public void darAltaBono(String idEmpleado, String nombre, double monto, String fechaDeEntrega,boolean recurrente) {
         String sql = "INSERT INTO Bonos (ID_Empleado, Nombre, Monto, Fecha_De_Entrega, Recurrente) VALUES (?, ?, ?, ?, ?)";
-    
+        //Metodo que sirve para agregar a un Bono a una tabla de la BD
+
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, idEmpleado);
             stmt.setString(2, nombre);
@@ -707,7 +741,8 @@ public class BaseDeDatos {
 
     //////////////////////////////METODOS ESPECIFICOS PARA DEDUCCIONES//////////////////////////////
     public Deduccion obtenerDeduccion(String ID_Empleado, String nombreDeduccion){
-        
+        //Metodo que sirve para obtener una Deduccion de una tabla de la BD
+
         if(!existeDatoEnTabla("Deducciones","ID_Empleado",ID_Empleado) ||
         !existeDatoEnTabla("Deducciones","Nombre",nombreDeduccion)){
             System.out.print("Error, la deduccion con identificacion "+ID_Empleado+" no existe");
@@ -734,6 +769,8 @@ public class BaseDeDatos {
     }
 
     public void crearTablaDeducciones(){
+        //Metodo que sirve para crear una tabla de Deducciones en la BD
+
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Deducciones (" +
                 "ID_Empleado VARCHAR(255), " +
@@ -750,7 +787,9 @@ public class BaseDeDatos {
 
     public void darAltaDeduccion(String idEmpleado, String nombre, String tipo, int porcentaje, double montoFijo) {
         String sql = "INSERT INTO Deducciones (ID_Empleado, Nombre, Tipo, Porcentaje, Monto_Fijo) VALUES (?, ?, ?, ?, ?)";
-    
+        //Metodo que sirve para agregar a una Deduccion a una tabla de la BD
+
+
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, idEmpleado);
             stmt.setString(2, nombre);
@@ -811,7 +850,8 @@ public class BaseDeDatos {
     //////////////////////////////METODOS ESPECIFICOS PARA HORARIO LABORAL//////////////////////////////
 
     public HorarioLaboral obtenerHorario(String ID_Empleado){
-        
+        //Metodo que sirve para obtener un HorarioLaboral de una tabla de la BD
+
         if(!existeDatoEnTabla("Horarios_Laborales","ID_Empleado",ID_Empleado)){
             System.out.print("Error, la deduccion con identificacion "+ID_Empleado+" no existe");
             return null;
@@ -838,6 +878,8 @@ public class BaseDeDatos {
     }
 
     public void crearTablaHorariosLaborales(){
+        //Metodo que sirve para crear una tabla de Horarios Laborales en la BD
+
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Horarios_laborales (" +
                 "ID_Empleado VARCHAR(255), " +
@@ -855,7 +897,8 @@ public class BaseDeDatos {
 
     public void darAltaHorarioLaboral(String idEmpleado, Time inicio, Time fin, Time entrada, Time salida, int horasExtra) {
         String sql = "INSERT INTO Horarios_Laborales (ID_Empleado, Inicio, Fin, Entrada, Salida, Horas_Extra) VALUES (?, ?, ?, ?, ?, ?)";
-    
+        //Metodo que sirve para agregar a un HorarioLaboral a una tabla de la BD
+
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, idEmpleado);
             stmt.setTime(2, inicio);
@@ -912,6 +955,41 @@ public class BaseDeDatos {
     }
 
     //////////////////////////////FIN DE METODOS ESPECIFICOS PARA HORARIO LABORAL//////////////////////////////
+
+    public void crearTablaDepartamentos(){
+        //Metodo que sirve para crear una tabla de Departamentos en la BD
+
+        try (Statement stmt = connection.createStatement()) {
+            String sql = "CREATE TABLE IF NOT EXISTS Departamentos (" +
+                "Nombre VARCHAR(255), " +
+                "Dependencia_Departamento VARCHAR(255)" +
+                "ID_Departamento VARCHAR(255), " +
+                "Contacto VARCHAR(255), " +
+                "ID_Empleados VARCHAR(300), " +
+                ")";
+            stmt.execute(sql);
+        } catch (SQLException e) {
+            System.out.println("Error al crear la tabla Departamentos: " + e.getMessage());
+        }
+    }
+
+    public void darAltaDepartamento(){
+        //Metodo que sirve para agregar a un Departamento a una tabla de la BD
+
+        try (PreparedStatement stmt = connection.prepareStatement(
+            "INSERT INTO Departamentos (Nombre, Dependencia_Departamento, ID_Departamento, Contacto, Nombre, ID_Empleados) VALUES (?, ?, ?, ?, ?, ?)")) {
+            
+            stmt.setString(1, "Nombre");
+            stmt.setString(2, "Dependencia_Departamento");
+            stmt.setString(3, "ID_Departamento");
+            stmt.setString(4, "Contacto");
+            stmt.setString(6, "ID_Empleados");
+    
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Error al dar de alta el departamento: " + e.getMessage());
+        }
+    }
 
     ////////////////////////FIN DE METODOS RELATIVOS A LA BD/////////////////////////////////////////
 
