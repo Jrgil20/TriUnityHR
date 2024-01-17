@@ -58,6 +58,8 @@ public class BaseDeDatos {
 
             // Ejecutar el SQL
             stmt.execute(sql);
+
+            System.out.println("Query del archivo .sql ejecutado correctamente\n");
         } catch (Exception e) {
             System.out.println("Error al ejecutar el archivo SQL: " + e.getMessage());
         }
@@ -215,7 +217,7 @@ public class BaseDeDatos {
         //Metodo que sirve para obtener un Empleado de una tabla de la BD
 
         if(!existeDatoEnTabla("Empleados","ID_Empleado", idEmpleado)){
-            System.out.print("Error, el Empleado con idEmpleado "+idEmpleado+" no existe");
+            System.out.print("Error, el Empleado con ID_Empleado "+idEmpleado+" no existe\n");
             return null;
         }        
 
@@ -350,10 +352,10 @@ public class BaseDeDatos {
         System.out.println("Empleado agregado a la base de datos exitosamente");
     }
 
-    public void modificarEmpleado(String Identificacion){
+    public void modificarEmpleado(String columnName, String Identificacion){
         //Metodo para modificar los datos de un Empleado en la tabla de la BD
         
-        try(PreparedStatement stmt = connection.prepareStatement("UPDATE Empleados set Nombre = ? WHERE Identificacion = "+Identificacion)){
+        try(PreparedStatement stmt = connection.prepareStatement("UPDATE Empleados set  = ? WHERE "+columnName+" = "+Identificacion)){
             stmt.setString(1, "Pepito Grillo"); //De acuerdo a lo que se seleccione, el indice 
                                                                 //del setString cambia. Ejemplo: Si es la columna Nombre el indice es 1,
                                                                 //si es la columna Edad el indice es 2 y asi sucesivamente
