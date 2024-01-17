@@ -16,7 +16,9 @@ import triunityhr.model.Contrato;
 import triunityhr.model.Deduccion;
 import triunityhr.model.Departamento;
 import triunityhr.model.Empleado;
+import triunityhr.model.Gerente;
 import triunityhr.model.HorarioLaboral;
+import triunityhr.model.Permiso;
 import triunityhr.model.Salario;
 
 import java.util.ArrayList;
@@ -40,6 +42,7 @@ public class BaseDeDatos {
         this.crearTablaDeducciones();
         this.crearTablaHorariosLaborales();
         this.crearTablaDepartamentos();
+        this.crearTablaGerentes();
     }
 
     public Connection getConnection(){
@@ -960,6 +963,8 @@ public class BaseDeDatos {
 
     //////////////////////////////FIN DE METODOS ESPECIFICOS PARA HORARIO LABORAL//////////////////////////////
 
+    //////////////////////////////METODOS ESPECIFICOS PARA DEPARTAMENTO//////////////////////////////
+
     public Departamento obtenerDepartamento(String nombreDepartamento){
         //Metodo que sirve para obtener un Departamento de una tabla de la BD
 
@@ -998,8 +1003,8 @@ public class BaseDeDatos {
                     }
                 departamento.setListaEmpleados(setEmpleados);
 
-                //departamento.setJefeDepartamento(obtenerEmpleado(rs.getString("Gerente"))); -> falta
-                departamento.setJefeDepartamento(null);
+                departamento.setJefeDepartamento(obtenerGerente(rs.getString("Gerente")));                
+                
             }
         } catch (SQLException e) {
             System.out.println("Error al obtener los departamentos: " + e.getMessage());
@@ -1067,6 +1072,128 @@ public class BaseDeDatos {
         }
         System.out.println("Datos modificados exitosamente");
     }
+
+    //////////////////////////////FIN METODOS ESPECIFICOS PARA DEPARTAMENTO//////////////////////////////
+
+
+    //////////////////////////////METODOS ESPECIFICOS PARA GERENTE//////////////////////////////
+    public Gerente obtenerGerente(String idGerente){
+        //Metodo que sirve para obtener un Gerente de una tabla de la BD
+
+        if(!existeDatoEnTabla("Gerentes","ID_Gerente",idGerente)){
+            System.out.print("Error, el gerente con identificacion "+idGerente+" no existe");
+            return null;
+        }
+
+        Gerente gerente = new Gerente(null, 0, 'M', null, 0, null, null, null, null, null, null, null, null, null, null, null, null, null, null);
+
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Gerentes WHERE ID_Gerente = "+idGerente);
+
+            while (rs.next()) {                
+                Set<Permiso> permisos = new HashSet<>();
+                String joinedString;
+
+                Empleado datosGerente = obtenerEmpleado(idGerente);
+                gerente.setNombre(datosGerente.getNombre());
+                gerente.setEdad(datosGerente.getEdad());
+                gerente.setSexo(datosGerente.getSexo());
+                gerente.setNacionalidad(datosGerente.getNacionalidad());
+                gerente.setIdentificacion(datosGerente.getIdentificacion());
+                gerente.setDireccion(datosGerente.getDireccion());
+                gerente.setTelefono(datosGerente.getTelefono());
+                gerente.setCorreo(datosGerente.getCorreo());
+                gerente.setEstadoCivil(datosGerente.getEstadoCivil());
+                gerente.setEscolaridad(datosGerente.getEscolaridad());
+                gerente.setProfesion(datosGerente.getProfesion());
+                gerente.setIDdeEmpleado(datosGerente.getIDdeEmpleado());
+                gerente.setExperienciaLaboral(datosGerente.getExperienciaLaboral());
+                gerente.setFechaDeContratacion(datosGerente.getFechaDeContratacion());
+                gerente.setContratos(datosGerente.getContratos());
+                gerente.setHabilidades(datosGerente.getHabilidades());
+                gerente.setDepartamento(datosGerente.getDepartamento());
+                gerente.setBeneficios(datosGerente.getBeneficios());
+                gerente.setReconocimientos(datosGerente.getReconocimientos());
+                gerente.setPuesto(datosGerente.getPuesto());
+
+                /*joinedString = rs.getString("Permisos");
+                if(joinedString != null){
+                    List<String> arrayList = new ArrayList<>(Arrays.asList(joinedString.split(",")));
+                    int i = 0;
+                    while(i < arrayList.size()){
+                        permisos.add(obtenerPermiso(arrayList.get(i)));
+                        i++;
+                    }
+                }
+                else{
+                    permisos = null;
+                }
+                */
+
+                gerente.setPermisos(null);
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener los gerentes: " + e.getMessage());
+        }
+
+        return gerente;
+    }
+
+    public void crearTablaGerentes(){
+        //Metodo que sirve para crear una tabla de Gerentes en la BD
+
+        try (Statement stmt = connection.createStatement()) {
+            String sql = "CREATE TABLE IF NOT EXISTS Gerentes (" +
+                "ID_Gerente VARCHAR(255), " +
+                "Departamento_A_Cargo VARCHAR(255), " +
+                "Permisos VARCHAR(255) " +
+                ")";
+            stmt.execute(sql);
+        } catch (SQLException e) {
+            System.out.println("Error al crear la tabla Gerentes: " + e.getMessage());
+        }
+    }
+
+    public void darAltaGerente(String idGerente, String nombreDepartamentoACargo, Set<Permiso> permisos){
+        //Metodo que sirve para agregar a un Gerente a una tabla de la BD
+
+        try (PreparedStatement stmt = connection.prepareStatement(
+            "INSERT INTO Gerentes (ID_Gerente, Departamento_A_Cargo, Permisos) VALUES (?, ?, ?)")) {
+            
+            stmt.setString(1, idGerente);
+            stmt.setString(2, nombreDepartamentoACargo);
+            if(permisos != null){
+                String listaPermisos = permisos.stream()
+                .map(Permiso::getNombre)
+                .collect(Collectors.joining(", "));
+                stmt.setString(3, listaPermisos);
+            }
+            else
+                stmt.setString(3, null);
+    
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Error al dar de alta el gerente: " + e.getMessage());
+        }
+    }
+
+    public void modificarGerente(String columnName, String idGerente, String newValue){
+        //Metodo para modificar los datos del gerente en la tabla de la BD
+
+        try(PreparedStatement stmt = connection.prepareStatement("UPDATE Gerentes set "+columnName+" = ? WHERE ID_Gerente = "+idGerente)){
+
+                stmt.setString(1, newValue);
+            
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        System.out.println("Datos modificados exitosamente");
+    }
+
+    //////////////////////////////FIN METODOS ESPECIFICOS PARA GERENTE//////////////////////////////
+
 
     ////////////////////////FIN DE METODOS RELATIVOS A LA BD/////////////////////////////////////////
 

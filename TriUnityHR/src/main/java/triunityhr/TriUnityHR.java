@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 import triunityhr.controller.GestionRH;
 import triunityhr.controller.LoginControl;
 import triunityhr.model.Empresa;
+import triunityhr.model.Gerente;
 
 import java.io.IOException;
 import java.util.Objects;
@@ -264,6 +265,10 @@ public class TriUnityHR extends Application {
 
         empresa.getListaDepartamentos().iterator().next().agregarEmpleado(dataBase.obtenerEmpleado("'11111'"));
         Empresa empresa2 = empresa;
+
+        dataBase.darAltaGerente(dataBase.obtenerEmpleado("'11111'").getIDdeEmpleado(), "Dep. 1", null);
+        Gerente gerente = dataBase.obtenerGerente("'11111'");
+
 
         ////////////////////////// fin prueba de
         ////////////////////////// BD///////////////////////////////////////////////
