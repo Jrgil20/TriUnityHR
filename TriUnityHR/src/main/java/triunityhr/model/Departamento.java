@@ -115,6 +115,14 @@ public class Departamento {
         return null;
     }
 
+    public String empleadosAString() {
+        String departamentos = "";
+        for (Empleado empleado : listaEmpleados) {
+            departamentos += empleado.iDdeEmpleado.toString() + ", ";
+        }
+        return departamentos;
+    }
+
     /**
      * Método para buscar un empleado en la lista según su identificación, se
      * necesita la identificación del empleado
