@@ -1300,7 +1300,7 @@ public class BaseDeDatos {
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Permisos (" +
                 "Nombre VARCHAR(255), " +
-                "Identificador VARCHAR(255) UNIQUE" +
+                "Identificador VARCHAR(255)" +
                 ")";
             stmt.execute(sql);
         } catch (SQLException e) {

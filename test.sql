@@ -215,7 +215,7 @@ INSERT INTO `horarios_laborales` (`ID_Empleado`, `Inicio`, `Fin`, `Entrada`, `Sa
 
 CREATE TABLE IF NOT EXISTS `permisos` (
   `Nombre` varchar(255) DEFAULT NULL,
-  `Identificador` varchar(255) UNIQUE DEFAULT NULL
+  `Identificador` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
