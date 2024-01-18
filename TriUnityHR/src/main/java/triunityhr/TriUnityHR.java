@@ -52,7 +52,7 @@ public class TriUnityHR extends Application {
         ////////////////////////// prueba de
         ////////////////////////// BD///////////////////////////////////////////////////
 
-        /*
+        
         String nombre = "Luis";
         int edad = 18;
         char sexo = 'M';
@@ -83,7 +83,7 @@ public class TriUnityHR extends Application {
         reconocimientos.add("reconocimiento 1");
         reconocimientos.add("reconocimiento 2");
         String puesto = "Jefe de Recursos Humanos";
-        */
+        
 
         ////////////////////////// fin prueba de
         ////////////////////////// BD///////////////////////////////////////////////////
@@ -289,7 +289,15 @@ public class TriUnityHR extends Application {
 
 
         //cambiar la ruta
-        dataBase.ejecutarArchivoSQL("C:\\Users\\jrmat\\OneDrive\\Escritorio\\PROGRAMACION\\Java\\TriUnityHR\\test.sql");
+        dataBase.ejecutarArchivoSQL("C:\\Users\\iihpub\\TriUnityHR\\test.sql");
+        dataBase.darAltaEmpleado(nombre, Integer.toString(edad), sexo, Nacionalidad,
+            Integer.toString(Identificacion), direccion, telefono, correo, estadoCivil,
+            escolaridad, profesion, iDdeEmpleado, experienciaLaboral,
+            fechaDeContratacion, contratos, habilidades, departamento, beneficios,
+            reconocimientos, puesto);
+        dataBase.eliminarBackupBaseDeDatos("C:\\Users\\iihpub\\TriUnityHR\\test.sql");
+        dataBase.crearBackupBaseDeDatos("test", "root", "admin");
+
 
         ////////////////////////// fin prueba de
         ////////////////////////// BD///////////////////////////////////////////////

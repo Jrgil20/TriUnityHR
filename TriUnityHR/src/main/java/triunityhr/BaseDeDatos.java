@@ -60,38 +60,68 @@ public class BaseDeDatos {
     }
 
     public void ejecutarArchivoSQL(String rutaArchivo) {
-    try {
-        // Crea un objeto File
-        File archivoSQL = new File(rutaArchivo);
+        try {
+            // Crea un objeto File
+            File archivoSQL = new File(rutaArchivo);
 
-        // Crea un objeto Scanner para leer el archivo
-        Scanner lector = new Scanner(archivoSQL);
+            // Crea un objeto Scanner para leer el archivo
+            Scanner lector = new Scanner(archivoSQL);
 
-        // Usa un delimitador de punto y coma para separar las sentencias SQL
-        lector.useDelimiter(";");
+            // Usa un delimitador de punto y coma para separar las sentencias SQL
+            lector.useDelimiter(";");
 
-        // Crea un objeto Statement
-        Statement stmt = connection.createStatement();
+            // Crea un objeto Statement
+            Statement stmt = connection.createStatement();
 
-        // Mientras haya otra sentencia SQL en el archivo...
-        while (lector.hasNext()) {
-            // Lee la sentencia SQL
-            String sentenciaSQL = lector.next();
+            // Mientras haya otra sentencia SQL en el archivo...
+            while (lector.hasNext()) {
+                // Lee la sentencia SQL
+                String sentenciaSQL = lector.next();
 
-            // Ejecuta la sentencia SQL
-            stmt.execute(sentenciaSQL);
+                // Ejecuta la sentencia SQL
+                stmt.execute(sentenciaSQL);
+            }
+
+            // Cierra el lector
+            lector.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("El archivo no fue encontrado");
+            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println("Error al ejecutar la sentencia SQL");
+            e.printStackTrace();
         }
-
-        // Cierra el lector
-        lector.close();
-    } catch (FileNotFoundException e) {
-        System.out.println("El archivo no fue encontrado");
-        e.printStackTrace();
-    } catch (SQLException e) {
-        System.out.println("Error al ejecutar la sentencia SQL");
-        e.printStackTrace();
     }
-}
+
+    public void crearBackupBaseDeDatos(String dbName, String dbUser, String dbPass){
+        //Metodo que sirve para crear un resguardo del estado actual de la base de datos
+        
+        try {
+            String executeCmd = "mysqldump -u" + dbUser + " -p" + dbPass + " " + dbName + " -r test.sql";
+        
+            Process runtimeProcess = Runtime.getRuntime().exec(executeCmd);
+            int processComplete = runtimeProcess.waitFor();
+        
+            if (processComplete == 0) {
+                System.out.println("Backup creado exitosamente");
+            } else {
+                System.out.println("No se pudo crear el backup backup");
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    public void eliminarBackupBaseDeDatos(String pathname){
+        
+        File file = new File(pathname);
+
+        if (file.delete()) {
+            System.out.println("Backup eliminado exitosamente");
+        } else {
+            System.out.println("El archivo backup no se pudo eliminar");
+        }
+    }
 
     ////////////////////////METODOS RELATIVOS A LA BD////////////////////////////////////////////
     public ArrayList<String> stringToArrayList(String joinedString){
@@ -154,7 +184,7 @@ public class BaseDeDatos {
     }
 
     public boolean databaseExists(String dbName) {
-
+        //Metodo que verifica si existe una base de datos con el nombre indicado
 
         try {
             Statement stmt = connection.createStatement();
@@ -311,7 +341,7 @@ public class BaseDeDatos {
                 "Estado_Civil VARCHAR(50), " +
                 "Escolaridad VARCHAR(50), " +
                 "Profesion VARCHAR(50), " +
-                "ID_Empleado TINYTEXT, " +
+                "ID_Empleado TINYTEXT UNIQUE, " +
                 "Experiencia_Laboral LONGTEXT, " +
                 "Fecha TINYTEXT, " +
                 "Contratos LONGTEXT, " +
@@ -475,7 +505,7 @@ public class BaseDeDatos {
                 "Salario LONGTEXT, " +
                 "Tiempo_Libre INT, " +
                 "Horario_Laboral LONGTEXT, " +
-                "ID_Empleado VARCHAR(250)" +
+                "ID_Empleado VARCHAR(250) UNIQUE" +
                 ")";
             stmt.execute(sql);
         } catch (SQLException e) {
@@ -572,7 +602,7 @@ public class BaseDeDatos {
 
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Salarios (" +
-                "ID_Empleado VARCHAR(255), " +
+                "ID_Empleado VARCHAR(255) UNIQUE, " +
                 "Salario_Basico DOUBLE, " +
                 "Bonificaciones VARCHAR(255), " +
                 "Deducciones VARCHAR(255), " +
@@ -693,7 +723,7 @@ public class BaseDeDatos {
 
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Bonos (" +
-                "ID_Empleado VARCHAR(255), " +
+                "ID_Empleado VARCHAR(255) UNIQUE, " +
                 "Nombre VARCHAR(255), " +
                 "Monto DOUBLE, " +
                 "Fecha_De_Entrega VARCHAR(255), " +
@@ -803,7 +833,7 @@ public class BaseDeDatos {
 
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Deducciones (" +
-                "ID_Empleado VARCHAR(255), " +
+                "ID_Empleado VARCHAR(255) UNIQUE, " +
                 "Nombre VARCHAR(255), " +
                 "Tipo VARCHAR(255), " +
                 "Porcentaje INT, " +
@@ -912,7 +942,7 @@ public class BaseDeDatos {
 
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Horarios_laborales (" +
-                "ID_Empleado VARCHAR(255), " +
+                "ID_Empleado VARCHAR(255) UNIQUE, " +
                 "Inicio TIME, " +
                 "Fin TIME, " +
                 "Entrada TIME, " +
@@ -1076,10 +1106,10 @@ public class BaseDeDatos {
             String sql = "CREATE TABLE IF NOT EXISTS Departamentos (" +
                 "Nombre VARCHAR(255), " +
                 "Dependencia_Departamento VARCHAR(255), " +
-                "ID_Departamento VARCHAR(255), " +
+                "ID_Departamento VARCHAR(255) UNIQUE, " +
                 "Contacto VARCHAR(255), " +
                 "ID_Empleados VARCHAR(255), " +
-                "Gerente VARCHAR(255) " +
+                "Gerente VARCHAR(255) UNIQUE" +
                 ")";
             stmt.execute(sql);
         } catch (SQLException e) {
@@ -1187,7 +1217,7 @@ public class BaseDeDatos {
 
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Gerentes (" +
-                "ID_Gerente VARCHAR(255), " +
+                "ID_Gerente VARCHAR(255) UNIQUE, " +
                 "Departamento_A_Cargo VARCHAR(255), " +
                 "Permisos VARCHAR(255) " +
                 ")";
@@ -1270,7 +1300,7 @@ public class BaseDeDatos {
         try (Statement stmt = connection.createStatement()) {
             String sql = "CREATE TABLE IF NOT EXISTS Permisos (" +
                 "Nombre VARCHAR(255), " +
-                "Identificador VARCHAR(255) " +
+                "Identificador VARCHAR(255) UNIQUE" +
                 ")";
             stmt.execute(sql);
         } catch (SQLException e) {
@@ -1344,7 +1374,7 @@ public class BaseDeDatos {
                 "Nombre VARCHAR(255), " +
                 "Direccion VARCHAR(255), " +
                 "Departamentos VARCHAR(255), " +
-                "Identificador VARCHAR(255) " +
+                "Identificador VARCHAR(255) UNIQUE" +
                 ")";
             stmt.execute(sql);
         } catch (SQLException e) {

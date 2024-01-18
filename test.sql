@@ -28,7 +28,7 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE IF NOT EXISTS `bonos` (
-  `ID_Empleado` varchar(255) DEFAULT NULL,
+  `ID_Empleado` varchar(255) UNIQUE DEFAULT NULL,
   `Nombre` varchar(255) DEFAULT NULL,
   `Monto` double DEFAULT NULL,
   `Fecha_De_Entrega` varchar(255) DEFAULT NULL,
@@ -49,7 +49,7 @@ INSERT INTO `bonos` (`ID_Empleado`, `Nombre`, `Monto`, `Fecha_De_Entrega`, `Recu
 --
 
 CREATE TABLE IF NOT EXISTS `contratos` (
-  `ID_Contrato` varchar(50) DEFAULT NULL,
+  `ID_Contrato` varchar(50) UNIQUE DEFAULT NULL,
   `Tipo_Contrato` varchar(50) DEFAULT NULL,
   `Fecha_Inicio` date DEFAULT NULL,
   `Fecha_Final` date DEFAULT NULL,
@@ -73,7 +73,7 @@ INSERT INTO `contratos` (`ID_Contrato`, `Tipo_Contrato`, `Fecha_Inicio`, `Fecha_
 --
 
 CREATE TABLE IF NOT EXISTS `deducciones` (
-  `ID_Empleado` varchar(255) DEFAULT NULL,
+  `ID_Empleado` varchar(255) UNIQUE DEFAULT NULL,
   `Nombre` varchar(255) DEFAULT NULL,
   `Tipo` varchar(255) DEFAULT NULL,
   `Porcentaje` int(11) DEFAULT NULL,
@@ -96,7 +96,7 @@ INSERT INTO `deducciones` (`ID_Empleado`, `Nombre`, `Tipo`, `Porcentaje`, `Monto
 CREATE TABLE IF NOT EXISTS `departamentos` (
   `Nombre` varchar(255) DEFAULT NULL,
   `Dependencia_Departamento` varchar(255) DEFAULT NULL,
-  `ID_Departamento` varchar(255) DEFAULT NULL,
+  `ID_Departamento` varchar(255) UNIQUE DEFAULT NULL,
   `Contacto` varchar(255) DEFAULT NULL,
   `ID_Empleados` varchar(255) DEFAULT NULL,
   `Gerente` varchar(255) DEFAULT NULL
@@ -128,7 +128,7 @@ CREATE TABLE IF NOT EXISTS `empleados` (
   `Estado_Civil` varchar(50) DEFAULT NULL,
   `Escolaridad` varchar(50) DEFAULT NULL,
   `Profesion` varchar(50) DEFAULT NULL,
-  `ID_Empleado` tinytext DEFAULT NULL,
+  `ID_Empleado` tinytext UNIQUE DEFAULT NULL,
   `Experiencia_Laboral` longtext DEFAULT NULL,
   `Fecha` tinytext DEFAULT NULL,
   `Contratos` longtext DEFAULT NULL,
@@ -156,7 +156,7 @@ CREATE TABLE IF NOT EXISTS `empresas` (
   `Nombre` varchar(255) DEFAULT NULL,
   `Direccion` varchar(255) DEFAULT NULL,
   `Departamentos` varchar(255) DEFAULT NULL,
-  `Identificador` varchar(255) DEFAULT NULL
+  `Identificador` varchar(255) UNIQUE DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
@@ -173,7 +173,7 @@ INSERT INTO `empresas` (`Nombre`, `Direccion`, `Departamentos`, `Identificador`)
 --
 
 CREATE TABLE IF NOT EXISTS `gerentes` (
-  `ID_Gerente` varchar(255) DEFAULT NULL,
+  `ID_Gerente` varchar(255) UNIQUE DEFAULT NULL,
   `Departamento_A_Cargo` varchar(255) DEFAULT NULL,
   `Permisos` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -192,7 +192,7 @@ INSERT INTO `gerentes` (`ID_Gerente`, `Departamento_A_Cargo`, `Permisos`) VALUES
 --
 
 CREATE TABLE IF NOT EXISTS `horarios_laborales` (
-  `ID_Empleado` varchar(255) DEFAULT NULL,
+  `ID_Empleado` varchar(255) UNIQUE DEFAULT NULL,
   `Inicio` time DEFAULT NULL,
   `Fin` time DEFAULT NULL,
   `Entrada` time DEFAULT NULL,
@@ -215,7 +215,7 @@ INSERT INTO `horarios_laborales` (`ID_Empleado`, `Inicio`, `Fin`, `Entrada`, `Sa
 
 CREATE TABLE IF NOT EXISTS `permisos` (
   `Nombre` varchar(255) DEFAULT NULL,
-  `Identificador` varchar(255) DEFAULT NULL
+  `Identificador` varchar(255) UNIQUE DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
@@ -233,7 +233,7 @@ INSERT INTO `permisos` (`Nombre`, `Identificador`) VALUES
 --
 
 CREATE TABLE IF NOT EXISTS `salarios` (
-  `ID_Empleado` varchar(255) DEFAULT NULL,
+  `ID_Empleado` varchar(255) UNIQUE DEFAULT NULL,
   `Salario_Basico` double DEFAULT NULL,
   `Bonificaciones` varchar(255) DEFAULT NULL,
   `Deducciones` varchar(255) DEFAULT NULL,
