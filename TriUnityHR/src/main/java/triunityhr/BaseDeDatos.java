@@ -1171,6 +1171,8 @@ public class BaseDeDatos {
 
             stmt.setString(1, newValue);
 
+            stmt.executeUpdate();
+
         } catch (SQLException e) {
             e.printStackTrace();
         }
