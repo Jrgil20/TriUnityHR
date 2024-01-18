@@ -33,6 +33,7 @@ import triunityhr.model.Deduccion;
 import triunityhr.model.Departamento;
 import triunityhr.model.Empleado;
 import triunityhr.model.HorarioLaboral;
+import triunityhr.model.Permiso;
 import triunityhr.model.Salario;
 import triunityhr.BaseDeDatos;
 
@@ -45,7 +46,7 @@ import triunityhr.BaseDeDatos;
 public class TriUnityHR extends Application {
 
     private static BaseDeDatos dataBase = new BaseDeDatos("localhost", "test", "root", "admin", 3306);
-    public static Empresa empresa = new Empresa();
+    public static Empresa empresa = new Empresa(12345, "Empresa 1", "Calle 1");
     public static void main(String[] args) throws SQLException {        
 
         ////////////////////////// prueba de
@@ -260,15 +261,35 @@ public class TriUnityHR extends Application {
         departamentoHijo.getIdDepartamento(), 
         departamentoHijo.getContacto(), "", 
         "22222");*/
+        
+        
+        /*Permiso permiso1 = new Permiso("Permiso 1", "11111");
+        Permiso permiso2 = new Permiso("Permiso 2", "11111");        
 
-        Departamento departamento = dataBase.obtenerDepartamento("'Dep. 1'");
+        dataBase.darAltaPermiso(permiso1.getNombre(), permiso1.getIdentificador());
+        dataBase.darAltaPermiso(permiso2.getNombre(), permiso2.getIdentificador());
 
-        empresa.getListaDepartamentos().iterator().next().agregarEmpleado(dataBase.obtenerEmpleado("'11111'"));
-        Empresa empresa2 = empresa;
+        */
 
-        dataBase.darAltaGerente(dataBase.obtenerEmpleado("'11111'").getIDdeEmpleado(), "Dep. 1", null);
+        /*
+        Departamento departamento = dataBase.obtenerDepartamento("'123456'");
+        if(!empresa.getListaDepartamentos().isEmpty())
+            empresa.getListaDepartamentos().iterator().next().agregarEmpleado(dataBase.obtenerEmpleado("'11111'"));
+        
+        Empresa empresa2 = empresa;        
+        //dataBase.darAltaGerente(dataBase.obtenerEmpleado("'11111'").getIDdeEmpleado(), "Dep. 1", null);
+        empresa2.setListaDepartamentos(new HashSet<>());
+        empresa2.getListaDepartamentos().add(departamento);
         Gerente gerente = dataBase.obtenerGerente("'11111'");
 
+        //dataBase.darAltaEmpresa(empresa2.getNombre(), empresa2.getDireccion(), String.valueOf(empresa2.getId()), empresa2.getListaDepartamentos());
+        Empresa empresa3 = dataBase.obtenerEmpresa(String.valueOf(empresa2.getId()));
+
+        */
+
+
+        //cambiar la ruta
+        dataBase.ejecutarArchivoSQL("C:\\Users\\jrmat\\OneDrive\\Escritorio\\PROGRAMACION\\Java\\TriUnityHR\\test.sql");
 
         ////////////////////////// fin prueba de
         ////////////////////////// BD///////////////////////////////////////////////

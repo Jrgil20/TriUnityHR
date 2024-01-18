@@ -1,5 +1,7 @@
 package triunityhr;
 
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.sql.Connection;
@@ -16,6 +18,7 @@ import triunityhr.model.Contrato;
 import triunityhr.model.Deduccion;
 import triunityhr.model.Departamento;
 import triunityhr.model.Empleado;
+import triunityhr.model.Empresa;
 import triunityhr.model.Gerente;
 import triunityhr.model.HorarioLaboral;
 import triunityhr.model.Permiso;
@@ -26,6 +29,7 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Scanner;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -43,6 +47,8 @@ public class BaseDeDatos {
         this.crearTablaHorariosLaborales();
         this.crearTablaDepartamentos();
         this.crearTablaGerentes();
+        this.crearTablaPermisos();
+        this.crearTablaEmpresas();
     }
 
     public Connection getConnection(){
@@ -54,21 +60,38 @@ public class BaseDeDatos {
     }
 
     public void ejecutarArchivoSQL(String rutaArchivo) {
-        try {
-            // Leer el contenido del archivo
-            String sql = new String(Files.readAllBytes(Paths.get(rutaArchivo)));
+    try {
+        // Crea un objeto File
+        File archivoSQL = new File(rutaArchivo);
 
-            // Crear un Statement
-            Statement stmt = connection.createStatement();
+        // Crea un objeto Scanner para leer el archivo
+        Scanner lector = new Scanner(archivoSQL);
 
-            // Ejecutar el SQL
-            stmt.execute(sql);
+        // Usa un delimitador de punto y coma para separar las sentencias SQL
+        lector.useDelimiter(";");
 
-            System.out.println("Query del archivo .sql ejecutado correctamente\n");
-        } catch (Exception e) {
-            System.out.println("Error al ejecutar el archivo SQL: " + e.getMessage());
+        // Crea un objeto Statement
+        Statement stmt = connection.createStatement();
+
+        // Mientras haya otra sentencia SQL en el archivo...
+        while (lector.hasNext()) {
+            // Lee la sentencia SQL
+            String sentenciaSQL = lector.next();
+
+            // Ejecuta la sentencia SQL
+            stmt.execute(sentenciaSQL);
         }
+
+        // Cierra el lector
+        lector.close();
+    } catch (FileNotFoundException e) {
+        System.out.println("El archivo no fue encontrado");
+        e.printStackTrace();
+    } catch (SQLException e) {
+        System.out.println("Error al ejecutar la sentencia SQL");
+        e.printStackTrace();
     }
+}
 
     ////////////////////////METODOS RELATIVOS A LA BD////////////////////////////////////////////
     public ArrayList<String> stringToArrayList(String joinedString){
@@ -965,11 +988,41 @@ public class BaseDeDatos {
 
     //////////////////////////////METODOS ESPECIFICOS PARA DEPARTAMENTO//////////////////////////////
 
-    public Departamento obtenerDepartamento(String nombreDepartamento){
+    public Set<Departamento> obtenerTodosLosDepartamentos(String idEmpresa) {
+        //Metodo que sirve para obtener todos los departamentos asociados a una empresa
+        //con un ID particular
+
+
+        if(existeDatoEnTabla("Empresas", "Identificador", idEmpresa) == false){
+            return null;
+        }
+
+        Set<Departamento> departamentos = new HashSet<>();
+    
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Empresas WHERE Identificador = "+idEmpresa);
+            rs.next();
+            String[] listaDepartamentos = rs.getString("Departamentos").split(",");
+            int i = 0;
+            while(i < listaDepartamentos.length){
+                Departamento departamento = obtenerDepartamento(listaDepartamentos[i]);               
+                departamentos.add(departamento);
+                i++;
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return departamentos;
+    }
+
+    public Departamento obtenerDepartamento(String idDepartamento){
         //Metodo que sirve para obtener un Departamento de una tabla de la BD
 
-        if(!existeDatoEnTabla("Departamentos","Nombre",nombreDepartamento)){
-            System.out.print("Error, el departamento con nombre "+nombreDepartamento+" no existe");
+        if(!existeDatoEnTabla("Departamentos","ID_Departamento",idDepartamento)){
+            System.out.print("Error, el departamento con ID "+idDepartamento+" no existe");
             return null;
         }
 
@@ -977,7 +1030,7 @@ public class BaseDeDatos {
 
         try {
             Statement stmt = connection.createStatement();
-            ResultSet rs = stmt.executeQuery("SELECT * FROM Departamentos WHERE Nombre = "+nombreDepartamento);
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Departamentos WHERE ID_Departamento = "+idDepartamento);
 
             while (rs.next()) {                
                 ArrayList<String> lista = new ArrayList<>();
@@ -997,12 +1050,15 @@ public class BaseDeDatos {
                 joinedString = rs.getString("ID_Empleados");
                 lista = stringToArrayList(joinedString);
                 Set<Empleado> setEmpleados= new HashSet<>();
-                if(lista != null)
+                if(lista != null){
                     for (String idEmpleado : lista) {
                         setEmpleados.add(obtenerEmpleado(idEmpleado));
                     }
-                departamento.setListaEmpleados(setEmpleados);
-
+                    departamento.setListaEmpleados(setEmpleados);
+                }
+                else{
+                    departamento.setListaEmpleados(null);
+                }
                 departamento.setJefeDepartamento(obtenerGerente(rs.getString("Gerente")));                
                 
             }
@@ -1077,6 +1133,7 @@ public class BaseDeDatos {
 
 
     //////////////////////////////METODOS ESPECIFICOS PARA GERENTE//////////////////////////////
+
     public Gerente obtenerGerente(String idGerente){
         //Metodo que sirve para obtener un Gerente de una tabla de la BD
 
@@ -1116,22 +1173,7 @@ public class BaseDeDatos {
                 gerente.setBeneficios(datosGerente.getBeneficios());
                 gerente.setReconocimientos(datosGerente.getReconocimientos());
                 gerente.setPuesto(datosGerente.getPuesto());
-
-                /*joinedString = rs.getString("Permisos");
-                if(joinedString != null){
-                    List<String> arrayList = new ArrayList<>(Arrays.asList(joinedString.split(",")));
-                    int i = 0;
-                    while(i < arrayList.size()){
-                        permisos.add(obtenerPermiso(arrayList.get(i)));
-                        i++;
-                    }
-                }
-                else{
-                    permisos = null;
-                }
-                */
-
-                gerente.setPermisos(null);
+                gerente.setPermisos(obtenerPermisos(idGerente));                
             }
         } catch (SQLException e) {
             System.out.println("Error al obtener los gerentes: " + e.getMessage());
@@ -1193,6 +1235,163 @@ public class BaseDeDatos {
     }
 
     //////////////////////////////FIN METODOS ESPECIFICOS PARA GERENTE//////////////////////////////
+
+    //////////////////////////////METODOS ESPECIFICOS PARA PERMISO//////////////////////////////
+
+    public Set<Permiso> obtenerPermisos(String idEmpleado){
+
+        if(!existeDatoEnTabla("Permisos","Identificador",idEmpleado)){
+            System.out.print("Error, el permiso con identificacion "+idEmpleado+"\nno esta asociado "+
+            "al empleado");
+            return null;
+        }
+
+        Set<Permiso> permisos = new HashSet<>();
+        
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Permisos WHERE Identificador = "+idEmpleado);
+            while (rs.next()) {                
+                Permiso permiso = new Permiso("","");
+                permiso.setNombre(rs.getString("Nombre"));
+                permiso.setIdentificador(rs.getString("Identificador"));
+                permisos.add(permiso);
+            }
+        } catch (SQLException e) {        
+            System.out.println("Error al obtener los permisos del empleado: " + e.getMessage());
+        }
+
+        return permisos;
+    }
+
+    public void crearTablaPermisos(){
+        //Metodo que sirve para crear una tabla de Permisos en la BD
+
+        try (Statement stmt = connection.createStatement()) {
+            String sql = "CREATE TABLE IF NOT EXISTS Permisos (" +
+                "Nombre VARCHAR(255), " +
+                "Identificador VARCHAR(255) " +
+                ")";
+            stmt.execute(sql);
+        } catch (SQLException e) {
+            System.out.println("Error al crear la tabla Permisos: " + e.getMessage());
+        }
+    }
+
+    public void darAltaPermiso(String nombrePermiso, String idEmpleadoConPermiso){
+        //Metodo que sirve para agregar un Permiso a una tabla de la BD
+
+        try (PreparedStatement stmt = connection.prepareStatement(
+            "INSERT INTO Permisos (Nombre, Identificador) VALUES (?, ?)")) {
+            
+            stmt.setString(1, nombrePermiso);
+            stmt.setString(2, idEmpleadoConPermiso);        
+    
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Error al dar de alta el permiso: " + e.getMessage());
+        }
+    }
+
+    public void modificarPermiso(String columnName, String idEmpleado, String newValue){
+        //Metodo para modificar los datos de un permiso en la tabla de la BD
+
+        try(PreparedStatement stmt = connection.prepareStatement("UPDATE Permisos set "+columnName+" = ? WHERE Identificador = "+idEmpleado)){
+
+                stmt.setString(1, newValue);
+            
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        System.out.println("Datos del permiso modificados exitosamente");
+    }
+
+    //////////////////////////////FIN METODOS ESPECIFICOS PARA PERMISO//////////////////////////////
+
+    //////////////////////////////METODOS ESPECIFICOS PARA EMPRESA//////////////////////////////
+
+    public Empresa obtenerEmpresa(String idEmpresa){
+
+        if(!existeDatoEnTabla("Empresas","Identificador",idEmpresa)){
+            System.out.print("Error, la empresa con identificador"+idEmpresa+" no existe");
+            return null;
+        }
+
+        Empresa empresa = new Empresa(0, null, null);
+        
+        try {
+            Statement stmt = connection.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Empresas WHERE Identificador = "+idEmpresa);
+            while (rs.next()) {                
+                empresa.setNombre(rs.getString("Nombre"));
+                empresa.setId(Integer.parseInt(rs.getString("Identificador")));
+                empresa.setDireccion(rs.getString("Direccion"));
+                empresa.setListaDepartamentos(obtenerTodosLosDepartamentos(rs.getString("Identificador")));
+            }
+        } catch (SQLException e) {        
+            System.out.println("Error al obtener los permisos del empleado: " + e.getMessage());
+        }
+
+        return empresa;
+    }
+
+    public void crearTablaEmpresas(){
+        //Metodo que sirve para crear una tabla de Empresas en la BD
+
+        try (Statement stmt = connection.createStatement()) {
+            String sql = "CREATE TABLE IF NOT EXISTS Empresas (" +
+                "Nombre VARCHAR(255), " +
+                "Direccion VARCHAR(255), " +
+                "Departamentos VARCHAR(255), " +
+                "Identificador VARCHAR(255) " +
+                ")";
+            stmt.execute(sql);
+        } catch (SQLException e) {
+            System.out.println("Error al crear la tabla Empresas: " + e.getMessage());
+        }
+    }
+
+    public void darAltaEmpresa(String nombre, String direccion, String identificador, Set<Departamento> departamentos){
+        //Metodo que sirve para agregar a una Empresa a una tabla de la BD
+
+        try (PreparedStatement stmt = connection.prepareStatement(
+            "INSERT INTO Empresas (Nombre, Direccion, Identificador, Departamentos) VALUES (?, ?, ?, ?)")) {
+            
+            stmt.setString(1, nombre);
+            stmt.setString(2, direccion);        
+            stmt.setString(3, identificador);
+
+            if(!departamentos.isEmpty()){
+                String idsDepartamentos = departamentos.stream()
+                .map(Departamento::getIdDepartamento)
+                .collect(Collectors.joining(", "));
+                stmt.setString(4, idsDepartamentos);
+            }
+            else{
+                stmt.setString(4, null);
+            }
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Error al dar de alta la Empresa: " + e.getMessage());
+        }
+    }
+
+    public void modificarEmpresa(String columnName, String idEmpresa, String newValue){
+        //Metodo para modificar los datos de una Empresa en la tabla de la BD
+
+        try(PreparedStatement stmt = connection.prepareStatement("UPDATE Empresas set "+columnName+" = ? WHERE Identificador = "+idEmpresa)){
+
+                stmt.setString(1, newValue);
+            
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        System.out.println("Datos de la empresa modificados exitosamente");
+    }
+
+    //////////////////////////////FIN METODOS ESPECIFICOS PARA EMPRESA//////////////////////////////
 
 
     ////////////////////////FIN DE METODOS RELATIVOS A LA BD/////////////////////////////////////////
