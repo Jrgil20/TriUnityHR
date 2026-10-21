@@ -23,6 +23,7 @@ public class Empleado extends Persona {
     protected ArrayList<String> reconocimientos;
     protected String puesto;
     protected String estadoContratacion = "Aplicado";
+    protected ArrayList<String> tareas = new ArrayList<>();
 
     // Constructor
     public Empleado(String nombre, int edad, char sexo, String nacionalidad,
@@ -229,6 +230,30 @@ public class Empleado extends Persona {
 
     public void eliminarContrato(Contrato contrato) {
         this.contratos.remove(contrato);
+    }
+
+    public ArrayList<String> getTareas() {
+        if (this.tareas == null) {
+            this.tareas = new ArrayList<>();
+        }
+        return tareas;
+    }
+
+    public void setTareas(ArrayList<String> tareas) {
+        this.tareas = tareas != null ? tareas : new ArrayList<>();
+    }
+
+    public void agregarTarea(String tarea) {
+        if (this.tareas == null) {
+            this.tareas = new ArrayList<>();
+        }
+        this.tareas.add(tarea);
+    }
+
+    public void eliminarTarea(String tarea) {
+        if (this.tareas != null) {
+            this.tareas.remove(tarea);
+        }
     }
 
     // Métodos
