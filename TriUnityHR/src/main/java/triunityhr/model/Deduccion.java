@@ -72,4 +72,15 @@ public class Deduccion {
         double valorTotal = montoFijo + (deducible * porcentaje / 100);
         return valorTotal;
     }
+
+    // Método para generar el formulario de deducción
+    public Formulario generarFormulario(int id) {
+        String desc = "Formulario de deducción para " + this.nombre + " (" + this.tipo + "). Monto fijo: " + this.montoFijo + ", Porcentaje: " + this.porcentaje + "%.";
+        return new Formulario(id, "Formulario " + this.nombre, java.time.LocalDateTime.now(), desc, false);
+    }
+
+    public Formulario generarFormulario(int id, String descripcion) {
+        String desc = descripcion != null && !descripcion.trim().isEmpty() ? descripcion : "Formulario de deducción: " + this.nombre;
+        return new Formulario(id, "Formulario " + this.nombre, java.time.LocalDateTime.now(), desc, false);
+    }
 }

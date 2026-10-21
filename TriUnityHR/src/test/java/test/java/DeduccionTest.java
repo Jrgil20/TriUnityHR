@@ -1,8 +1,8 @@
 package test.java;
 
 import org.junit.jupiter.api.Test;
-
 import triunityhr.model.Deduccion;
+import triunityhr.model.Formulario;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -67,5 +67,24 @@ public class DeduccionTest {
         double expectedValue = 100.0;
         assertEquals(expectedValue, deduccion.calcularValorTotal(deducible));
     }
-    
+
+    @Test
+    public void testGenerarFormulario() {
+        Deduccion deduccion = new Deduccion("Seguro Médico", "Porcentaje", 5, 20.0);
+        Formulario formulario = deduccion.generarFormulario(101);
+        assertNotNull(formulario);
+        assertEquals(101, formulario.getId());
+        assertEquals("Formulario Seguro Médico", formulario.getNombre());
+        assertTrue(formulario.getDescripccion().contains("Seguro Médico"));
+        assertFalse(formulario.isEstado());
+    }
+
+    @Test
+    public void testGenerarFormularioConDescripcionPersonalizada() {
+        Deduccion deduccion = new Deduccion("Fondo de Ahorro", "Monto Fijo", 0, 50.0);
+        Formulario formulario = deduccion.generarFormulario(102, "Deducción quincenal obligatoria");
+        assertNotNull(formulario);
+        assertEquals(102, formulario.getId());
+        assertEquals("Deducción quincenal obligatoria", formulario.getDescripccion());
+    }
 }
