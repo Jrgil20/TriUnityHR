@@ -64,21 +64,23 @@ public class HorarioLaboral {
     // Métodos
 
     // Método para registrar horas extra en el horario laboral
-    public void RegistrarHorasExtra() {
+    public void registrarHorasExtra() {
         long diferenciaEntradaSalida = salida.getTime() - entrada.getTime();
+        long diferenciaInicioFin = fin.getTime() - inicio.getTime();
 
         int minutosTrabajados = (int) (diferenciaEntradaSalida / 1000 / 60);
-        int minutosACumplir = (int) ((fin.getTime() - inicio.getTime()) / 1000 / 60);
+        int minutosACumplir = (int) (diferenciaInicioFin / 1000 / 60);
 
-        int horasTrabajadas = minutosTrabajados / 60;
-        int horasACumplir = minutosACumplir / 60;
-        int horasAdicionales;
-        if (horasTrabajadas > horasACumplir) {
-            horasAdicionales = horasTrabajadas - horasACumplir;
-        } else {
-            horasAdicionales = 0;
+        int minutosAdicionales = minutosTrabajados - minutosACumplir;
+        if (minutosAdicionales > 0) {
+            int horasAdicionales = (int) Math.round((double) minutosAdicionales / 60);
+            this.horasExtra += horasAdicionales;
         }
-        horasExtra = +horasAdicionales;
+    }
+
+    @Deprecated
+    public void RegistrarHorasExtra() {
+        registrarHorasExtra();
     }
 
     // Método para calcular el cumplimiento del horario laboral
