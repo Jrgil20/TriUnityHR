@@ -1,5 +1,7 @@
 package triunityhr.model;
 
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.Date;
 
 public class Pago {
@@ -83,6 +85,43 @@ public class Pago {
         this.fechaDeProcesamiento = fechaDeProcesamiento;
     }
 
-    // Metodos
+    // Métodos
 
+    // Método para generar el comprobante/recibo del pago
+    public void generarRecibo(Empleado e) {
+        if (e == null) {
+            throw new IllegalArgumentException("El empleado no puede ser nulo");
+        }
+
+        StringBuilder recibo = new StringBuilder();
+        recibo.append("=========================================\n");
+        recibo.append("            RECIBO DE PAGO               \n");
+        recibo.append("=========================================\n");
+        recibo.append("ID de Pago: ").append(idDepago).append("\n");
+        recibo.append("Fecha de Pago: ").append(fechaDePago != null ? fechaDePago.toString() : "N/A").append("\n");
+        recibo.append("Fecha de Procesamiento: ").append(fechaDeProcesamiento != null ? fechaDeProcesamiento.toString() : "N/A").append("\n");
+        recibo.append("Estatus: ").append(estatusDelPago).append("\n");
+        recibo.append("-----------------------------------------\n");
+        recibo.append("DATOS DEL EMPLEADO:\n");
+        recibo.append("Nombre: ").append(e.getNombre()).append("\n");
+        recibo.append("Cédula / Identificación: ").append(e.getIdentificacion()).append("\n");
+        recibo.append("Departamento: ").append(e.getDepartamento()).append("\n");
+        recibo.append("Puesto: ").append(e.getPuesto()).append("\n");
+        recibo.append("-----------------------------------------\n");
+        recibo.append("DETALLES DEL PAGO:\n");
+        recibo.append("Monto: $").append(String.format("%.2f", montoDePago)).append("\n");
+        recibo.append("Tipo de Pago: ").append(tipoDePago).append("\n");
+        recibo.append("Detalles: ").append(detallesDelPago).append("\n");
+        recibo.append("=========================================\n");
+
+        String reciboStr = recibo.toString();
+        System.out.println(reciboStr);
+
+        String fileName = "recibo_pago_" + idDepago + ".txt";
+        try (FileWriter fileWriter = new FileWriter(fileName)) {
+            fileWriter.write(reciboStr);
+        } catch (IOException ex) {
+            System.err.println("Error al guardar el archivo de recibo: " + ex.getMessage());
+        }
+    }
 }
