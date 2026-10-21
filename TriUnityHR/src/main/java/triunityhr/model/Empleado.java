@@ -233,18 +233,46 @@ public class Empleado extends Persona {
 
     // Métodos
 
-    // Método para registrar la entrada de un empleado
+    // Método para registrar la entrada o salida de un empleado con la hora del sistema
     public void registrarEntradaSalida(boolean esEntrada) {
-        Time horaActual = null; // <-- modificar para entrega final :)
-        if (esEntrada) {
-            for (Contrato contrato : contratos) {
-                contrato.getHorarioLaboral().setEntrada(horaActual);
-            }
-        } else {
-            for (Contrato contrato : contratos) {
-                contrato.getHorarioLaboral().setSalida(horaActual);
+        registrarEntradaSalida(esEntrada, new Time(System.currentTimeMillis()));
+    }
+
+    // Sobrecarga para registrar entrada o salida con una hora específica
+    public void registrarEntradaSalida(boolean esEntrada, Time hora) {
+        if (contratos == null || contratos.isEmpty() || hora == null) {
+            return;
+        }
+
+        for (Contrato contrato : contratos) {
+            if (contrato != null && contrato.getHorarioLaboral() != null) {
+                HorarioLaboral horario = contrato.getHorarioLaboral();
+                if (esEntrada) {
+                    horario.setEntrada(hora);
+                } else {
+                    horario.setSalida(hora);
+                    if (horario.getEntrada() != null) {
+                        horario.registrarHorasExtra();
+                    }
+                }
             }
         }
+    }
+
+    public void registrarEntrada() {
+        registrarEntradaSalida(true);
+    }
+
+    public void registrarEntrada(Time hora) {
+        registrarEntradaSalida(true, hora);
+    }
+
+    public void registrarSalida() {
+        registrarEntradaSalida(false);
+    }
+
+    public void registrarSalida(Time hora) {
+        registrarEntradaSalida(false, hora);
     }
 
 }

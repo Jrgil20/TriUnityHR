@@ -2,11 +2,15 @@ package test.java;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import triunityhr.model.Contrato;
 import triunityhr.model.Empleado;
+import triunityhr.model.HorarioLaboral;
 
+import java.sql.Time;
 import java.util.ArrayList;
+import java.util.Date;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class EmpleadoTest {
 
@@ -89,6 +93,66 @@ public class EmpleadoTest {
         assertEquals(newExperienciaLaboral, empleado.getExperienciaLaboral());
     }
 
-    // Repite el mismo patrón para los demás getters y setters
+    @Test
+    public void testRegistrarEntradaConHora() {
+        // Arrange
+        Time inicio = Time.valueOf("09:00:00");
+        Time fin = Time.valueOf("17:00:00");
+        HorarioLaboral horario = new HorarioLaboral(inicio, fin, null, null, 0);
+        Contrato contrato = new Contrato("C001", "Fijo", new Date(), new Date(), null, 15, horario);
+        empleado.agregarContrato(contrato);
 
+        Time horaEntrada = Time.valueOf("08:55:00");
+
+        // Act
+        empleado.registrarEntrada(horaEntrada);
+
+        // Assert
+        assertEquals(horaEntrada, horario.getEntrada());
+    }
+
+    @Test
+    public void testRegistrarSalidaConHorasExtra() {
+        // Arrange
+        Time inicio = Time.valueOf("09:00:00");
+        Time fin = Time.valueOf("17:00:00");
+        Time entrada = Time.valueOf("08:00:00");
+        HorarioLaboral horario = new HorarioLaboral(inicio, fin, entrada, null, 0);
+        Contrato contrato = new Contrato("C002", "Fijo", new Date(), new Date(), null, 15, horario);
+        empleado.agregarContrato(contrato);
+
+        Time horaSalida = Time.valueOf("18:00:00"); // 10 hrs trabajadas vs 8 hrs jornada = 2 hrs extra
+
+        // Act
+        empleado.registrarSalida(horaSalida);
+
+        // Assert
+        assertEquals(horaSalida, horario.getSalida());
+        assertEquals(2, horario.getHorasExtra());
+    }
+
+    @Test
+    public void testRegistrarEntradaSalidaSinContratos() {
+        // Arrange: empleado sin contratos
+        assertDoesNotThrow(() -> {
+            empleado.registrarEntrada();
+            empleado.registrarSalida();
+        });
+    }
+
+    @Test
+    public void testRegistrarEntradaHoraActual() {
+        // Arrange
+        Time inicio = Time.valueOf("09:00:00");
+        Time fin = Time.valueOf("17:00:00");
+        HorarioLaboral horario = new HorarioLaboral(inicio, fin, null, null, 0);
+        Contrato contrato = new Contrato("C003", "Fijo", new Date(), new Date(), null, 15, horario);
+        empleado.agregarContrato(contrato);
+
+        // Act
+        empleado.registrarEntrada();
+
+        // Assert
+        assertNotNull(horario.getEntrada());
+    }
 }
